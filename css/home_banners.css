@@ -1,0 +1,11 @@
+/* home_banners.css - the "skip the banners" button and the banner stack on the home page.
+   Banner order is set by the three slots in index.html: Christmas, University, Wrapped. */
+.skip-wrap{text-align:center;margin:1.4rem 0 -.6rem}
+.skip-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1.5rem;border-radius:99px;background:var(--paper);color:var(--brown);border:1.5px solid var(--tan);box-shadow:2px 2px 0 var(--warm);font:600 1.3rem var(--font-hand);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.skip-btn:hover{transform:translateY(2px);box-shadow:0 0 0 var(--warm)}
+.skip-btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.skip-btn span{display:inline-block;animation:skipBob 1.8s ease-in-out infinite}
+@keyframes skipBob{50%{transform:translateY(3px)}}
+.home-banners{position:relative}
+#content{scroll-margin-top:1rem;outline:none}
+@media(prefers-reduced-motion:reduce){.skip-btn span{animation:none}}

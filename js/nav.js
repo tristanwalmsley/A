@@ -91,6 +91,15 @@ const NAV = [
     ],
   },
   {
+    id: 'xmas26',
+    label: 'Christmas 2026',
+    glyph: '🎄',
+    blurb: 'the winter drop',
+    items: [
+      { href: 'christmas_2026.html', label: 'Christmas 2026' },
+    ],
+  },
+  {
     id: 'bday26',
     label: 'Birthday 2026',
     soloLabel: 'Birthday 2026',   // label used when only "Start here" is unlocked

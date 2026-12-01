@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="css/besties.css">
 <link rel="stylesheet" href="css/home.css">
 <link rel="stylesheet" href="css/secret_keeper.css">
+<link rel="stylesheet" href="css/home_banners.css">
 </head>
 <body>
 <script>try{if(sessionStorage.getItem('besties_intro_seen'))document.documentElement.classList.add('skip-intro')}catch(e){}</script>
@@ -41,7 +42,16 @@
     </div>
   </header>
 
-  <section class="wrap" aria-labelledby="go-title">
+  <div class="skip-wrap"><a class="skip-btn" id="skip-btn" href="#content">Skip to everywhere to go <span aria-hidden="true">&#8595;</span></a></div>
+
+  <!-- banners: fixed order = Christmas, University, Wrapped. Each script fills its own slot, so load order doesn't matter. -->
+  <div class="home-banners" id="home-banners">
+    <div id="slot-xmas"></div>
+    <div id="slot-uni"></div>
+    <div id="slot-wrapped"></div>
+  </div>
+
+  <section class="wrap" id="content" tabindex="-1" aria-labelledby="go-title">
     <div class="sec-head"><h2 class="sec-title" id="go-title">Everywhere to go</h2><span class="sec-count" id="go-count"></span></div>
     <a class="resume" id="resume" href="#" hidden></a>
     <div class="sheet" id="sheet"></div>
@@ -77,8 +87,10 @@
 <script src="js/leaf_legend_reel.js"></script>
 <script src="js/candles_reel.js"></script>
 <script src="js/home.js"></script>
-<script src="js/home_wrapped.js"></script>
+<script src="js/home_xmas.js"></script>
 <script src="js/home_uni.js"></script>
+<script src="js/home_wrapped.js"></script>
+<script>(function(){var b=document.getElementById("skip-btn"),t=document.getElementById("content");if(b&&t)b.addEventListener("click",function(){setTimeout(function(){t.focus({preventScroll:true})},50)})})();</script>
   
 </body>
 </html>

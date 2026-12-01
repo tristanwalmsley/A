@@ -41,7 +41,7 @@
     + '<h2 class="uob-h">University of Besties™<span>' + (open ? 'is open.' : 'is in session soon.') + '</span></h2>'
     + '<p class="uob-p">' + (open ? 'British Studies, BA (Hons) starts in January. No essays, no fees, and a strong tolerance for biscuits.' : 'Applications have closed. Your lectures are waiting on BestieBoard.') + '</p>'
     + '<a class="uob-btn" href="' + PAGE + '">' + (open ? 'Step inside' : 'Visit the University') + '</a></div></div><div class="uob-edge"></div>';
-  anchor.parentNode.insertBefore(sec, anchor);
+  const slot = document.getElementById('slot-uni'); if(slot) slot.appendChild(sec); else anchor.parentNode.insertBefore(sec, anchor);
 
   /* canvas: drifting gold stars + bokeh */
   const cv = sec.querySelector('canvas'), cx = cv.getContext('2d'); let W = 0, H = 0, P = [], vis = true, tgX = 0, tgY = 0;
