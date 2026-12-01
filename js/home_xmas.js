@@ -4,7 +4,7 @@
 (function(){
   'use strict';
   const SHOW = '2026-12-01', HIDE = '2027-01-07', PAGE = 'christmas_2026.html';   /* EDIT ME (HIDE = day the banner disappears) */
-  const GIFT_NOTE = 'Gift opening is running a little late: January at the earliest, date to be confirmed.';   /* EDIT ME when the date is known */
+  const GIFT_NOTE = 'Gift opening is running a little late, check back soon...';   /* EDIT ME when the date is known */
   const dm = (location.search.match(/[?&]date=(\d{4}-\d{2}-\d{2})/) || [])[1], t0 = Date.now();
   const now = () => dm ? new Date(new Date(dm + 'T12:00:00').getTime() + Date.now() - t0) : new Date();
   const at = s => new Date(s + 'T00:00:00');
