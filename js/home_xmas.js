@@ -55,9 +55,9 @@
   const sec = document.createElement('section'); sec.className = 'xb-full'; sec.setAttribute('aria-label', 'Christmas 2026');
   sec.innerHTML = '<div class="xb-bg"><i class="xb-au"></i><i class="xb-au"></i><i class="xb-au"></i></div><canvas class="xb-cv" aria-hidden="true"></canvas><div class="xb-gr"></div><div class="xb-edge"></div>'
     + '<div class="xb-in"><div class="xb-count"><div class="xb-wreath"><div class="xb-num">' + num + '</div><div class="xb-sub">' + sub + '</div></div></div><div>'
-    + '<div class="xb-kick">The Winter Drop</div>'
+    + '<div class="xb-kick"></div>'
     + '<h2 class="xb-h">Christmas 2026<span>is here.</span></h2>'
-    + '<p class="xb-p">An advent door a day, a cosy cabin that fills up with Christmas, and a few surprises along the way.</p>'
+    + '<p class="xb-p"></p>'
     + (door ? '<span class="xb-chip">🗓 ' + door + '</span>' : '')
     + '<p class="xb-gift">🎁 ' + GIFT_NOTE + '</p>'
     + '<a class="xb-btn" href="' + PAGE + '">Step into the cabin</a></div></div><div class="xb-edge"></div>';
