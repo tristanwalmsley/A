@@ -261,6 +261,124 @@ html{scrollbar-gutter:stable}body.xm-page{overflow-x:clip}
 .xm-x{position:absolute;top:.5rem;right:.8rem;background:none;border:0;font-size:1.3rem;cursor:pointer;color:var(--brown)}
 @media(max-width:640px){.orn.hide-m{display:none}.pc{grid-template-columns:1fr}.pc-stamp{justify-self:end;order:-1}.pc-mark{display:none}}
 @media(prefers-reduced-motion:reduce){.orn,.dcal-cell.today .dcal-door,.cb-flame,.cb-snow,.cb-tw,.cb-glow,.cb-steam{animation:none}}
+
+/* ---------- DOOR OPENING v2: calmer doors, one clear popup that grows out of the door ---------- */
+.dcal-cell{perspective:620px}
+.dcal-door{transition:transform .7s cubic-bezier(.25,.8,.25,1),filter .5s}
+.dcal-door .dd{display:none}
+.dcal-back{gap:1.2cqh;background:radial-gradient(circle at 50% 42%,#ffe9a8 0,#f2b84b 26%,#9a431f 64%,#35100f 100%)}
+.dcal-back::before{animation:none;opacity:.5;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.12) 0 6deg,transparent 6deg 24deg)}
+.dcal-cell.swung .dcal-back{box-shadow:inset 0 0 22px rgba(0,0,0,.5),0 0 20px rgba(246,200,90,.45)}
+.dcal-cell:not(.grand) .bk-k,.dcal-cell:not(.grand) .bk-lvl{display:none}
+.dcal-cell:not(.st-done) .bk-st{display:none}
+.bk-st{background:none;padding:0;color:#ffe08a;letter-spacing:.12em;font-size:clamp(.7rem,10cqw,1.1rem)}
+.dcal-x{opacity:0;transition:opacity .2s}
+.dcal-cell:hover .dcal-x,.dcal-x:focus-visible{opacity:1}
+@media(hover:none){.dcal-x{opacity:.75}}
+
+.xm-modal{background:rgba(4,12,10,.82)}
+.mhd{display:contents}
+.xm-mc.door{animation:none;padding:0 0 1.3rem;border-radius:22px}
+.xm-mc.door:not(.grand){border:0;background:var(--paper);box-shadow:0 24px 70px rgba(0,0,0,.65),0 0 0 2px rgba(246,220,122,.85),0 0 46px rgba(246,220,122,.28)}
+.xm-mc.door .mhd{display:flex;align-items:center;justify-content:center;gap:.8rem;position:relative;padding:1.5rem 3.4rem 1.7rem;margin-bottom:.6rem}
+.xm-mc.door:not(.grand) .mhd{border-radius:20px 20px 0 0}
+.xm-mc.door:not(.grand) .mhd::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:13px;background:radial-gradient(circle at 10px 13px,var(--paper) 0 9px,transparent 10px) 0 0/20px 13px repeat-x}
+.xm-mc.door .g{width:46px;height:46px;display:grid;place-items:center;font-size:1.6rem;border-radius:50%;background:#fffaf3;box-shadow:0 2px 0 rgba(0,0,0,.25),0 0 0 3px rgba(255,255,255,.3)}
+.xm-mc.grand.door .g{background:rgba(255,255,255,.14);box-shadow:0 0 0 2px rgba(246,220,122,.6)}
+.xm-mc.door .ty{display:none}
+.xm-mc.door h3{margin:0;font-size:1.35rem;padding:.25rem 1.1rem;border-radius:99px;background:var(--bd,transparent);color:var(--fg,#f6dc7a);box-shadow:0 2px 0 rgba(0,0,0,.25),0 0 0 3px rgba(255,255,255,.28)}
+.xm-mc.grand.door h3{box-shadow:none;font-size:1.7rem}
+.xm-mc.door .xm-x{top:.7rem;right:.7rem;width:36px;height:36px;padding:0;display:grid;place-items:center;border-radius:50%;background:rgba(0,0,0,.32);color:#fff;font-size:1rem;z-index:3}
+.xm-mc.door .xm-x:hover{background:rgba(0,0,0,.55)}
+.xm-mc.door .tx,.xm-mc.door .sg{padding:0 1.5rem}
+.xm-mc.door .gmeta{align-items:center;gap:.7rem;margin:.1rem 0 0}
+.xm-mc.door .lv{background:none;padding:0;letter-spacing:.04em;color:inherit}
+.xm-mc.door .lv::before{content:'';display:inline-block;width:.55em;height:.55em;border-radius:50%;background:currentColor;margin-right:.4em;vertical-align:.05em}
+.xm-mc.door .lv1{color:#2f8a55}.xm-mc.door .lv2{color:#b36a0c}.xm-mc.door .lv3{color:#b3182a}
+.xm-mc.door .gunlock{font-size:1.05rem;margin:.1rem 0 .5rem}
+@media(max-width:480px){.xm-mc.door .mhd{padding:1.2rem 3rem 1.5rem}}
+
+/* ---------- v3: two stages only. PLAY = header + game. WON = header + prize. ---------- */
+.xm-mc.door .g,.xm-mc.door .gmeta,.xm-mc.door .gunlock{display:none}
+.xm-mc.door .sg{display:none;margin-top:1rem}
+.xm-mc.door.won .sg{display:block}
+.xm-mc.door .mhd{padding:.95rem 3.4rem 1.25rem;margin-bottom:1rem}
+.xm-mc.door h3{font-size:1.2rem;padding:.2rem 1rem}
+.xm-mc.door:not(.grand) .gwin{display:none}
+.xm-mc.door .gbonus-in{border-top:0;margin-top:0;padding-top:0}
+.xm-mc.door .gscore{margin:.2rem 0 .8rem}
+.xm-mc.door .gh{font:italic 1.6rem/1.2 var(--font-display);color:var(--ink);margin:.2rem 0 .6rem}
+.xm-mc.door .gq{font:italic 1.5rem/1.3 var(--font-display);margin:.4rem 0 1.1rem}
+.xm-mc.door .gopts .gbtn{width:100%;padding:.75rem 1rem;font-size:1.25rem;border-radius:14px}
+.xm-mc.door div:has(>.gin){display:flex;gap:.5rem;align-items:stretch}
+.xm-mc.door .gin{flex:1;width:auto;min-width:0;border-radius:14px;padding:.6rem .9rem}
+.xm-mc.door div:has(>.gin) .gbtn{border-radius:14px;padding:.5rem 1.1rem}
+.xm-mc.door .glink{display:block;margin:1rem auto 0;font-size:.9rem;opacity:.6}
+.xm-mc.door .gfb{margin-top:.8rem}
+.xm-mc.grand.door .gq{color:#fff6dc}
+
+/* ---------- v4: scrapbook. kraft note, door-pattern washi tape, handwriting. ---------- */
+.tape{display:none}
+.xm-mc.door .tape{display:block;position:absolute;left:50%;top:8px;width:150px;height:30px;margin-left:-75px;rotate:-2.5deg;opacity:.94;z-index:4;pointer-events:none;box-shadow:0 2px 4px rgba(0,0,0,.35);clip-path:polygon(0 0,4% 18%,0 36%,4% 54%,0 72%,4% 90%,0 100%,100% 100%,96% 82%,100% 64%,96% 46%,100% 28%,96% 10%,100% 0)}
+.xm-mc.grand.door .tape{background:linear-gradient(135deg,#f6dc7a,#c8921f 50%,#f6dc7a)}
+.xm-mc.door{border-radius:6px}
+.xm-mc.door:not(.grand){background:repeating-linear-gradient(0deg,rgba(120,80,40,.05) 0 2px,transparent 2px 5px),#f3e2c0;color:#3a2010;box-shadow:0 18px 40px rgba(0,0,0,.6);rotate:-.5deg;outline:2px dashed rgba(120,60,30,.4);outline-offset:-9px}
+.xm-mc.door .mhd{display:block;background:none;text-align:center;padding:2.3rem 3.4rem 0;margin:0 0 .9rem}
+.xm-mc.door:not(.grand) .mhd::after{display:none}
+.xm-mc.door h3{font:700 2.2rem/1 var(--font-hand);font-style:normal;color:#8f0f1e;background:none;box-shadow:none;padding:0;border-radius:0}
+.xm-mc.grand.door h3{color:#f6dc7a}
+.xm-mc.door .xm-x{background:none;color:#8f0f1e;font:700 1.7rem var(--font-hand);top:.9rem;right:.9rem}
+.xm-mc.door .xm-x:hover{background:rgba(143,15,30,.12)}
+.xm-mc.grand.door .xm-x{color:#fff6dc}
+.xm-mc.door .sg,.xm-mc.door.won .sg{display:none}
+.xm-mc.door .gq{font:italic 1.45rem/1.3 var(--font-display);color:#3a2010}
+.xm-mc.grand.door .gq{color:#fff6dc}
+.xm-mc.door .gbtn{font:600 1.5rem var(--font-hand);color:#3a2010;background:rgba(255,255,255,.55);border:2px solid #5b3519;border-radius:255px 14px 225px 14px/14px 225px 14px 255px;box-shadow:2px 3px 0 rgba(91,53,25,.35)}
+.xm-mc.door .gopts .gbtn{border-radius:255px 14px 225px 14px/14px 225px 14px 255px;padding:.5rem 1rem;font-size:1.6rem}
+.xm-mc.door div:has(>.gin) .gbtn{border-radius:255px 14px 225px 14px/14px 225px 14px 255px}
+.xm-mc.door .gbtn:hover:not(:disabled){background:#ffe9b0}
+.xm-mc.door #gchk,.xm-mc.door .wgo{background:#c4172a;color:#fffaf3;border-color:#7d1020;box-shadow:2px 3px 0 #7d1020}
+.xm-mc.door #gchk:hover,.xm-mc.door .wgo:hover{background:#a4192b}
+.xm-mc.door .gin{font:600 1.7rem var(--font-hand);background:transparent;border:0;border-bottom:2px dashed #5b3519;border-radius:0;padding:.1rem .3rem;color:#3a2010}
+.xm-mc.door .gfb{font:600 1.5rem var(--font-hand);color:#8f0f1e}
+.xm-mc.grand.door .gfb{color:#ffd9cc}
+.xm-mc.door .glink{font-family:var(--font-hand);font-size:1.2rem;opacity:.75}
+/* after winning: stars | prize */
+.wsec[hidden]{display:none}
+.wtabs{display:flex;justify-content:center;gap:1.6rem;margin:-.2rem 0 1.1rem}
+.wt{background:none;border:0;border-bottom:3px solid transparent;font:600 1.45rem var(--font-hand);color:#8a5a2b;cursor:pointer;padding:0 .2rem}
+.wt.on{color:#8f0f1e;border-bottom-color:#c4172a}
+.wstars{font-size:4rem;line-height:1;letter-spacing:.08em;color:#e5a91b;text-shadow:0 3px 0 rgba(122,74,10,.3);margin:.4rem 0 .3rem}
+.wsay{font:700 2.4rem/1 var(--font-hand);color:#8f0f1e}
+.wsub{font:1.35rem var(--font-hand);color:#8a5a2b;margin:.3rem 0 1.4rem}
+.wsec .sig{text-align:right;font:700 1.8rem var(--font-hand);color:#8f0f1e;margin-top:1rem}
+.xm-mc.grand .wsay,.xm-mc.grand .wsec .sig,.xm-mc.grand .wt.on{color:#f6dc7a}
+.xm-mc.grand .wt.on{border-bottom-color:#f6dc7a}.xm-mc.grand .wsub,.xm-mc.grand .wt{color:#ffd9cc}
+.xm-mc.door:not(.grand) .wsec .gbonus-in:not(:has(.vch,.dph)){text-align:left;font:1.5rem/1.95rem var(--font-hand);color:#3a2010;background:repeating-linear-gradient(transparent 0 calc(1.95rem - 2px),rgba(60,110,170,.28) calc(1.95rem - 2px) 1.95rem);padding:0 .3rem}
+.xm-mc.door:not(.grand) .wsec .gbonus-in p{margin:0 0 1.95rem;line-height:1.95rem}
+.xm-mc.door .gh{font:700 2rem/1.1 var(--font-hand);color:#8f0f1e}
+.xm-mc.door:not(.grand) .dph{border-bottom-width:28px}
+
+/* ---------- calendar v3: slim header, label on locked doors, lightly rounded doors ---------- */
+.dcal-head{justify-content:center;margin:0 0 .9rem}
+.dcal-stats{text-align:center;flex:none;min-width:0}
+.dcal-foot{text-align:center;margin-top:1rem}
+.dcal-tool{background:none;border:0;border-radius:0;text-decoration:underline;opacity:.65;font-size:1.05rem;padding:0}.dcal-tool:hover{background:none;opacity:1}
+.dcal-cell.shut .bd{display:none}
+.dcal-cell .lk{position:absolute;left:50%;top:50%;z-index:6;translate:-50% -50%;rotate:-4deg;white-space:nowrap;font:700 1.25rem/1 var(--font-hand);color:#8f0f1e;background:#f3e2c0;padding:.3rem .7rem;box-shadow:0 3px 8px rgba(0,0,0,.5);opacity:0;scale:.7;pointer-events:none;transition:opacity .2s,scale .25s cubic-bezier(.3,1.6,.5,1)}
+.dcal-cell.tell{z-index:6}.dcal-cell.tell .lk{opacity:1;scale:1}
+.shape-arch,.shape-round,.shape-sq,.shape-tall,.shape-wide,.shape-big{--rad:12px}.shape-grand{--rad:16px}
+.shape-wide .kn,.shape-round .kn{display:block}
+.gdl{border-radius:16px 0 0 10px}.gdr{border-radius:0 16px 10px 0}
+
+.xm-mc.door h3{font-size:3rem;-webkit-text-stroke:.7px currentColor;letter-spacing:.01em}
+.wsay{margin-bottom:1.5rem}
+.xm-sec{margin-bottom:1.6rem}
+
+/* match game: face-down cards are red wrapping paper */
+.xm-mc.door .gcard{border:2px solid #5b3519;border-radius:255px 14px 225px 14px/14px 225px 14px 255px;background:repeating-linear-gradient(45deg,#c4172a 0 8px,#a4192b 8px 16px);font-size:0;box-shadow:2px 3px 0 rgba(91,53,25,.35)}
+.xm-mc.door .gcard.up{background:#fffaf3;font-size:1.9rem}
+.xm-mc.door .gcard.ok{background:#f9e3a0;font-size:1.9rem}
 </style>
 </head>
 <body class="xm-page">
@@ -272,9 +390,7 @@ html{scrollbar-gutter:stable}body.xm-page{overflow-x:clip}
 <header class="hero">
   <div class="hero-in">
     <div class="hero-copy">
-      <div class="kick">The Winter Drop</div>
       <h1 class="title">Christmas <b>2026</b></h1>
-      <div class="hero-rule"></div>
       <div class="by">Tristan &amp; Ann</div>
       <div class="gift-line" id="gift-line"></div>
     </div>
@@ -285,27 +401,20 @@ html{scrollbar-gutter:stable}body.xm-page{overflow-x:clip}
 <main class="xm-main">
   <div class="tag-wrap">
     <svg viewBox="0 0 150 60" aria-hidden="true"><path d="M75 52C60 30 30 20 6 4M75 52C90 30 120 20 144 4" fill="none" stroke="#c4172a" stroke-width="3"/><path d="M75 52C60 30 30 20 6 4M75 52C90 30 120 20 144 4" fill="none" stroke="#fffaf3" stroke-width="3" stroke-dasharray="4 6"/></svg>
-    <div class="tag"><small>To: Bestie Ann</small><p>Merry Christmas! Welcome to the cosy corner of our little website. Grab a hot chocolate (or a very strong tea), open a door a day, and watch the cabin fill up with Christmas until the big gift opening (which is running a little late - January at the earliest, I'll let you know the date).</p><div class="sig">Bestie Tristan xo</div></div>
+    <div class="tag"><small>To: Bestie Ann</small><p>Merry Christmas! Welcome to the cosy corner of our little website. Grab a hot chocolate (or a very strong tea), open a door a day, and watch the cabin fill up with Christmas until the big gift opening!</p><div class="sig">Bestie Tristan xo</div></div>
   </div>
 
   <h2 class="xm-sec">The Advent Calendar</h2>
-  <div class="xm-sec-s">25 doors, all jumbled up - just like a real one</div>
   <div class="dcal-full">
     <svg class="dcal-hang" viewBox="0 0 400 70" aria-hidden="true"><path d="M50 70L200 14M350 70L200 14" stroke="#c4172a" stroke-width="7" fill="none"/><path d="M50 70L200 14M350 70L200 14" stroke="#f6dc7a" stroke-width="2" stroke-dasharray="3 6" fill="none"/><circle cx="200" cy="12" r="9" fill="#f6dc7a" stroke="#a8741f" stroke-width="2"/><path d="M200 18C170 -2 160 22 186 26ZM200 18C230 -2 240 22 214 26Z" fill="#c4172a" stroke="#7d1020"/><circle cx="200" cy="20" r="5" fill="#a4192b"/></svg>
     <div class="dcal-board">
-      <div class="dcal-head">
-        <div class="dcal-title">Advent 2026<span id="dcal-sub">open today's door!</span></div>
-        <div class="dcal-stats"><div class="row"><span id="dcal-st1"></span><span id="dcal-st2"></span><span id="dcal-st3"></span></div><div class="dcal-bar"><i id="dcal-fill"></i></div></div>
-      </div>
-      <div class="dcal-legend"><span><i class="lg-new"></i>not opened yet</span><span><i class="lg-half"></i>opened, not solved</span><span><i class="lg-done"></i>solved (3 stars glows)</span></div>
+      <div class="dcal-head"><div class="dcal-stats" id="dcal-st"></div></div>
       <div class="dcal-grid" id="dcal-grid"></div>
-      <div class="dcal-hint" id="dcal-hint"></div>
-      <div class="dcal-tools"><button class="dcal-tool" id="dcal-find" type="button">✨ find today's door</button><button class="dcal-tool" id="dcal-reset" type="button">reset all doors</button></div>
+      <div class="dcal-foot"><button class="dcal-tool" id="dcal-reset" type="button">reset all doors</button></div>
     </div>
   </div>
 
   <h2 class="xm-sec">The Cosy Cabin</h2>
-  <div class="xm-sec-s">it gets a little more Christmassy every day</div>
   <div class="xm-w wide cb-wrap" style="margin-top:3.4rem">
     <svg class="cb-garland" viewBox="0 0 1000 90" aria-hidden="true"><path d="M0 22Q125 86 250 26T500 26T750 26T1000 22" fill="none" stroke="#1f7a4d" stroke-width="22" stroke-linecap="round"/><path d="M0 22Q125 86 250 26T500 26T750 26T1000 22" fill="none" stroke="#135c37" stroke-width="7" stroke-dasharray="4 11"/><g id="cb-gl"></g><g id="bw"><path d="M130 36C90 6 74 60 118 64ZM130 36C170 6 186 60 142 64Z" fill="#c4172a" stroke="#7d1020" stroke-width="2"/><path d="M122 56l-14 30M138 56l14 30" stroke="#c4172a" stroke-width="8" stroke-linecap="round"/><circle cx="130" cy="46" r="8" fill="#a4192b"/></g><use href="#bw" transform="translate(740 0)"/></svg>
     <div class="cb-frame">
@@ -315,7 +424,6 @@ html{scrollbar-gutter:stable}body.xm-page{overflow-x:clip}
   </div>
 
   <h2 class="xm-sec">Pull a Cracker</h2>
-  <div class="xm-sec-s">pick an end and pull - Tristan holds the other. The bigger half wins the goodies!</div>
   <div class="xm-w">
     <div class="cr-stage" id="cr-stage">
       <svg class="cr-svg" id="cr-svg" viewBox="-70 0 780 200" aria-label="A Christmas cracker - grab an end and pull">
@@ -341,14 +449,12 @@ html{scrollbar-gutter:stable}body.xm-page{overflow-x:clip}
         <rect id="hitL" x="-20" y="40" width="190" height="120" fill="transparent"/><rect id="hitR" x="470" y="40" width="190" height="120" fill="transparent"/>
         <g id="cr-fxpos"><g id="cr-fx"><polygon points="320,10 338,60 392,36 366,86 420,100 366,114 392,164 338,140 320,190 302,140 248,164 274,114 220,100 274,86 248,36 302,60" fill="#f6dc7a" stroke="#fffaf3" stroke-width="4"/><text x="320" y="112" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="44" fill="#a4192b">BANG!</text></g></g>
       </svg>
-      <div class="cr-hint" id="cr-hint">pick an end, hold it and pull away</div>
     </div>
     <div class="cr-btns"><button class="btn" id="cr-auto" type="button">or pull it for me</button></div>
     <div class="cr-prize" id="cr-prize"></div>
   </div>
 
   <h2 class="xm-sec">Dutch word of the day</h2>
-  <div class="xm-sec-s">a little postcard, fresh each morning</div>
   <div class="pc">
     <div><div class="lbl">Voor Ann ♡</div><div class="du-word" id="du-w"></div><div class="du-en" id="du-e"></div></div>
     <div class="pc-stamp"><span>🎄</span><small>KERST<br>2026</small></div>
@@ -358,7 +464,7 @@ html{scrollbar-gutter:stable}body.xm-page{overflow-x:clip}
   <div class="xm-foot">happy Christmas, Bestie Ann ♡ 🎅</div>
 </main>
 
-<div class="xm-modal" id="xm-modal"><div class="xm-mc"><button class="xm-x" id="xm-x" aria-label="Close">✕</button><div class="g" id="m-g"></div><div class="ty" id="m-ty"></div><h3 id="m-h"></h3><div class="tx" id="m-tx"></div><div class="sg">Bestie Tristan xo</div></div></div>
+<div class="xm-modal" id="xm-modal" role="dialog" aria-modal="true" aria-label="Advent door"><div class="xm-mc"><button class="xm-x" id="xm-x" aria-label="Close">✕</button><i class="tape" id="m-tape"></i><div class="mhd" id="m-hd"><div class="g" id="m-g"></div><div class="ty" id="m-ty"></div><h3 id="m-h"></h3></div><div class="tx" id="m-tx"></div><div class="sg">Bestie Tristan xo</div></div></div>
 
 <script src="js/bestie_storage.js"></script>
 <script src="js/nav.js"></script>
@@ -489,9 +595,23 @@ html{scrollbar-gutter:stable}body.xm-page{overflow-x:clip}
 
   /* =============== modal =============== */
   const modal = $('xm-modal');
-  function showMsg(g, ty, h, html){ modal.querySelector('.xm-mc').classList.remove('grand'); $('m-g').textContent = g; $('m-ty').textContent = ty; $('m-h').textContent = h; $('m-tx').innerHTML = html; modal.classList.add('show'); }
-  $('xm-x').onclick = () => modal.classList.remove('show');
-  modal.addEventListener('click', e => { if(e.target === modal) modal.classList.remove('show'); });
+  function showMsg(g, ty, h, html){ modal.querySelector('.xm-mc').classList.remove('grand', 'door', 'won'); $('m-hd').className = 'mhd'; $('m-tape').className = 'tape'; $('m-g').textContent = g; $('m-ty').textContent = ty; $('m-h').textContent = h; $('m-tx').innerHTML = html; modal.classList.add('show'); }
+  /* the popup grows out of the door you tapped and shrinks back into it */
+  let origin = null, closing = false; const BG = ['rgba(4,12,10,0)', 'rgba(4,12,10,.82)'], calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function aim(card, r){ const c = card.getBoundingClientRect(), w = Math.min(r.width, c.width), h = Math.min(r.height, c.height);
+    return { t:'translate(' + (r.left + r.width / 2 - c.left - c.width / 2).toFixed(1) + 'px,' + (r.top + r.height / 2 - c.top - c.height / 2).toFixed(1) + 'px)', c:'inset(' + ((c.height - h) / 2).toFixed(1) + 'px ' + ((c.width - w) / 2).toFixed(1) + 'px round 18px)' }; }
+  function flipIn(el){ origin = el; closing = false; $('xm-x').focus({ preventScroll:true }); if(!el || calm()) return;
+    const card = modal.querySelector('.xm-mc'), f = aim(card, el.getBoundingClientRect());
+    modal.animate({ backgroundColor:BG }, { duration:320, easing:'ease-out' });
+    card.animate([{ transform:f.t, clipPath:f.c, filter:'brightness(1.7)' }, { transform:'none', clipPath:'inset(0px 0px round 6px)', filter:'brightness(1)' }], { duration:580, easing:'cubic-bezier(.2,.85,.25,1)' }); }
+  function closeModal(){ if(!modal.classList.contains('show') || closing) return; const card = modal.querySelector('.xm-mc'), back = origin;
+    if(!back || calm() || !card.classList.contains('door')){ modal.classList.remove('show'); return; }
+    closing = true; const f = aim(card, back.getBoundingClientRect());
+    const a = card.animate([{ transform:'none', clipPath:'inset(0px 0px round 6px)', opacity:1 }, { transform:f.t, clipPath:f.c, opacity:.5 }], { duration:300, easing:'cubic-bezier(.5,0,.75,.2)', fill:'forwards' }), b = modal.animate({ backgroundColor:BG.slice().reverse() }, { duration:300, fill:'forwards' });
+    a.onfinish = () => { modal.classList.remove('show'); a.cancel(); b.cancel(); closing = false; back.focus({ preventScroll:true }); }; }
+  $('xm-x').onclick = closeModal;
+  modal.addEventListener('click', e => { if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
 
   /* =============== door progress (saved per person by bestie_storage.js) =============== */
   const KEY = 'xmas26_adv'; let ST = {}; try{ ST = JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){}
@@ -559,17 +679,25 @@ html{scrollbar-gutter:stable}body.xm-page{overflow-x:clip}
   }
   function modalConfetti(n){ const layer = $('xm-modal'), cols = ['#c4172a','#f6dc7a','#1f7a4d','#2b8fb0','#e8a6c4']; for(let i = 0; i < (n || 46); i++){ const e = document.createElement('i'); e.className = 'mcf'; e.style.background = cols[i % cols.length]; e.style.setProperty('--x', ((Math.random() - .5) * 560).toFixed(0) + 'px'); e.style.setProperty('--y', (60 + Math.random() * 460).toFixed(0) + 'px'); e.style.setProperty('--r', ((Math.random() - .5) * 720).toFixed(0) + 'deg'); e.style.animationDelay = (Math.random() * .3).toFixed(2) + 's'; layer.appendChild(e); setTimeout(() => e.remove(), 2400); } }
   function skyStars(card){ const sky = document.createElement('div'); sky.className = 'gsky'; let h = ''; for(let i = 0; i < 54; i++){ const sz = (Math.random() * 2.2 + .8).toFixed(1); h += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;top:' + (Math.random() * 100).toFixed(1) + '%;width:' + sz + 'px;height:' + sz + 'px;opacity:' + (Math.random() * .6 + .3).toFixed(2) + ';animation-delay:-' + (Math.random() * 4).toFixed(1) + 's;animation-duration:' + (2 + Math.random() * 3).toFixed(1) + 's"></i>'; } sky.innerHTML = h; card.insertBefore(sky, card.firstChild); }
+  function showWon(d, sc, view, play){
+    const s = sc || DS(d).s || 1, top = scoreHTML(s), full = bonusHTML(d, sc), rest = full.indexOf(top) === 0 ? full.slice(top.length) : full, box = $('gbonus');
+    box.innerHTML = '<div class="wtabs"><button type="button" class="wt" data-v="r">stars</button><button type="button" class="wt" data-v="p">prize</button></div>'
+      + '<section class="wsec" data-v="r"><div class="wstars" aria-label="' + s + ' of 3 stars">' + stars(s) + '</div><div class="wsay">' + ['', 'Solved!', 'Nicely done', 'Flawless'][s] + '</div><button class="gbtn wgo" id="gnext" type="button">open my prize</button><button class="glink" id="gagain" type="button">play it again</button></section>'
+      + '<section class="wsec" data-v="p">' + rest + '<div class="sig">Bestie Tristan xo</div></section>';
+    const set = v => { box.querySelectorAll('.wsec').forEach(x => x.hidden = x.dataset.v !== v); box.querySelectorAll('.wt').forEach(x => x.classList.toggle('on', x.dataset.v === v)); };
+    box.querySelectorAll('.wt').forEach(x => x.onclick = () => set(x.dataset.v)); $('gnext').onclick = () => set('p'); $('gagain').onclick = play; set(view); }
   function openDoor(d){
     const g = GAMES[d], grand = d === 25, card = document.querySelector('.xm-mc');
     DS(d).v = 1; save();
     showMsg(GL[g.k], grand ? 'the grand finale' : 'mini-game', grand ? 'The Grand Finale' : 'Door ' + d, '<div class="gmeta"><span>' + KN[g.k] + '</span><span class="lv lv' + g.lvl + '">' + LV[g.lvl] + '</span></div><div class="gunlock">win to unlock: ' + LBL[PRIZE[d]] + '</div><div id="ggame"></div><div id="gbonus"></div>');
     card.classList.toggle('grand', grand); card.querySelectorAll('.gsky').forEach(x => x.remove()); if(grand) skyStars(card);
-    const play = () => { $('gbonus').innerHTML = ''; $('ggame').style.display = ''; mount($('ggame'), g, d, sc => {
+    card.classList.add('door'); { const fr = cells[d] && cells[d].querySelector('.dcal-door'), pm = fr && fr.className.match(/\bp\d\b/); $('m-tape').className = 'tape' + (pm ? ' ' + pm[0] : ''); }
+    const play = () => { card.classList.remove('won'); $('gbonus').innerHTML = ''; $('ggame').style.display = ''; mount($('ggame'), g, d, sc => {
       DS(d).w = 1; DS(d).v = 1; DS(d).s = Math.max(DS(d).s || 0, sc || 1); save(); paint(d); stats();
-      setTimeout(() => { $('ggame').style.display = 'none'; card.scrollTop = 0; card.querySelector('.gunlock').textContent = 'unlocked: ' + LBL[PRIZE[d]] + ' ✓'; $('gbonus').innerHTML = bonusHTML(d, sc) + '<button class="glink" id="gagain" type="button">play the game again</button>'; $('gagain').onclick = play; modalConfetti(grand ? 110 : 46); }, 500); }); };
-    if(DS(d).w){ card.querySelector('.gunlock').textContent = 'unlocked: ' + LBL[PRIZE[d]] + ' ✓'; $('ggame').innerHTML = ''; $('gbonus').innerHTML = bonusHTML(d) + '<button class="glink" id="gagain" type="button">play the game again (best: ' + stars(DS(d).s || 1) + ')</button>'; $('gagain').onclick = play; }
+      setTimeout(() => { card.classList.add('won'); $('ggame').style.display = 'none'; card.scrollTop = 0; card.querySelector('.gunlock').textContent = 'unlocked: ' + LBL[PRIZE[d]] + ' ✓'; showWon(d, sc, 'r', play); modalConfetti(grand ? 110 : 46); }, 500); }); };
+    if(DS(d).w){ card.classList.add('won'); card.querySelector('.gunlock').textContent = 'unlocked: ' + LBL[PRIZE[d]] + ' ✓'; $('ggame').innerHTML = ''; showWon(d, 0, 'p', play); }
     else play();
-    paint(d); stats();
+    paint(d); stats(); flipIn(cells[d]);
   }
 
   /* =============== ADVENT: two hand-made jigsaw layouts, fixed shuffled order =============== */
@@ -593,14 +721,14 @@ html{scrollbar-gutter:stable}body.xm-page{overflow-x:clip}
     SL.forEach((s, i) => { const d = assign[i], g = GAMES[d], shape = shapeOf(s, i), isG = d === 25, open = inDec ? d <= day : jan;
       const el = document.createElement('div'); el.setAttribute('role', 'button'); el.tabIndex = 0; el.dataset.d = d; el.setAttribute('aria-label', 'Door ' + d);
       el.className = 'dcal-cell shape-' + shape + (isG ? ' grand' : '') + (open ? ' open' : ' shut') + (inDec && d === day ? ' today' : '');
-      el.style.cssText = 'grid-column:' + s[0] + '/span ' + s[2] + ';grid-row:' + s[1] + '/span ' + s[3] + ';--rot:' + (isG ? 0 : (((d * 7) % 5 - 2) * .5)) + 'deg';
+      el.style.cssText = 'grid-column:' + s[0] + '/span ' + s[2] + ';grid-row:' + s[1] + '/span ' + s[3] + ';--rot:' + (isG ? 0 : (((d * 7) % 5 - 2) * .5)) + 'deg;--tilt:' + (((d * 37) % 25) - 12) + 'deg';
       const back = '<span class="dcal-back' + (isG ? ' grand-back' : '') + '"><i class="bk-glyph">' + GL[g.k] + '</i><span class="bk-t">' + (isG ? 'The Grand Finale' : 'Door ' + d) + '</span><span class="bk-k">' + KN[g.k] + '</span><span class="bk-lvl lv' + g.lvl + '">' + LV[g.lvl] + '</span><span class="bk-st"></span><button type="button" class="dcal-x" aria-label="close door ' + d + '">✕</button></span>';
       el.innerHTML = isG ? back + '<span class="gd gdl"><span class="pn"></span></span><span class="gd gdr"><span class="pn"></span></span><span class="g-seal">' + miniWreath() + '<b>25</b></span><small class="g-lock">opens Christmas Day</small><i class="gsp">✦</i><i class="gsp">✧</i><i class="gsp">✦</i><i class="gsp">✧</i><i class="bd"></i>'
         : back + '<span class="dcal-door p' + ((d * 3 + i) % 8) + ' ' + (area(s) >= 4 ? 'sz2' : 'sz1') + '"><span class="pn"></span><i class="dd dd' + (d % 4) + '"></i><b>' + d + '</b><i class="kn"></i><i class="bd"></i></span>';
       const act = ev => {
         if(ev && ev.target.closest && ev.target.closest('.dcal-x')){ DS(d).o = 0; save(); paint(d); return; }
-        if(!open){ el.classList.remove('nope'); void el.offsetWidth; el.classList.add('nope'); $('dcal-hint').textContent = 'Door ' + d + ' opens on ' + d + ' December ♡'; return; }
-        if(!DS(d).o){ DS(d).o = 1; DS(d).v = 1; save(); paint(d); stats(); setTimeout(() => openDoor(d), 700); return; }
+        if(!open){ el.classList.remove('nope'); void el.offsetWidth; el.classList.add('nope'); let l = el.querySelector('.lk'); if(!l){ l = document.createElement('i'); l.className = 'lk'; el.appendChild(l); } l.textContent = 'opens ' + d + ' Dec'; el.classList.add('tell'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('tell'), 1800); return; }
+        if(!DS(d).o){ DS(d).o = 1; DS(d).v = 1; save(); paint(d); stats(); setTimeout(() => openDoor(d), 520); return; }
         openDoor(d);
       };
       el.onclick = act; el.onkeydown = e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); act(); } };
@@ -611,16 +739,11 @@ html{scrollbar-gutter:stable}body.xm-page{overflow-x:clip}
     cls.toggle('swung', !!st.o && cls.contains('open')); ['st-new', 'st-half', 'st-done'].forEach(c => cls.remove(c)); cls.add(st.w ? 'st-done' : (st.v ? 'st-half' : 'st-new'));
     const t = el.querySelector('.bk-st'); if(t) t.textContent = st.w ? stars(st.s || 1) : 'tap to play'; cls.toggle('s3', st.s === 3);
     el.setAttribute('aria-label', 'Door ' + d + (st.w ? ', solved' : (st.v ? ', opened, not solved' : ', not opened yet'))); }
-  function stats(){ let v = 0, w = 0, sc = 0; for(let d = 1; d <= 25; d++){ if(DS(d).v) v++; if(DS(d).w){ w++; sc += DS(d).s || 1; } } $('dcal-st1').textContent = '🚪 opened ' + v + ' / 25'; $('dcal-st2').textContent = '✅ solved ' + w + ' / 25'; $('dcal-st3').textContent = '⭐ stars ' + sc + ' / 75'; $('dcal-fill').style.width = (sc / 75 * 100) + '%'; }
+  function stats(){ let v = 0, sc = 0; for(let d = 1; d <= 25; d++){ if(DS(d).v) v++; if(DS(d).w) sc += DS(d).s || 1; } $('dcal-st').textContent = v + ' of 25 opened, ' + sc + ' of 75 stars'; }
   function sizeRows(){ const cols = wide ? 10 : 6, u = (grid.clientWidth - (cols - 1) * GAPS()) / cols; if(u > 20) grid.style.gridAutoRows = (u * (wide ? 1.02 : 1.08)).toFixed(1) + 'px'; }
   build(); stats();
   matchMedia('(min-width: 1000px)').addEventListener('change', build); window.addEventListener('resize', sizeRows);
-  $('dcal-reset').onclick = () => { if(!confirm('Close every door and clear all your advent progress on this device?')) return; ST = {}; try{ localStorage.removeItem(KEY); }catch(e){} for(let d = 1; d <= 25; d++) paint(d); stats(); $('dcal-hint').textContent = 'Everything is reset ♡'; };
-  const todayEl = inDec && day <= 25 ? cells[day] : null;
-  if(todayEl) $('dcal-find').onclick = () => { todayEl.scrollIntoView({ behavior:'smooth', block:'center' }); todayEl.classList.remove('ping'); void todayEl.offsetWidth; todayEl.classList.add('ping'); };
-  else $('dcal-find').style.display = 'none';
-  $('dcal-hint').textContent = inDec ? 'Today is door ' + Math.min(day, 25) + ' - hunt for it in the jumble!' : (jan ? 'All the doors are open for you - tap any one.' : 'The doors start opening on 1 December.');
-  $('dcal-sub').textContent = inDec ? 'open today\'s door!' : 'opens 1 December';
+  $('dcal-reset').onclick = () => { if(!confirm('Close every door and clear all your advent progress on this device?')) return; ST = {}; try{ localStorage.removeItem(KEY); }catch(e){} for(let d = 1; d <= 25; d++) paint(d); stats();  };
 
   /* =============== CABIN =============== */
   const CX = 450, S = [];
@@ -683,7 +806,7 @@ html{scrollbar-gutter:stable}body.xm-page{overflow-x:clip}
   const decs = Array.from(document.querySelectorAll('#cb-svg .dec'));
   const pending = [];
   decs.forEach(el => { const d = +el.dataset.d; if(todayPop && d === progress) pending.push(el); else if(d <= progress) el.classList.add('on'); });
-  $('cb-t').textContent = !inDec && !jan ? 'The cabin is waiting for December...' : (todayPop ? 'Day ' + day + ' in the cabin' : 'The star is on - happy Christmas ♡');
+  $('cb-t').textContent = !inDec && !jan ? 'The cabin is waiting for December...' : (todayPop ? 'Day ' + day : 'The star is on - happy Christmas ♡');
   function spark(el){
     const svg = $('cb-svg'), b = el.getBBox(), cx = b.x + b.width / 2, cy = b.y + b.height / 2;
     for(let i = 0; i < 8; i++){ const a = i / 8 * Math.PI * 2, g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('transform', 'translate(' + cx + ' ' + cy + ')');
@@ -695,7 +818,7 @@ html{scrollbar-gutter:stable}body.xm-page{overflow-x:clip}
     if(arrived) return; arrived = true;
     pending.forEach((el, i) => setTimeout(() => { el.classList.add('on', 'pop'); spark(el); }, 350 + i * 650));
     const names = Array.from(new Set(pending.map(e => e.dataset.n)));
-    setTimeout(() => { const n = $('cb-n'); n.textContent = names.length ? '✨ new today: ' + names.join(' & ') : ''; n.classList.add('show'); }, 700 + pending.length * 650);
+    setTimeout(() => { const n = $('cb-n'); n.textContent = names.length ? 'new today: ' + names.join(' & ') : ''; n.classList.add('show'); }, 700 + pending.length * 650);
   }
   if(pending.length){ if('IntersectionObserver' in window){ const io = new IntersectionObserver(es => { if(es[0].isIntersecting){ io.disconnect(); arrive(); } }, { threshold: .5 }); io.observe($('cb-svg')); } else arrive(); }
 
