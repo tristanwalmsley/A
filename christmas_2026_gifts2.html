@@ -260,6 +260,7 @@ body[data-z="3"] #mid{background-image:url("data:image/svg+xml,<svg xmlns='http:
 .walk.fast{animation:fi .15s}
 .pad{position:absolute;left:0;right:0;bottom:24%;display:flex;justify-content:space-between;padding:0 3%;z-index:8;pointer-events:none}.pad b{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;margin:3px;background:rgba(10,12,20,.8);border:2px solid #4f8;border-radius:50%;color:#dfe;font:700 .9rem Georgia,serif;touch-action:none}.dp{display:grid;grid-template-columns:repeat(3,auto);grid-template-areas:". w ." "a s d"}.dp [data-k=w]{grid-area:w}.dp [data-k=a]{grid-area:a}.dp [data-k=s]{grid-area:s}.dp [data-k=d]{grid-area:d}.pb{display:flex;align-items:flex-end}
 .dm{position:absolute;transform:translate(-50%,-100%);z-index:3;color:#9fe8b4;font:.72rem Georgia,serif;background:rgba(0,0,0,.55);padding:.05rem .4rem;border-radius:4px;pointer-events:none;white-space:nowrap}
+.hv{position:absolute;inset:0;z-index:6;pointer-events:none;background:radial-gradient(ellipse at center,transparent 30%,rgba(0,0,0,.93) 85%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:16%}.hv::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.6) 0 3px,transparent 3px 13px)}.hv p{position:relative;z-index:1;color:#cbb;font:italic 1.1rem Georgia,serif;margin:0 0 .6rem;text-shadow:0 0 6px #000}.hv .btn{position:absolute;top:8%;right:4%;z-index:1;pointer-events:auto}
 
 .camv{width:min(520px,92vw);aspect-ratio:4/3;background:#031a0c;border:8px solid #2c3a46;position:relative;overflow:hidden;box-shadow:0 0 40px #4f8}.camn{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 4px)}.orb{position:absolute;width:30px;height:30px;border-radius:50%;background:radial-gradient(#e8ffe8,#4f8 55%,transparent 70%);animation:orbf 4s ease-in-out infinite}@keyframes orbf{50%{transform:translate(40px,-26px) scale(1.3)}}
 </style></head><body>
@@ -538,7 +539,7 @@ const nse=(d,v,f,q,dl)=>{const a=au();if(!a||typeof nz=='undefined'||!nz)return;
 const whisper=t=>{try{const u=new SpeechSynthesisUtterance(t);u.pitch=.05;u.rate=.5;u.volume=.7;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
 const cin=(L,cb)=>{const d=document.createElement("div");d.className="cin";V.appendChild(d);let k=0;(function nx(){if(k>=L.length){d.remove();cb&&cb();return}typeTo(d,L[k++],()=>setTimeout(nx,1300))})()};
 const stopAll=()=>{cancelAnimationFrame(raf);raf=0;clearInterval(iv);clearInterval(G.hb);clearInterval(G.hm);iv=0;tms.forEach(clearTimeout);tms=[];try{speechSynthesis.cancel()}catch(e){}};
-const leaveHouse=()=>{stopAll();G.room=-1;G.hunt=null;G.tool='';G.torch=false;V.classList.remove("strobe","hunting","flk","uvm","shk")};
+const leaveHouse=()=>{stopAll();G.hiding=0;V.querySelectorAll(".hid,.hv").forEach(e=>e.remove());G.room=-1;G.hunt=null;G.tool='';G.torch=false;V.classList.remove("strobe","hunting","flk","uvm","shk")};
 const lampsOn=k=>Object.values(G.lamps[k]||{}).filter(Boolean).length;
 const lvl=k=>!G.power?0:G.lights[k]?1:lampsOn(k)?.55:0;
 const lit=k=>lvl(k)>=1;
@@ -789,7 +790,7 @@ const clk=(hs,pi,px,py)=>{const k=G.room,R=rcache(k),vis=lvl(k)>0||G.torch,t=G.t
  if(G.hunt){const hh=hs?hs.dataset.n:null;if(hh=="h"){if(CLOSED.has(k))return msg("It’s jammed shut!");return hideIn()}if(hh=="0"||(k==0&&hh=="5"))return useExit(k,+hh);return msg("RUN or HIDE!")}
  const hn=hs?hs.dataset.n:null,keepsClick=hs&&(+hn==1||(k==FZ&&+hn==4));
  if(t=="pcam"&&!hs&&!pi)return photo();
- if(pi){if(!vis)return msg("Too dark to see that. Use the light switch, or a flashlight.");return itemMenu(pi)}
+ if(pi)return itemMenu(pi);
  if(hs){
   if(hn=="h"){if(!vis)return msg("Too dark to find it.");if(CLOSED.has(k))return msg("The "+R.hide.nm+" is jammed shut. You can’t hide in there this time.");return hideIn()}
   const i=+hn,H=R.hs[i],nm=H.nm;
@@ -883,34 +884,41 @@ const goRoom=(to,key)=>{if(to=="van"){if(G.hunt)return msg("You can’t leave no
  const ms=edgeX?320:RFL[to]!=RFL[from]?1100:600;for(let i=0;i<Math.round(ms/300);i++)later(()=>{nse(.07,.08,420,1);tone(rnd(60,90),0,.08,"triangle",.05)},i*300);later(()=>roomScr(to),ms)};
 /* hunts */
 const jump=cb=>{const d=document.createElement("div");d.className="jump";d.innerHTML=GSVG;V.appendChild(d);tone(900,0,.6,"sawtooth",.22);tone(1300,0,.5,"square",.14);nse(.9,.45,2500,.4);later(()=>{d.remove();cb()},1100)};
-const ghostSpeed=(same,d)=>{const H=G.hunt,g=H.g,mv=P.mv;let s=38;
- switch(GN){case"Revenant":s=same?66:22;if(G.hiding)s=20;break;case"Hantu":s=tempNow(g.room)<4?54:30;break;case"Jinn":s=G.power&&d>50?58:36;break;case"Deogen":s=d<40?20:d<90?34:58;break;case"Aswang":s=same?Math.min(64,26+(G.age-H.t0)*3):24;break;case"Thaye":s=Math.max(26,56-G.age/12);break;case"Raiju":s=Object.entries(G.placed).some(([t,p])=>p.room==g.room&&["vcam","dots","motion","sound","emf","spirit"].includes(t))||["emf","spirit","pcam"].includes(G.tool)?56:30;break;case"Demon":s=42;break;case"Moroi":s=32+(100-G.sanity)*.28;break;case"Dayan":s=mv?48:28;break;case"Deildegast":s=Math.max(30,62-6*Object.keys(G.placed).length);break;case"Obambo":s=H.agg?58:30;break;case"Kormos":s=same&&!mv&&d>50?18:40;break}
- return s};
+const ghostSpeed=(same,d)=>{const H=G.hunt,g=H.g,mv=P.mv;let s=38;const nm=(GN=="The Mimic"?H.mim:GN).replace(/^The /,"");
+ switch(nm){case"Revenant":s=same?66:22;if(G.hiding)s=20;break;case"Hantu":s=tempNow(g.room)<4?54:30;break;case"Jinn":s=G.power&&d>50?58:36;break;case"Deogen":s=d<40?20:d<90?34:58;break;case"Aswang":s=same?Math.min(64,26+(G.age-H.t0)*3):24;break;case"Thaye":s=Math.max(26,56-G.age/12);break;case"Raiju":s=Object.entries(G.placed).some(([t,p])=>p.room==g.room&&["vcam","dots","motion","sound","emf","spirit"].includes(t))||["emf","spirit","pcam"].includes(G.tool)?56:30;break;case"Demon":s=42;break;case"Moroi":s=32+(100-G.sanity)*.28;break;case"Dayan":s=mv?48:28;break;case"Deildegast":s=Math.max(30,62-6*Object.keys(G.placed).length);break;case"Obambo":s=G.mood?58:30;break;case"Gallu":s=H.rage?52:30;break;case"Twins":s=H.tw?46:34;break;case"Mare":s=lit(g.room)?34:46;break;case"Oni":s=42;break;case"Wraith":s=40;break;case"Phantom":s=36;break;case"Shade":s=33;break;case"Yokai":s=36;break;case"Banshee":s=same?40:36;break;case"Myling":s=36;break;case"Spirit":s=37;break;case"Kormos":s=same&&!mv&&d>50?18:40;break}
+ if(G.hiding&&!H.saw&&nm!="Revenant")s=Math.min(s,30);return s};
 const startHunt=()=>{const k=G.room;const g={room:GR,x:rnd(30,130),y:rnd(64,80),pause:1.5,nx:null,tr:0,f:1};if(GR==k)g.x=P.x<80?rnd(118,145):rnd(15,42);
- G.hunt={t0:G.age,len:rr(35,50),g,seq:false,catch:false,agg:Math.random()<.5,hbT:0,st:0};V.classList.add("hunting");addClip("ghost",GR);
+ G.hunt={t0:G.age,len:rr(35,50),g,seq:false,catch:false,agg:Math.random()<.5,hbT:0,st:0,fl:0,saw:false,srch:0,tw:Math.random()<.5,rage:Math.random()<.5,mim:pick(GHN.filter(x=>x!="The Mimic"))};V.classList.add("hunting");addClip("ghost",GR);
  if(G.power&&Math.random()<.6){G.lights[k]=false;G.lamps[k]={}}setDark();flicker();upd();const h=$("hout");if(h)h.disabled=true;
  tone(60,0,3,"sawtooth",.1);nse(1.5,.1,400,.5);msg("👻 IT’S HUNTING! RUN OR HIDE! "+(HL[GN=="The Mimic"?"Mimic":GN=="The Twins"?"Twins":GN]||"")+(GR==k?"":" It’s coming from the "+RN[GR].toLowerCase()+"…"))};
 const huntStep=dt=>{const H=G.hunt;if(!H)return;const g=H.g,same=g.room==G.room,rm=rcache(G.room),bf=bfs(g.room,G.room);
- if(G.age-H.t0>H.len&&!H.seq&&!H.catch){msg("The air warms. The hunt is over.");return endHunt()}
- const dist=same?Math.abs(g.x-P.x):160+bf.dist*60;H.hbT-=dt;if(H.hbT<=0){tone(52,0,.25,"sine",.3);tone(52,.2,.25,"sine",.22);H.hbT=clamp(.3+dist/200,.35,1.1)}
+ if(G.age-H.t0>H.len&&!H.catch){msg(G.hiding?"The house falls quiet. It’s gone.":"The air warms. The hunt is over.");return endHunt()}
+ const dist=same?Math.abs(g.x-P.x):160+bf.dist*60;
+ H.hbT-=dt;if(H.hbT<=0){const v=clamp(.5-dist/380,.1,.5);tone(52,0,.25,"sine",v);tone(52,.2,.25,"sine",v*.75);H.hbT=clamp(.3+dist/200,.35,1.1)}
+ H.fl-=dt;if(H.fl<=0){H.fl=rnd(.5,2)*(dist<70?.45:1);flicker()}
  if(g.pause>0){g.pause-=dt;return}
  const sp=ghostSpeed(same,dist);
- if(same){let tx=P.x;if(G.hiding&&rm.hide)tx=rm.hide.x;const dx=tx-g.x,dy=P.y-g.y;g.x+=Math.sign(dx)*Math.min(Math.abs(dx),sp*dt);g.y+=Math.sign(dy)*Math.min(Math.abs(dy),sp*.5*dt);if(Math.abs(dx)>2)g.f=dx>0?1:-1;
-  H.st-=dt;if(H.st<=0){H.st=.5;nse(.1,.08+Math.max(0,1-dist/120)*.3,170,1.2)}
-  if(G.hiding){if(Math.abs(g.x-tx)<14&&!H.seq){H.seq=true;hideSeq()}}
+ if(same){const hx=rm.hide?rm.hide.x:80;let tx=P.x,ty=P.y;
+  if(G.hiding){if(H.saw){tx=hx;ty=clamp(P.y,70,82)}else{if(g.wt==null||Math.abs(g.x-g.wt)<4){g.wt=rnd(10,150);g.wy=rnd(64,84);if(Math.random()<.4)g.pause=rnd(.8,2)}tx=g.wt;ty=g.wy}}
+  const dx=tx-g.x,dy=ty-g.y;g.x+=Math.sign(dx)*Math.min(Math.abs(dx),sp*dt);g.y+=Math.sign(dy)*Math.min(Math.abs(dy),sp*.5*dt);if(Math.abs(dx)>2)g.f=dx>0?1:-1;
+  H.st-=dt;if(H.st<=0){H.st=.5;nse(.1,.08+Math.max(0,1-dist/120)*.3,170,1.2);if(dist<45)tone(70,0,.4,"sawtooth",.05)}
+  if(G.hiding){const dh=Math.abs(g.x-hx);if(dh<18){H.srch+=dt;if(H.saw){if(Math.random()<(GN=="Deogen"?.3:.17)*dt&&!H.catch){H.catch=true;clearInterval(G.hb);jump(()=>caught());return}}else if(Math.random()<.25*dt){H.saw=true;H.srch=0;msg("It stops by your hiding spot. It’s sniffing…")}
+    if(H.saw&&H.srch>6&&GN!="Deogen"){H.saw=false;H.srch=0;g.wt=null;msg("It loses interest and wanders off…")}}}
   else if(Math.abs(g.x-P.x)<7&&Math.abs(g.y-P.y)<9&&!H.catch){H.catch=true;clearInterval(G.hb);V.classList.remove("shk");jump(()=>caught())}}
  else{const nx=bf.next;if(nx==null)return;if(g.nx!==nx){g.nx=nx;g.tr=70/sp}g.tr-=dt;H.st-=dt;if(H.st<=0){H.st=.6;if(bf.dist==1)nse(.1,.1,150,1.2)}
-  if(g.tr<=0){const from=g.room,key=exitKey(from,nx);g.room=nx;g.x=arrX(from,nx,key);g.y=rnd(66,80);g.f=key=="L"?-1:1;g.pause=1;g.nx=null;if(nx==G.room){flicker();msg("It’s here!")}}}};
+  if(g.tr<=0){const from=g.room,key=exitKey(from,nx);g.room=nx;g.x=arrX(from,nx,key);g.y=rnd(66,80);g.f=key=="L"?-1:1;g.pause=1;g.nx=null;g.wt=null;if(nx==G.room){flicker();msg("It’s here!")}}}};
 const endHunt=()=>{G.hunt=null;clearInterval(G.hb);V.classList.remove("hunting","shk");const g=$("gh");if(g){g.className="";g.style.transform=""}const h=$("hout");if(h)h.disabled=false;const q=V.querySelector("#hp");if(q&&G.hiding)q.textContent="It’s gone quiet. You can step out.";G.next=G.age+rr(35,60);upd()};
 const caught=()=>{const k=G.room,n=G.slots.filter(Boolean).length;G.deaths=(G.deaths||0)+1;
  G.slots.forEach((t,i)=>{if(!t)return;if(t=="salt")G.salt={room:k,pr:[]};G.placed[t]={room:k,x:clamp(Math.round(P.x/1.6)+(i-1)*5,6,94),y:clamp(Math.round(P.y/.9),64,88),t0:G.age,written:false,wr:false,writeAt:G.age+rr(45,110)};G.slots[i]=null});
- G.tool="";G.torch=false;G.hiding=0;V.querySelectorAll(".hid").forEach(e=>e.remove());endHunt();G.sanity=Math.max(15,G.sanity-35);G.next=G.age+rr(60,90);flash();tone(40,0,1.2,"sawtooth",.15);
+ G.tool="";G.torch=false;G.hiding=0;V.querySelectorAll(".hid,.hv").forEach(e=>e.remove());endHunt();G.sanity=Math.max(15,G.sanity-35);G.next=G.age+rr(60,90);flash();tone(40,0,1.2,"sawtooth",.15);
  leaveHouse();cin(["It got you.","You come to in the van, shaking. Your hands are empty.",n?"Everything you carried is lying in the "+RN[k].toLowerCase()+", where you fell.":"The house is waiting.","It’s angrier now. Hunts will come sooner. (Caught: "+G.deaths+")"],()=>scTruck())};
-const hideIn=()=>{if(G.hiding)return;G.hiding=1;const k=G.room,d=document.createElement("div");d.className="hid";d.innerHTML='<div class="slats"></div><div class="gp2">'+GSVG.replace("<svg",'<svg style="width:9rem"')+'</div><p id="hp">'+(G.hunt?"You hold your breath…":"You pull the door shut. It’s very dark in here.")+'</p><button class="btn" id="hout" style="position:absolute;top:6%;right:5%"'+(G.hunt?" disabled":"")+'>Step out</button>';V.appendChild(d);tone(60,0,1,"sawtooth",.04);d.querySelector("#hout").onclick=()=>{if(G.hunt)return;G.hiding=0;d.remove();msg("You step out of the "+rcache(k).hide.nm+".")};};
-const hideSeq=()=>{const o=V.querySelector(".hid");if(!o||!G.hunt)return;const gp=o.querySelector(".gp2"),p=o.querySelector("#hp");if(p)p.textContent="You hold your breath…";if(gp)gp.style.animation="pass2 7s linear forwards";clearInterval(G.hb);G.hb=setInterval(()=>{tone(52,0,.25,"sine",.35);tone(52,.2,.25,"sine",.28)},650);const fast=GN=="Aswang";
- later(()=>{const q=o.querySelector("#hp");if(q)q.textContent="It’s right outside…";nse(1,.1,300,.6)},fast?600:3000);
- later(()=>{if(!G.hunt)return;const fail=!fast&&Math.random()<(GN=="Deogen"?.35:.08);if(fail){clearInterval(G.hb);jump(()=>caught());return}clearInterval(G.hb);G.sanity-=5;endHunt();const h=$("hout");if(h)h.disabled=false;const q=o.querySelector("#hp");if(q)q.textContent="It drifts away, humming. It’s safe to step out.";msg("It drifts past, humming. (−5% sanity)")},fast?1800:7200)};
-const flee=()=>{leaveHouse();V.querySelectorAll(".hid").forEach(e=>e.remove());cin(["Your sanity is gone.","You stumble back to the van, shaking. Your evidence is safe."],()=>scTruck())};
+const hideIn=()=>{if(G.hiding)return;const k=G.room,H=G.hunt,R=rcache(k);G.hiding=1;P.tx=null;P.act=null;P.mv=0;if(R.hide)P.x=R.hide.x;
+ const d=document.createElement("div");d.className="hv";d.innerHTML='<p id="hp">'+(H?"You hold your breath… it’s still hunting.":"You pull the door shut. It’s very dark in here.")+'</p><button class="btn" id="hout">Step out</button>';V.appendChild(d);tone(60,0,1,"sawtooth",.04);
+ if(H){const g=H.g;H.saw=g.room==k&&(GN=="Deogen"||(Math.abs(g.x-P.x)<90&&Math.random()<.7));H.srch=0;g.wt=null;if(H.saw)msg("It saw you slip inside…");
+  if(GN=="Aswang"&&g.room==k)later(()=>{if(G.hunt&&G.hiding){msg("It lost you the instant you hid.");endHunt()}},1600)}
+ d.querySelector("#hout").onclick=()=>{G.hiding=0;d.remove();msg(G.hunt?"You burst out of the "+R.hide.nm+"!":"You step out of the "+R.hide.nm+".")}};
+const flee=()=>{G.sanity=30;G.next=G.age+rr(60,90);leaveHouse();V.querySelectorAll(".hid,.hv").forEach(e=>e.remove());cin(["Your sanity is gone.","You stumble back to the van, shaking. Your evidence is safe."],()=>scTruck())};
+const thr=()=>{const b=GHOST[5];switch(GN){case"Mare":return lit(GR)?40:60;case"Thaye":return Math.max(15,75-G.age/12);case"Dayan":return b+(P.mv?10:-10);case"Obambo":if(G.mood===undefined)G.mood=Math.random()<.5;return G.mood?65:10;case"Deogen":return 40;case"Shade":return 35;case"Demon":return 70;case"Raiju":return 65;case"Onryo":return 60}return b};
 /* the clock */
 const tick=()=>{if(!V.classList.contains("on")||!iv){clearInterval(iv);return}
  if(scr!="room"&&scr!="map"&&scr!="walk")return;const dt=.5,now=Date.now(),k=G.room;G.age+=dt;
@@ -921,7 +929,7 @@ const tick=()=>{if(!V.classList.contains("on")||!iv){clearInterval(iv);return}
  const vc=G.placed.vcam;if(vc&&vc.room==GR&&ORBS){const c=(G.age-vc.t0)%40;if(G.age-vc.t0>26&&c>=26&&c<35)addClip("orb",GR)}
  if(G.age>=G.nextAct){G.nextAct=G.age+rr(16,38)*(.55+G.sanity/220)*(AF[GN]||1)*(GN=="Thaye"?1+G.age/700:1);ghostAct()}
  if(G.age>=G.nextEv){G.nextEv=G.age+rr(70,130)*(EF[GN]||1);ghostEvent()}
- if(scr=="room"){const th=GN=="Mare"?(lit(GR)?40:60):GHOST[5]+5*(G.deaths||0);if(!G.hunt&&G.age>=G.next&&now>G.calm&&G.sanity<th){const c=G.placed.cross;if(c&&c.room==GR&&!c.burnt){burnCross();G.next=G.age+rr(25,40)}else startHunt()}devUpd();upd()}};
+ if(scr=="room"){const th=thr()+5*(G.deaths||0);if(!G.hunt&&G.age>=G.next&&now>G.calm&&G.sanity<th){const c=G.placed.cross;if(c&&c.room==GR&&!c.burnt){burnCross();G.next=G.age+rr(25,40)}else startHunt()}devUpd();upd()}};
 /* the player */
 let lastT=0;
 const nearest=()=>{const k=G.room,R=rcache(k);let best=null,bd=1e9;const hsd=(h,n)=>{const d=Math.abs(P.x-h.x)-h.w/2;if(d<10&&d<bd){bd=d;best={t:"hs",n,nm:h.nm}}};R.hs.forEach((h,n)=>{if(h)hsd(h,n)});if(R.hide)hsd(R.hide,"h");
@@ -937,7 +945,7 @@ const clickRoom=e=>{if(e.target.closest(".polp,.exm"))return;if(G.hiding)return;
  if(py>=62){P.tx=clamp(px*1.6,0,160);P.ty=clamp(py*.9,60,86);const t=G.tool;P.act=t&&IT[t][2]=="p"?{f:()=>place(t,P.x/1.6,P.y/.9),tol:1.5}:null}};
 const loop=ts=>{if((scr!="room"&&scr!="walk")||!V.classList.contains("on")){raf=0;return}raf=requestAnimationFrame(loop);const dt=Math.min(.05,(ts-lastT)/1000||.016);lastT=ts;
  if(G.hunt)huntStep(dt);
- const H=G.hunt,gh=$("gh");if(gh&&H){if(H.g.room==G.room&&!G.hiding&&scr=="room"){const q=H.g;gh.className="on hunt";gh.style.left=(q.x/1.6)+"%";gh.style.top=((q.y-18)/.9)+"%";gh.style.width=(13+(q.y-60)/24*8)+"%";gh.style.transform="translate(-50%,-50%) scaleX("+(q.f||1)+")";G.vis=Date.now()+300}else gh.className=""}
+ const H=G.hunt,gh=$("gh");if(gh&&H){if(H.g.room==G.room&&scr=="room"){const q=H.g;gh.className="on hunt";gh.style.left=(q.x/1.6)+"%";gh.style.top=((q.y-18)/.9)+"%";gh.style.width=(13+(q.y-60)/24*8)+"%";gh.style.transform="translate(-50%,-50%) scaleX("+(q.f||1)+")";G.vis=Date.now()+300}else gh.className=""}
  if(scr!="room")return;const k=G.room,E=EXIT[k],m=$("vm"),modal=m&&m.classList.contains("on");
  if(!G.hiding&&!modal){const K=keys;let dx=(K.d||K.arrowright?1:0)-(K.a||K.arrowleft?1:0),dy=(K.s||K.arrowdown?1:0)-(K.w||K.arrowup?1:0);
   if(!dx&&!dy&&P.tx!=null){const tol=P.act?P.act.tol:1.5,ex=P.tx-P.x,ey=P.ty!=null?P.ty-P.y:0;if(Math.abs(ex)<=tol&&Math.abs(ey)<=Math.max(tol,1.5)){P.tx=null;P.ty=null;const a=P.act;P.act=null;if(a)a.f()}else{dx=Math.abs(ex)<=tol?0:Math.sign(ex);dy=Math.abs(ey)<=Math.max(tol,1.5)?0:Math.sign(ey)}}else if(dx||dy){P.tx=null;P.act=null}
@@ -948,14 +956,14 @@ const loop=ts=>{if((scr!="room"&&scr!="walk")||!V.classList.contains("on")){raf=
   const pe=P.x<=1.2&&E.L!=null?"L":P.x>=158.8&&E.R!=null?"R":null;if(pe&&dx){const nc=nearest(),hold=nc&&nc.t=="hs"&&nc.n!="h"&&nc.n!=1&&EXIT[k][nc.n]!=null?1.1:.3;P.eh=(P.eh||0)+dt;if(P.eh>hold){P.eh=0;return goRoom(E[pe],pe)}}else P.eh=0}
  const s=.72+(P.y-60)/26*.4,pl=$("pl");if(pl){pl.style.display=G.hiding?"none":"";pl.style.left=(P.x/1.6)+"%";pl.style.top=(P.y/.9)+"%";pl.style.height=(27*s)+"%";pl.style.transform="translate(-50%,-100%) scaleX("+P.f+")";pl.classList.toggle("walking",!!P.mv);pl.classList.toggle("run",!!P.run)}
  const r=$("stg").getBoundingClientRect();V.style.setProperty("--mx",(r.left+r.width*(P.x+P.f*12)/160)+"px");V.style.setProperty("--my",(r.top+r.height*(P.y-16*s)/90)+"px");
- const c=G.hiding?null:nearest(),pr=$("prm");if(pr){const t=c?promptTxt(c):"";if(pr.textContent!=t)pr.textContent=t;pr.style.display=t?"":"none";pr.style.left=(P.x/1.6)+"%";pr.style.top=((P.y-32*s)/.9)+"%"}
+ const c=G.hiding?null:nearest(),pr=$("prm");if(pr){const t=G.hiding?"E · step out"+(G.hunt?" (it’s still hunting!)":""):c?promptTxt(c):"";if(pr.textContent!=t)pr.textContent=t;pr.style.display=t?"":"none";pr.style.left=(P.x/1.6)+"%";pr.style.top=((P.y-32*s)/.9)+"%"}
  const sb=$("stb");if(sb)sb.style.width=(P.st*100)+"%"};
 const MVK=["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright","shift"];
 if(V._kd)removeEventListener("keydown",V._kd);if(V._ku)removeEventListener("keyup",V._ku);
 V._kd=e=>{if(!V.classList.contains("on"))return;if(e.target&&e.target.tagName=="TEXTAREA")return;const m=$("vm"),c=e.key.toLowerCase();
  if(c=="escape"){if(m&&m.classList.contains("on"))m.classList.remove("on");return}
  if(MVK.includes(c)){keys[c]=true;if(c.startsWith("arrow"))e.preventDefault()}
- if(m&&m.classList.contains("on"))return;if(scr!="room"||G.hiding)return;
+ if(m&&m.classList.contains("on"))return;if(G.hiding&&scr=="room"&&(c=="e"||c=="enter")){const b=$("hout");if(b)b.click();return}if(scr!="room"||G.hiding)return;
  if(c=="e"||c=="enter")useKey();else if(c==" "){e.preventDefault();useTool()}else if(c=="f"){if(G.slots.includes("flash"))equip("flash");else msg("You didn’t bring a flashlight.")}else if(c=="j")journal(false);else if(c=="m"){if(!G.hunt)mapScr(true)}else if(c=="q")dropTool();else if("123".includes(c)&&G.slots[+c-1])equip(G.slots[+c-1])};
 V._ku=e=>{keys[e.key.toLowerCase()]=false};addEventListener("keydown",V._kd);addEventListener("keyup",V._ku);addEventListener("blur",()=>{for(const k in keys)keys[k]=false});
 flash();tone(80,0,1.2,"sawtooth",.06);scLore()}
