@@ -144,9 +144,9 @@ function isContractSigned() {   // YOUR half of the contract
 }
 
 function isPageUnlocked(page) {
-  if (page === 'year_in_review.html') {   // 2026 Wrapped opens on 27 Dec (test with ?date=YYYY-MM-DD)
+  if (page === 'year_in_review.html') {   // 2026 Wrapped opens on 11 Jan 2027 (test with ?date=YYYY-MM-DD)
     const m = location.search.match(/[?&]date=(\d{4}-\d{2}-\d{2})/);
-    return (m ? new Date(m[1] + 'T12:00:00') : new Date()) >= new Date('2026-12-27T00:00:00');
+    return (m ? new Date(m[1] + 'T12:00:00') : new Date()) >= new Date('2027-01-11T00:00:00');
   }
   if (page === 'index.html' || page === 'membership.html') return true;
   if (page === 'contract.html') return hasMembership();
@@ -384,3 +384,17 @@ function buildNav(currentPage) {
     });
   }
 }
+
+
+/* ---- Sinterklaas badge: any visit between 5 Dec 00:00 and 7 Dec 20:00 GMT counts (any page, not just the home page) ----
+   Saved as a list of years in 'ann_sinterklaas_v1'; the badge itself lives in home.js. Change the window here. */
+(function(){
+  try{
+    var now = new Date(), y = now.getUTCFullYear();
+    var from = Date.UTC(y, 11, 5, 0, 0, 0), to = Date.UTC(y, 11, 7, 20, 0, 0);
+    if(now.getTime() < from || now.getTime() > to) return;
+    var yrs = JSON.parse(localStorage.getItem('ann_sinterklaas_v1') || '[]');
+    if(!Array.isArray(yrs)) yrs = [];
+    if(yrs.indexOf(y) < 0){ yrs.push(y); localStorage.setItem('ann_sinterklaas_v1', JSON.stringify(yrs)); }
+  }catch(e){}
+})();

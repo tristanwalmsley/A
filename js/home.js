@@ -164,7 +164,8 @@ const BADGE_CLUES = {
   stickers:      lv => lv < 1 ? 'Drop by regularly and a certain board slowly fills.' : (lv < bdgCorkSteps().length ? 'There is still room on that board.' : null),
   cartographer:  lv => lv < 1 ? 'Find every corner of this place.' : 'When something new is built, go and find it.',
   friendiversary:lv => lv < 1 ? 'There is one date each year that is worth turning up for.' : 'Same date, next year.',
-  candles:       lv => lv < 1 ? 'Two particular days, both worth showing up for.' : 'Both of those days again, next year.'
+  candles:       lv => lv < 1 ? 'Two particular days, both worth showing up for.' : 'Both of those days again, next year.',
+  sinterklaas:   lv => lv < 1 ? 'Set out your shoe at the right time of year.' : null
 };
 function showBadgeClues(){
   let html = '', n = 0;
@@ -206,6 +207,7 @@ const BK = {
   cork:        'ann_weekly_corkboard_v1',  // [{ week, glyph, ... }]
   special:     'ann_special_visits_v1',    // { met:[years], ann:[years], tristan:[years] } - years she visited on that day
   carto:       'ann_cartographer_v1',      // { level, covered:[page keys] }
+  sint:        'ann_sinterklaas_v1',       // [years] she visited between 5 Dec 00:00 and 7 Dec 20:00 GMT (written by js/nav.js, so any page counts)
   celebrated:  'ann_badges_celebrated_v1', // { badgeId: level that has already been celebrated }
   animVer:     'ann_badges_animver_v1',    // { badgeId: animVersion she has already been shown } (see animVersion on BADGES)
   annBday:     '08-05',                    // MM-DD  Ann's birthday
@@ -797,6 +799,35 @@ const BADGES = [
           else { lgxGrandFinale(o); setTimeout(medal, 6800); }               // file didn't load: the old short egg finale
         }, 3500);
       } else bdgPrestige(o, 'showcase', lv, 3500, done);
+    } },
+
+  // ---- Sinterklaas: opened the site between 5 Dec 00:00 and 7 Dec 20:00 GMT (the window itself is in js/nav.js) ----
+  { id:'sinterklaas', name:'Sinterklaas', glyph:'👞', celebrateOnVisit:true,
+    hint:'be here when Sinterklaas comes by',
+    earned: () => bdgArr(BK.sint).length > 0,
+    info: () => { const y = bdgArr(BK.sint)[0]; return 'You were here for Sinterklaas' + (y ? ' ' + y : '') + '. Your shoe was out, the carrot was waiting for the horse, and he came by.<br><br>Fijne Sinterklaas, bestie Ann. Hopelijk heeft hij iets lekkers achtergelaten ♡'; },
+    // a shoe, a carrot for the horse, pepernoten raining down, then a present appears in the shoe
+    play(done){
+      const o = dimOverlay();
+      const stage = bdgEl('div', 'sn-stage');
+      for(let i = 0; i < 18; i++){
+        const n = bdgEl('span', 'sn-nut', i % 3 ? '🍪' : '🌰');
+        n.style.left = (Math.random() * 96) + '%';
+        n.style.setProperty('--sw', ((Math.random() - 0.5) * 80) + 'px');
+        n.style.setProperty('--t', (2.2 + Math.random() * 1.2) + 's');
+        n.style.setProperty('--d', (1.3 + Math.random() * 1.6) + 's');
+        stage.appendChild(n);
+      }
+      const row = bdgEl('div', 'sn-row');
+      const shoe = bdgEl('div', 'sn-shoe', '👞'), carrot = bdgEl('div', 'sn-carrot', '🥕'), gift = bdgEl('div', 'sn-gift', '🎁');
+      row.append(carrot, shoe, gift);
+      const cap = bdgEl('div', 'sn-cap', 'zet je schoen...');
+      stage.append(row, cap);
+      o.appendChild(stage);
+      setTimeout(() => carrot.classList.add('in'), 900);
+      setTimeout(() => { cap.textContent = 'hij is geweest!'; cap.classList.add('pop'); gift.classList.add('in'); launchConfetti(); }, 2500);
+      setTimeout(() => stage.classList.add('out'), 4000);
+      bdgMedal(o, '👞', 4200, done);
     } },
 
 ];

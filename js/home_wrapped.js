@@ -3,7 +3,7 @@
    Test any day with ?date=YYYY-MM-DD on index.html. Self-contained: injects its own CSS and canvas. */
 (function(){
   'use strict';
-  const SHOW = '2026-12-01', OPEN = '2026-12-27', PAGE = 'year_in_review.html', YEAR = 2026;   /* EDIT ME */
+  const SHOW = '2026-12-01', OPEN = '2027-01-11', PAGE = 'year_in_review.html', YEAR = 2026;   /* EDIT ME */
   const dm = (location.search.match(/[?&]date=(\d{4}-\d{2}-\d{2})/) || [])[1], t0 = Date.now();
   const now = () => dm ? new Date(new Date(dm + 'T12:00:00').getTime() + Date.now() - t0) : new Date();
   const at = s => new Date(s + 'T00:00:00');
@@ -67,9 +67,9 @@
     const href = PAGE + (dm ? '?date=' + dm : '');
     const tag = o ? 'a' : 'div', fan = '<' + tag + (o ? ' href="' + href + '"' : '') + ' class="wr-fan" aria-hidden="' + !o + '">' + FAN.map((f, n) =>
       '<div class="wr-fc" style="--i:' + (n - 2) + ';z-index:' + (5 - Math.abs(n - 2)) + ';background:linear-gradient(165deg,' + f[0] + ',#120a03)"><div class="wr-fb"><i></i><i></i><i></i></div><div class="wr-fi"><div class="wr-fg">' + f[1] + '</div><div class="wr-fl">' + (o ? f[2] : '? ? ?') + '</div></div></div>').join('') + '</' + tag + '>';
-    inn.innerHTML = (o && !seen ? '<div class="wr-new">NEW</div>' : '') + '<div class="wr-kick">' + (o ? 'it’s ready ✨' : 'coming soon · sealed until 27 December') + '</div><div class="wr-year">' + YEAR + '</div><div class="wr-h">Wrapped</div>' +
+    inn.innerHTML = (o && !seen ? '<div class="wr-new">NEW</div>' : '') + '<div class="wr-kick">' + (o ? 'it’s ready ✨' : 'coming soon · sealed until 11 January') + '</div><div class="wr-year">' + YEAR + '</div><div class="wr-h">Wrapped</div>' +
       '<p class="wr-p">' + (o ? 'A whole year of Tristan &amp; Ann, played back: the days, the moments, the numbers and a song. Find a quiet minute and tap through it.' : 'Something’s being wrapped… a whole year of us, played back. Numbers, moments, and a song or two. No peeking.') + '</p>' + fan +
-      (o ? '<a class="wr-btn" href="' + href + '">' + (seen ? 'Watch it again ↺' : 'Open it ✨') + '</a>' : '<div class="wr-seal" aria-hidden="true">♡</div><div class="wr-cd" id="wr-cd"></div><div class="wr-note">opens 27 December ♡</div>');
+      (o ? '<a class="wr-btn" href="' + href + '">' + (seen ? 'Watch it again ↺' : 'Open it ✨') + '</a>' : '<div class="wr-seal" aria-hidden="true">♡</div><div class="wr-cd" id="wr-cd"></div><div class="wr-note">opens 11 January ♡</div>');
     size(); seed(); if(!o) tick();
   }
   function tick(){
