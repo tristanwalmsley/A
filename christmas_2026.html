@@ -193,6 +193,12 @@ html{scrollbar-gutter:stable}body.xm-page{overflow-x:clip}
 .cb-bar .n{font-family:var(--font-hand);font-size:1.25rem;color:#ffd9cc;opacity:0;transition:opacity 1s}.cb-bar .n.show{opacity:1}
 .dec{opacity:0;transform:scale(.4);transform-box:fill-box;transform-origin:center bottom}
 .dec.on{opacity:1;transform:none}
+.gft{cursor:pointer;outline:none}
+.gft .gb{transform-box:fill-box;transform-origin:center bottom;transition:filter .2s}
+.gft:hover .gb,.gft:focus-visible .gb{filter:brightness(1.2) drop-shadow(0 0 7px #f6dc7a)}
+.gft.todo .gb{animation:gWig 3.4s ease-in-out infinite}
+@keyframes gWig{0%,78%,100%{transform:none}84%{transform:rotate(-4deg)}90%{transform:rotate(4deg)}95%{transform:rotate(-2deg)}}
+.gft .gdn{display:none}.gft.done .gdn{display:inline}.gft.done .gsp{display:none}
 .dec.pop{animation:cbPop 1.1s cubic-bezier(.3,1.5,.5,1) both}
 @keyframes cbPop{0%{opacity:0;transform:translateY(-46px) scale(.2) rotate(-14deg)}55%{opacity:1;transform:translateY(5px) scale(1.18) rotate(4deg)}100%{opacity:1;transform:none}}
 .cb-spark{animation:cbSp 1.3s ease-out both}
@@ -244,6 +250,11 @@ html{scrollbar-gutter:stable}body.xm-page{overflow-x:clip}
 .pc .lbl{font-family:var(--font-hand);font-size:1.15rem;color:#8f0f1e}
 .du-word{font-family:var(--font-display);font-style:italic;font-weight:700;font-size:clamp(2rem,7vw,3.3rem);color:#135c37;line-height:1.1;margin-top:.4rem}
 .du-en{font-family:var(--font-hand);font-size:1.6rem;color:#8f0f1e}
+.du-say{margin-top:.6rem;font-family:var(--font-hand);font-size:1.25rem;color:#fff6e6;background:#135c37;border:2px solid #0b3a24;border-radius:99px;padding:.2rem 1rem .25rem;cursor:pointer;box-shadow:0 3px 0 #0b3a24}
+.du-say:hover{background:#1f7a4d}.du-say:active{transform:translateY(2px);box-shadow:0 1px 0 #0b3a24}.du-say:focus-visible{outline:3px solid #f6dc7a;outline-offset:3px}
+.du-say.speaking{animation:duPulse .9s ease-in-out infinite alternate}
+@keyframes duPulse{to{box-shadow:0 3px 0 #0b3a24,0 0 0 6px rgba(31,122,77,.35)}}
+.du-note{font-family:var(--font-hand);font-size:1.05rem;color:#6b4a2a;margin-top:.4rem}
 .pc-stamp{width:84px;height:100px;background:#c4172a;color:#fffaf3;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--font-hand);text-align:center;line-height:1.05;-webkit-mask:radial-gradient(circle 4px at 4px 4px,transparent 98%,#000) -4px -4px/10px 10px;mask:radial-gradient(circle 4px at 4px 4px,transparent 98%,#000) -4px -4px/10px 10px;outline:2px dashed #fff6;outline-offset:-8px}
 .pc-stamp span{font-size:2rem}.pc-stamp small{font-size:.95rem}
 .pc-mark{position:absolute;right:128px;top:26px;width:92px;height:92px;opacity:.5;transform:rotate(-12deg)}
@@ -259,7 +270,7 @@ html{scrollbar-gutter:stable}body.xm-page{overflow-x:clip}
 .xm-mc .sg{font-family:var(--font-hand);font-size:1.3rem;color:var(--rose)}
 .xm-x{position:absolute;top:.5rem;right:.8rem;background:none;border:0;font-size:1.3rem;cursor:pointer;color:var(--brown)}
 @media(max-width:640px){.orn.hide-m{display:none}.pc{grid-template-columns:1fr}.pc-stamp{justify-self:end;order:-1}.pc-mark{display:none}}
-@media(prefers-reduced-motion:reduce){.orn,.dcal-cell.today .dcal-door,.cb-flame,.cb-snow,.cb-tw,.cb-glow,.cb-steam{animation:none}}
+@media(prefers-reduced-motion:reduce){.gft.todo .gb{animation:none}.orn,.dcal-cell.today .dcal-door,.cb-flame,.cb-snow,.cb-tw,.cb-glow,.cb-steam{animation:none}}
 
 /* ---------- DOOR OPENING v2: calmer doors, one clear popup that grows out of the door ---------- */
 .dcal-cell{perspective:620px}
@@ -400,7 +411,7 @@ html{scrollbar-gutter:stable}body.xm-page{overflow-x:clip}
 <main class="xm-main">
   <div class="tag-wrap">
     <svg viewBox="0 0 150 60" aria-hidden="true"><path d="M75 52C60 30 30 20 6 4M75 52C90 30 120 20 144 4" fill="none" stroke="#c4172a" stroke-width="3"/><path d="M75 52C60 30 30 20 6 4M75 52C90 30 120 20 144 4" fill="none" stroke="#fffaf3" stroke-width="3" stroke-dasharray="4 6"/></svg>
-    <div class="tag"><small>To: Bestie Ann</small><p>Merry Christmas! Welcome to the cosy corner of our little website. Grab a hot chocolate (or a very strong tea), open a door a day, and watch the cabin fill up with Christmas until the big gift opening!</p><div class="sig">Bestie Tristan xo</div></div>
+    <div class="tag"><small>To: Bestie Ann</small><p>Merry Christmas! Welcome to the cosy corner of our little website. Grab a hot chocolate (or a very strong tea), open a door a day, and watch the cabin fill up with Christmas. The doors end on the 25th, but after that a new gift appears under the tree every day until the big gift opening!</p><div class="sig">Bestie Tristan xo</div></div>
   </div>
 
   <h2 class="xm-sec">The Advent Calendar</h2>
@@ -417,7 +428,7 @@ html{scrollbar-gutter:stable}body.xm-page{overflow-x:clip}
   <div class="xm-w wide cb-wrap" style="margin-top:3.4rem">
     <svg class="cb-garland" viewBox="0 0 1000 90" aria-hidden="true"><path d="M0 22Q125 86 250 26T500 26T750 26T1000 22" fill="none" stroke="#1f7a4d" stroke-width="22" stroke-linecap="round"/><path d="M0 22Q125 86 250 26T500 26T750 26T1000 22" fill="none" stroke="#135c37" stroke-width="7" stroke-dasharray="4 11"/><g id="cb-gl"></g><g id="bw"><path d="M130 36C90 6 74 60 118 64ZM130 36C170 6 186 60 142 64Z" fill="#c4172a" stroke="#7d1020" stroke-width="2"/><path d="M122 56l-14 30M138 56l14 30" stroke="#c4172a" stroke-width="8" stroke-linecap="round"/><circle cx="130" cy="46" r="8" fill="#a4192b"/></g><use href="#bw" transform="translate(740 0)"/></svg>
     <div class="cb-frame">
-      <svg class="cb-svg" id="cb-svg" viewBox="0 0 900 520" role="img" aria-label="A cosy log cabin with a Christmas tree that gets decorated through December"></svg>
+      <svg class="cb-svg" id="cb-svg" viewBox="0 0 900 520" role="group" aria-label="A cosy log cabin with a Christmas tree. After Christmas a new gift appears under the tree every day - tap one to play"></svg>
       <div class="cb-bar"><div class="t" id="cb-t"></div><div class="n" id="cb-n"></div></div>
     </div>
   </div>
@@ -449,13 +460,14 @@ html{scrollbar-gutter:stable}body.xm-page{overflow-x:clip}
         <g id="cr-fxpos"><g id="cr-fx"><polygon points="320,10 338,60 392,36 366,86 420,100 366,114 392,164 338,140 320,190 302,140 248,164 274,114 220,100 274,86 248,36 302,60" fill="#f6dc7a" stroke="#fffaf3" stroke-width="4"/><text x="320" y="112" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="44" fill="#a4192b">BANG!</text></g></g>
       </svg>
     </div>
+    <div class="cr-hint" id="cr-hint">pick an end, hold it and pull away</div>
     <div class="cr-btns"><button class="btn" id="cr-auto" type="button">or pull it for me</button></div>
     <div class="cr-prize" id="cr-prize"></div>
   </div>
 
   <h2 class="xm-sec">Dutch word of the day</h2>
   <div class="pc">
-    <div><div class="lbl">Voor Ann ♡</div><div class="du-word" id="du-w"></div><div class="du-en" id="du-e"></div></div>
+    <div><div class="lbl">Voor Ann ♡</div><div class="du-word" id="du-w"></div><div class="du-en" id="du-e"></div><button class="du-say" id="du-say" type="button" aria-label="Hear the Dutch word said out loud" hidden><span aria-hidden="true">🔊</span> <span id="du-say-t">say it</span></button><div class="du-note" id="du-note" hidden></div></div>
     <div class="pc-stamp"><span>🎄</span><small>KERST<br>2026</small></div>
     <svg class="pc-mark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="#8f0f1e" stroke-width="3"/><circle cx="50" cy="50" r="30" fill="none" stroke="#8f0f1e" stroke-width="1.5"/><path d="M-6 44q14-8 28 0t28 0 28 0M-6 56q14-8 28 0t28 0 28 0" fill="none" stroke="#8f0f1e" stroke-width="2.5"/></svg>
   </div>
@@ -475,7 +487,8 @@ html{scrollbar-gutter:stable}body.xm-page{overflow-x:clip}
 
   /* =============== EDIT ME =============== */
   const GIFT_DAY = 27;   // the day the star goes on the cabin (December). NOT the gift-opening day any more - see GIFT_NOTE
-  const GIFT_NOTE = 'Gift opening is running a little late, check back soon...';   // EDIT ME once the gift-opening date is known
+  const GIFT_DATE = [2027, 1, 11];   // EDIT ME: [year, month, day] of the gift opening. Currently pencilled in - may still move.
+  const GIFT_LABEL = '11 January';   // how the date reads on the page (keep in step with GIFT_DATE)
   // ---- Door contents. Every door is a mini-game (GAMES below). Winning unlocks a prize (PRIZE below). Door 25 is the grand finale. ----
   // Photo:    5:  { title:'Look at this', photo:'media/christmas_2026/advent_01.png', caption:'the funniest one yet' }
   // Memory:   3:  { title:'A memory', html:'<p>The time we ...</p>' }        Reason: 1: { title:'Reason #1', html:'<p>Because ...</p>' }
@@ -511,11 +524,12 @@ html{scrollbar-gutter:stable}body.xm-page{overflow-x:clip}
     13: { title:'One game session together', html:'<p>You pick the game. Tristan brings the snacks.</p>' },
     21: { title:'One more game session', html:'<p>Same deal: Ann picks the game, any time she likes.</p>' },
     // ---- the grand finale prize (door 25): put your very best surprise here ----
-    25: { title:'Merry Christmas, Ann ♡', html:'<p>You made it all the way to the very last door.</p><p>Thank you for this year - for the calls, the chaos, the inside jokes and every ordinary day you somehow made better.</p><p>The star goes on the tree on the ' + GIFT_DAY + 'th, and the gifts come out right after. See you there ♡</p>' }
+    25: { title:'Merry Christmas, Ann ♡', html:'<p>You made it all the way to the very last door.</p><p>Thank you for this year - for the calls, the chaos, the inside jokes and every ordinary day you somehow made better.</p><p>The star goes on the tree on the ' + GIFT_DAY + 'th, and the gifts come out on ' + GIFT_LABEL + '. See you there ♡</p>' }
   };
   const PRIZE = { 1:'reason', 2:'photo', 3:'memory', 4:'clue', 5:'photo', 6:'reason', 7:'memory', 8:'photo', 9:'clue', 10:'photo', 11:'reason', 12:'memory', 13:'voucher', 14:'clue', 15:'photo', 16:'reason', 17:'memory', 18:'photo', 19:'clue', 20:'photo', 21:'voucher', 22:'memory', 23:'clue', 24:'reason', 25:'grand' };
   const LBL = { photo:'a funny photo', memory:'a memory', reason:'a reason', clue:'a clue about the box', voucher:'a game session voucher', grand:'the grand prize' };
   const LV = { 1:'LOW', 2:'MED', 3:'HIGH' };
+  LBL.wish = 'a wish for the new year';
   const CLUE_DAYS = [4, 9, 14, 19, 23];
   const PRAISE = ['Nicely done ♡','You are so good at this.','Ten out of ten, no notes.','Gold star for you ⭐','Christmas spirit: confirmed.'];
   const GL = { choice:'🤔', emoji:'🎬', scr:'🔤', riddle:'🧩', match:'🃏', catch:'❄️', simon:'🔔', tf:'✅', finale:'🌟' };
@@ -548,7 +562,45 @@ html{scrollbar-gutter:stable}body.xm-page{overflow-x:clip}
     24: { k:'catch', lvl:3, goal:18, sec:15, life:950, rate:400, t:['❄️','🎁'], bad:['🪨'] },   // 🪨 = lump of coal, costs you points
     25: { k:'finale', lvl:3 }
   };
-  const FINALE = [ { k:'simon', len:6, gap:560 }, { k:'match', set:['🎅','🎄','🔔','🧦','🍪','⭐','🦌','🎁'] }, { k:'scr', w:'SNOWFLAKE' }, { k:'choice', q:'When do we open the gifts now?', o:['25 Dec','27 Dec','January or later - date to be confirmed'], a:2, f:'Yes - a little delayed, but worth the wait ♡' } ];   // EDIT: swap in a personal question for the last round
+  const FINALE = [ { k:'simon', len:6, gap:560 }, { k:'match', set:['🎅','🎄','🔔','🧦','🍪','⭐','🦌','🎁'] }, { k:'scr', w:'SNOWFLAKE' }, { k:'choice', q:'When do we open the gifts now?', o:['25 Dec','27 Dec','11 Jan'], a:2, f:'Yes - a little delayed, but worth the wait ♡' } ];   // EDIT: swap in a personal question for the last round
+
+  // ---- GIFTS: after Christmas the doors stop, but one gift appears under the tree each day (26 Dec onwards) until the gift opening. ----
+  // Same idea as the doors: tap a gift, win its mini-game, unlock its prize. The count adjusts itself to GIFT_DATE (one gift per day, the day before the opening is the LAST one).
+  // Prize types: reason | memory | photo | voucher | wish (a wish for the new year). Fill GCONTENT below - gifts with no entry say "Tristan is still wrapping this prize".
+  // Photo:  2: { title:'Look at this', photo:'media/christmas_2026/gift_02.jpg', caption:'...' }      Memory/Reason/Wish:  1: { title:'A memory', html:'<p>The time we ...</p>' }
+  // Voucher: 8: { title:'One movie night', html:'<p>You pick the film.</p>' }                    The LAST gift is the grand one - edit GLASTC.
+  const GGAMES = {
+    1:  { k:'choice', lvl:1, q:'What is 26 December called in the UK?', o:['Boxing Day','Gift Day','Leftover Day'], a:0, f:'Boxing Day - also known as St Stephen\'s Day.' },
+    2:  { k:'scr', lvl:1, w:'LEFTOVERS' },
+    3:  { k:'catch', lvl:1, goal:12, sec:15, life:1500, rate:520, t:['🎁','🎀'] },
+    4:  { k:'emoji', lvl:2, e:'🦌🔴👃', a:['rudolph','rudolphtherednosedreindeer','rudolphtherednosereindeer'], ans:'Rudolph the Red-Nosed Reindeer' },
+    5:  { k:'riddle', lvl:2, q:'What can you keep after giving it to someone?', a:['yourword','word','aword','mypromise','promise','apromise'], ans:'your word' },
+    6:  { k:'choice', lvl:2, q:'What is New Year\'s Eve called in Scotland?', o:['Hogmanay','Burns Night','Beltane'], a:0, f:'Hogmanay!' },
+    7:  { k:'tf', lvl:2, need:3, s:[['Auld Lang Syne is credited to the poet Robert Burns.', true], ['January is named after a Roman god with two faces.', true], ['Fireworks were invented in Australia.', false], ['The Dutch eat oliebollen at New Year.', true]] },
+    8:  { k:'match', lvl:1, set:['🎆','🥂','⛄','🧣','🍩','🕛'] },
+    9:  { k:'scr', lvl:2, w:'FIREWORKS' },
+    10: { k:'catch', lvl:2, goal:16, sec:15, life:1200, rate:460, t:['🎆','✨'] },
+    11: { k:'choice', lvl:2, q:'What does 6 January mark in many countries?', o:['Epiphany','Pancake Day','Burns Night'], a:0, f:'Epiphany - the end of the Twelve Days of Christmas.' },
+    12: { k:'simon', lvl:2, len:5, gap:620 },
+    13: { k:'riddle', lvl:2, q:'What has hands but cannot clap?', a:['clock','aclock','awatch','watch'], ans:'a clock' },
+    14: { k:'tf', lvl:3, need:4, s:[['Polar bears live in the Arctic.', true], ['Penguins live at the North Pole.', false], ['In the Inuit language, "igloo" means house.', true], ['Ice is less dense than liquid water, so it floats.', true], ['Snowflakes are just frozen raindrops.', false]] },
+    15: { k:'match', lvl:3, set:['🎆','🥂','⛄','🧣','🍩','🕛','🧤','☕','🔥','🎿'] },
+    16: { k:'simon', lvl:3, len:7, gap:500 },
+    17: { k:'riddle', lvl:2, q:'What gets wetter the more it dries?', a:['towel','atowel'], ans:'a towel' },
+    18: { k:'scr', lvl:2, w:'SNOWBALL' },
+    19: { k:'catch', lvl:3, goal:18, sec:15, life:950, rate:400, t:['⭐','🎁'], bad:['🪨'] },
+    20: { k:'emoji', lvl:2, e:'🎅📜😳', a:['thesantaclause','santaclause'], ans:'The Santa Clause' }
+  };
+  const GLASTGAME = { k:'simon', lvl:3, len:7, gap:500 };   // the very last gift (always the day before the gift opening)
+  const GPRIZE = { 1:'memory', 2:'photo', 3:'reason', 4:'wish', 5:'memory', 6:'photo', 7:'reason', 8:'voucher', 9:'memory', 10:'photo', 11:'wish', 12:'reason', 13:'memory', 14:'photo', 15:'voucher', 16:'reason', 17:'reason', 18:'memory', 19:'photo', 20:'wish' };
+  const GCONTENT = {
+    // 1: { title:'A little memory', html:'<p>...</p>' },
+  };
+  const GLASTC = { title:'The very last gift ♡', html:'<p>That is every gift out from under the tree, and every game won.</p><p>The big gift opening is ' + GIFT_LABEL + ' - see you there ♡</p>' };   // EDIT ME: your best surprise
+  // x, y, width, height of each spot under/around the tree (gifts take them in a fixed shuffled order). More spots = room for more gifts.
+  const GSLOTS = [[58,462,46,36],[108,472,40,30],[154,460,42,34],[80,430,38,30],[128,434,34,28],[176,432,32,28],[200,486,36,26],[244,484,34,26],[276,464,44,34],[326,476,40,32],[374,468,36,30],[420,478,46,34],[470,472,40,32],[518,480,36,28],[566,486,34,26],[676,494,36,22],[716,486,44,28],[766,480,40,30],[812,466,44,34],[822,432,34,28]];
+  const GCOL = [['#c4172a','#f6dc7a'],['#1f7a4d','#e0343c'],['#2b8fb0','#fffaf3'],['#d9a21b','#a4192b'],['#8a6fa8','#f6dc7a'],['#fffaf3','#c4172a']];
+  let cbReady = false;
   const WIN_CHANCE = 0.5;   // chance you get the big half of the cracker
   const JOKES = [
     ['What do snowmen eat for breakfast?','Snowflakes.'],['Why did Santa go to music school?','To improve his wrapping.'],
@@ -568,11 +620,16 @@ html{scrollbar-gutter:stable}body.xm-page{overflow-x:clip}
   let now = new Date(), fd = null;
   try{ fd = sessionStorage.getItem('site_theme_date'); }catch(e){}
   const m = fd && fd.match(/(\d{1,2})-(\d{1,2})$/);
-  if(m) now = new Date(now.getFullYear(), +m[1]-1, +m[2]);
+  if(m) now = new Date(now.getFullYear() + (+m[1] === 1 && now.getMonth() === 11 ? 1 : 0), +m[1]-1, +m[2]);   // ?themedate=01-05 means Jan of NEXT year when it is December
   const Y = now.getFullYear(), mon = now.getMonth(), day = now.getDate(), inDec = mon === 11, jan = mon === 0;
   const daysTo = d => Math.round((new Date(Y,11,d) - new Date(Y,mon,day)) / 864e5);
   const todayPop = inDec && day <= GIFT_DAY;
   const progress = inDec ? Math.min(day, GIFT_DAY) : (jan ? GIFT_DAY : 0);
+  // gifts: one a day from 26 Dec, up to the day before the gift opening
+  const GD = new Date(GIFT_DATE[0], GIFT_DATE[1]-1, GIFT_DATE[2]), TODAY = new Date(Y, mon, day), XMAS = new Date(jan ? Y-1 : Y, 11, 25);
+  const GIFT_TOTAL = Math.max(0, Math.min(GSLOTS.length, Math.round((GD - XMAS) / 864e5) - 1));
+  const gIdx = TODAY >= GD ? GIFT_TOTAL + 1 : Math.round((TODAY - XMAS) / 864e5);   // days since Christmas Day
+  const giftsOut = Math.max(0, Math.min(GIFT_TOTAL, gIdx)), giftNew = gIdx >= 1 && gIdx <= GIFT_TOTAL;
 
   /* =============== hero: ornaments, wreath, countdown =============== */
   (function(){
@@ -585,12 +642,15 @@ html{scrollbar-gutter:stable}body.xm-page{overflow-x:clip}
     s += '<path d="M150 266C108 236 84 276 118 292 134 298 148 282 150 266ZM150 266C192 236 216 276 182 292 166 298 152 282 150 266Z" fill="#c4172a" stroke="#7d1020" stroke-width="2"/><path d="M144 278l-20 22M156 278l20 22" stroke="#c4172a" stroke-width="10" stroke-linecap="round"/><circle cx="150" cy="272" r="11" fill="#a4192b" stroke="#7d1020" stroke-width="2"/>';
     $('wreath-svg').innerHTML = '<svg viewBox="0 0 300 300">' + s + '</svg>';
   })();
-  const tx = daysTo(25), tg = daysTo(GIFT_DAY), num = $('xm-num'), sub = $('xm-sub');
-  if(jan || tx < 0){ num.textContent = '✦'; sub.textContent = jan ? 'happy new year!' : 'Oud en Nieuw is next'; }
-  else if(tx === 0){ num.textContent = '🎅'; sub.textContent = 'Merry Christmas!'; }
-  else if(tx === 1){ num.textContent = '1'; sub.textContent = 'sleep until Christmas'; }
-  else { num.textContent = tx; sub.textContent = 'sleeps until Christmas'; }
-  $('gift-line').textContent = '🎁 gift opening: ' + GIFT_NOTE;
+  const tx = daysTo(25), num = $('xm-num'), sub = $('xm-sub');
+  const tg = Math.round((new Date(GIFT_DATE[0], GIFT_DATE[1]-1, GIFT_DATE[2]) - new Date(Y, mon, day)) / 864e5);   // sleeps until the gift opening
+  if(!jan && tx > 1){ num.textContent = tx; sub.textContent = 'sleeps until Christmas'; }
+  else if(!jan && tx === 1){ num.textContent = '1'; sub.textContent = 'sleep until Christmas'; }
+  else if(!jan && tx === 0){ num.textContent = '🎅'; sub.textContent = 'Merry Christmas!'; }
+  else if(tg > 1){ num.textContent = tg; sub.textContent = 'sleeps until the gifts'; }      // Christmas is over: the wreath counts down to the gifts
+  else if(tg === 1){ num.textContent = '1'; sub.textContent = 'sleep until the gifts'; }
+  else { num.textContent = '🎁'; sub.textContent = tg === 0 ? 'gift opening day!' : 'happy new year!'; }
+  $('gift-line').textContent = '🎁 gift opening: ' + GIFT_LABEL + (tg > 1 ? ' (' + tg + ' sleeps)' : tg === 1 ? ' (tomorrow!)' : tg === 0 ? ' (today!)' : '');
 
   /* =============== modal =============== */
   const modal = $('xm-modal');
@@ -667,8 +727,14 @@ html{scrollbar-gutter:stable}body.xm-page{overflow-x:clip}
   }
   /* prize shown after a win (placeholders until you fill CONTENT) */
   const scoreHTML = s => '<div class="gscore" aria-label="' + s + ' of 3 stars"><span>' + stars(s) + '</span><small>' + ['', 'Solved! Replay to earn more stars', 'Nice! Replay for all 3 stars', 'Flawless - 3 stars!'][s] + '</small></div>';
+  const isG = d => typeof d === 'string', gn = d => +d.slice(1);
+  const GM = d => isG(d) ? (gn(d) === GIFT_TOTAL ? GLASTGAME : GGAMES[gn(d)]) : GAMES[d];
+  const PR = d => isG(d) ? (gn(d) === GIFT_TOTAL ? 'grand' : GPRIZE[gn(d)]) : PRIZE[d];
+  const CT = d => isG(d) ? (gn(d) === GIFT_TOTAL ? GLASTC : GCONTENT[gn(d)]) : CONTENT[d];
+  const isGrand = d => isG(d) ? gn(d) === GIFT_TOTAL : d === 25;
+  const giftEl = d => document.querySelector('#cb-svg .gft[data-g="' + gn(d) + '"]');
   function bonusHTML(d, sc){
-    const t = PRIZE[d], c = CONTENT[d], s = sc || DS(d).s || 1, top = scoreHTML(s);
+    const t = PR(d), c = CT(d), s = sc || DS(d).s || 1, top = scoreHTML(s);
     if(t === 'grand') return top + '<div class="gwin">You did it!! 🌟</div><div class="gbonus-in">' + (c.title ? '<h4 class="gh">' + c.title + '</h4>' : '') + c.html + '</div>';
     const clue = t === 'clue' ? '<div class="clue-n">Clue ' + (CLUE_DAYS.indexOf(d) + 1) + ' of ' + CLUE_DAYS.length + '</div>' : '';
     if(!c) return top + '<div class="gwin">Your prize: ' + LBL[t] + '</div><div class="gbonus-in">' + clue + '<p>(Tristan is still wrapping this prize ♡)</p></div>';
@@ -686,17 +752,17 @@ html{scrollbar-gutter:stable}body.xm-page{overflow-x:clip}
     const set = v => { box.querySelectorAll('.wsec').forEach(x => x.hidden = x.dataset.v !== v); box.querySelectorAll('.wt').forEach(x => x.classList.toggle('on', x.dataset.v === v)); };
     box.querySelectorAll('.wt').forEach(x => x.onclick = () => set(x.dataset.v)); $('gnext').onclick = () => set('p'); $('gagain').onclick = play; set(view); }
   function openDoor(d){
-    const g = GAMES[d], grand = d === 25, card = document.querySelector('.xm-mc');
+    const g = GM(d), grand = isGrand(d), card = document.querySelector('.xm-mc'), label = isG(d) ? 'Gift ' + gn(d) : 'Door ' + d, seed = isG(d) ? 100 + gn(d) : d;
     DS(d).v = 1; save();
-    showMsg(GL[g.k], grand ? 'the grand finale' : 'mini-game', grand ? 'The Grand Finale' : 'Door ' + d, '<div class="gmeta"><span>' + KN[g.k] + '</span><span class="lv lv' + g.lvl + '">' + LV[g.lvl] + '</span></div><div class="gunlock">win to unlock: ' + LBL[PRIZE[d]] + '</div><div id="ggame"></div><div id="gbonus"></div>');
+    showMsg(GL[g.k], grand ? (isG(d) ? 'the very last gift' : 'the grand finale') : 'mini-game', grand ? (isG(d) ? 'The Last Gift' : 'The Grand Finale') : label, '<div class="gmeta"><span>' + KN[g.k] + '</span><span class="lv lv' + g.lvl + '">' + LV[g.lvl] + '</span></div><div class="gunlock">win to unlock: ' + LBL[PR(d)] + '</div><div id="ggame"></div><div id="gbonus"></div>');
     card.classList.toggle('grand', grand); card.querySelectorAll('.gsky').forEach(x => x.remove()); if(grand) skyStars(card);
     card.classList.add('door'); { const fr = cells[d] && cells[d].querySelector('.dcal-door'), pm = fr && fr.className.match(/\bp\d\b/); $('m-tape').className = 'tape' + (pm ? ' ' + pm[0] : ''); }
-    const play = () => { card.classList.remove('won'); $('gbonus').innerHTML = ''; $('ggame').style.display = ''; mount($('ggame'), g, d, sc => {
+    const play = () => { card.classList.remove('won'); $('gbonus').innerHTML = ''; $('ggame').style.display = ''; mount($('ggame'), g, seed, sc => {
       DS(d).w = 1; DS(d).v = 1; DS(d).s = Math.max(DS(d).s || 0, sc || 1); save(); paint(d); stats();
-      setTimeout(() => { card.classList.add('won'); $('ggame').style.display = 'none'; card.scrollTop = 0; card.querySelector('.gunlock').textContent = 'unlocked: ' + LBL[PRIZE[d]] + ' ✓'; showWon(d, sc, 'r', play); modalConfetti(grand ? 110 : 46); }, 500); }); };
-    if(DS(d).w){ card.classList.add('won'); card.querySelector('.gunlock').textContent = 'unlocked: ' + LBL[PRIZE[d]] + ' ✓'; $('ggame').innerHTML = ''; showWon(d, 0, 'p', play); }
+      setTimeout(() => { card.classList.add('won'); $('ggame').style.display = 'none'; card.scrollTop = 0; card.querySelector('.gunlock').textContent = 'unlocked: ' + LBL[PR(d)] + ' ✓'; showWon(d, sc, 'r', play); modalConfetti(grand ? 110 : 46); }, 500); }); };
+    if(DS(d).w){ card.classList.add('won'); card.querySelector('.gunlock').textContent = 'unlocked: ' + LBL[PR(d)] + ' ✓'; $('ggame').innerHTML = ''; showWon(d, 0, 'p', play); }
     else play();
-    paint(d); stats(); flipIn(cells[d]);
+    paint(d); stats(); flipIn(isG(d) ? giftEl(d) : cells[d]);
   }
 
   /* =============== ADVENT: two hand-made jigsaw layouts, fixed shuffled order =============== */
@@ -734,15 +800,15 @@ html{scrollbar-gutter:stable}body.xm-page{overflow-x:clip}
       grid.appendChild(el); cells[d] = el; paint(d); });
     sizeRows();
   }
-  function paint(d){ const el = cells[d]; if(!el) return; const st = DS(d), cls = el.classList;
+  function paint(d){ if(isG(d)) return paintGift(d); const el = cells[d]; if(!el) return; const st = DS(d), cls = el.classList;
     cls.toggle('swung', !!st.o && cls.contains('open')); ['st-new', 'st-half', 'st-done'].forEach(c => cls.remove(c)); cls.add(st.w ? 'st-done' : (st.v ? 'st-half' : 'st-new'));
     const t = el.querySelector('.bk-st'); if(t) t.textContent = st.w ? stars(st.s || 1) : 'tap to play'; cls.toggle('s3', st.s === 3);
     el.setAttribute('aria-label', 'Door ' + d + (st.w ? ', solved' : (st.v ? ', opened, not solved' : ', not opened yet'))); }
-  function stats(){ let v = 0, sc = 0; for(let d = 1; d <= 25; d++){ if(DS(d).v) v++; if(DS(d).w) sc += DS(d).s || 1; } $('dcal-st').textContent = v + ' of 25 opened, ' + sc + ' of 75 stars'; }
+  function stats(){ let v = 0, sc = 0; for(let d = 1; d <= 25; d++){ if(DS(d).v) v++; if(DS(d).w) sc += DS(d).s || 1; } $('dcal-st').textContent = v + ' of 25 opened, ' + sc + ' of 75 stars'; if(cbReady) cbTitle(); }
   function sizeRows(){ const cols = wide ? 10 : 6, u = (grid.clientWidth - (cols - 1) * GAPS()) / cols; if(u > 20) grid.style.gridAutoRows = (u * (wide ? 1.02 : 1.08)).toFixed(1) + 'px'; }
   build(); stats();
   matchMedia('(min-width: 1000px)').addEventListener('change', build); window.addEventListener('resize', sizeRows);
-  $('dcal-reset').onclick = () => { if(!confirm('Close every door and clear all your advent progress on this device?')) return; ST = {}; try{ localStorage.removeItem(KEY); }catch(e){} for(let d = 1; d <= 25; d++) paint(d); stats();  };
+  $('dcal-reset').onclick = () => { if(!confirm('Close every door and clear all your advent progress on this device? (Your gifts are not touched.)')) return; Object.keys(ST).forEach(k => { if(k[0] !== 'g') delete ST[k]; }); save(); for(let d = 1; d <= 25; d++) paint(d); stats();  };
 
   /* =============== CABIN =============== */
   const CX = 450, S = [];
@@ -805,7 +871,32 @@ html{scrollbar-gutter:stable}body.xm-page{overflow-x:clip}
   const decs = Array.from(document.querySelectorAll('#cb-svg .dec'));
   const pending = [];
   decs.forEach(el => { const d = +el.dataset.d; if(todayPop && d === progress) pending.push(el); else if(d <= progress) el.classList.add('on'); });
-  $('cb-t').textContent = !inDec && !jan ? 'The cabin is waiting for December...' : (todayPop ? 'Day ' + day : 'The star is on - happy Christmas ♡');
+  /* ---- gifts under the tree: one per day after Christmas, each a mini-game ---- */
+  function paintGift(d){ const el = giftEl(d); if(!el) return; const w = !!DS(d).w; el.classList.toggle('done', w); el.classList.toggle('todo', !w); el.setAttribute('aria-label', 'Gift ' + gn(d) + (w ? ', solved' : ', not solved yet')); }
+  (function(){
+    if(!giftsOut) return;
+    const r = rng(2026), order = GSLOTS.map((_, i) => i); for(let i = order.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+    const list = []; for(let n = 1; n <= giftsOut; n++){ const sl = GSLOTS[order[n - 1]]; list.push({ n, x: sl[0], y: sl[1], w: sl[2], h: sl[3], c: GCOL[(n * 5 + 1) % GCOL.length] }); }
+    list.sort((a, b) => (a.y + a.h) - (b.y + b.h));   // lower ones in front
+    let h = ''; list.forEach(q => { const cxm = q.x + q.w / 2;
+      h += '<g class="dec gft todo" data-g="' + q.n + '" data-n="a new gift" role="button" tabindex="0" aria-label="Gift ' + q.n + '"><g class="gb">'
+        + '<rect x="' + q.x + '" y="' + q.y + '" width="' + q.w + '" height="' + q.h + '" fill="' + q.c[0] + '" stroke="rgba(0,0,0,.3)"/><rect x="' + (cxm - 4) + '" y="' + q.y + '" width="8" height="' + q.h + '" fill="' + q.c[1] + '"/><rect x="' + q.x + '" y="' + (q.y + q.h / 2 - 4) + '" width="' + q.w + '" height="8" fill="' + q.c[1] + '"/>'
+        + '<path d="M' + cxm + ' ' + q.y + 'q-12-14-14-4 4 6 14 4 10 2 14-4-2-10-14 4z" fill="' + q.c[1] + '"/></g>'
+        + '<path class="gsp cb-tw" d="M' + cxm + ' ' + (q.y - 30) + 'l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fffaf3"/>'
+        + '<g class="gdn" transform="translate(' + (q.x + q.w - 2) + ' ' + (q.y + 2) + ')"><circle r="9" fill="#f6dc7a" stroke="#a8741f" stroke-width="1.5"/><path d="M-4 0l3 3 5-6" fill="none" stroke="#5b3519" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>'
+        + '<rect x="' + (q.x - 6) + '" y="' + (q.y - 20) + '" width="' + (q.w + 12) + '" height="' + (q.h + 24) + '" fill="transparent"/></g>'; });
+    $('cb-svg').insertAdjacentHTML('beforeend', h);
+    $('cb-svg').querySelectorAll('.gft').forEach(el => { const d = 'g' + el.dataset.g, n = +el.dataset.g;
+      paintGift(d); if(n === giftsOut && giftNew) pending.push(el); else el.classList.add('on');
+      el.onclick = () => openDoor(d); el.onkeydown = e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openDoor(d); } }; });
+  })();
+  function cbTitle(){
+    if(!inDec && !jan){ $('cb-t').textContent = 'The cabin is waiting for December...'; return; }
+    if(!giftsOut){ $('cb-t').textContent = todayPop ? 'Day ' + day : 'The star is on - happy Christmas ♡'; return; }
+    let w = 0; for(let n = 1; n <= giftsOut; n++) if(DS('g' + n).w) w++;
+    $('cb-t').textContent = '🎁 ' + giftsOut + (giftsOut === 1 ? ' gift' : ' gifts') + ' under the tree · ' + w + ' unwrapped' + (giftsOut < GIFT_TOTAL ? ' · a new one every day' : ' · that is all of them!');
+  }
+  cbTitle(); cbReady = true;
   function spark(el){
     const svg = $('cb-svg'), b = el.getBBox(), cx = b.x + b.width / 2, cy = b.y + b.height / 2;
     for(let i = 0; i < 8; i++){ const a = i / 8 * Math.PI * 2, g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('transform', 'translate(' + cx + ' ' + cy + ')');
@@ -874,6 +965,26 @@ html{scrollbar-gutter:stable}body.xm-page{overflow-x:clip}
 
   /* =============== Dutch word of the day =============== */
   const dw = DUTCH[(inDec ? day : 0) % DUTCH.length]; $('du-w').textContent = dw[0]; $('du-e').textContent = dw[1];
+  /* say it out loud: the browser's own speech (Web Speech API), preferring a Dutch voice. Nothing to download, nothing sent anywhere. */
+  (function(){
+    const btn = $('du-say'), note = $('du-note'); if(!btn || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return;   // unsupported: the button stays hidden
+    btn.hidden = false;
+    const dutch = () => (speechSynthesis.getVoices() || []).filter(v => /^nl([-_]|$)/i.test(v.lang));
+    const best = () => { const l = dutch(); return l.find(v => /^nl[-_]NL/i.test(v.lang)) || l[0] || null; };
+    function check(){ const loaded = (speechSynthesis.getVoices() || []).length > 0; note.hidden = !(loaded && !best()); if(!note.hidden) note.textContent = 'this device has no Dutch voice installed, so it may sound a bit English'; }
+    check(); if(speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', check);
+    let speaking = false;
+    const off = () => { speaking = false; btn.classList.remove('speaking'); $('du-say-t').textContent = 'say it'; };
+    btn.onclick = () => {
+      if(speaking){ speechSynthesis.cancel(); off(); return; }
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance($('du-w').textContent), v = best();
+      u.lang = v ? v.lang : 'nl-NL'; try{ if(v) u.voice = v; }catch(e){} u.rate = .8;   // a touch slower, so it is easy to copy
+      u.onend = u.onerror = off;
+      speaking = true; btn.classList.add('speaking'); $('du-say-t').textContent = 'stop';
+      speechSynthesis.speak(u);
+    };
+  })();
 })();
 </script>
 </body>
