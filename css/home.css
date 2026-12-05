@@ -233,3 +233,18 @@ a.pst:hover,a.pst:focus-visible{transform:rotate(0) translateY(-6px) scale(1.06)
 #postmark.drag-hint{box-shadow:0 0 0 6px color-mix(in srgb,var(--gold) 40%,transparent);transition:box-shadow .15s}
 
 @media (prefers-reduced-motion:reduce){.pst,.bdg .ro{transition:none}}
+
+/* ---- Sinterklaas badge animation ---- */
+.sn-stage{position:relative;width:min(92vw,420px);height:300px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;transition:opacity .5s,transform .5s}
+.sn-stage.out{opacity:0;transform:scale(.4)}
+.sn-nut{position:absolute;top:-30px;font-size:1.5rem;opacity:0;animation:snFall var(--t) ease-in var(--d) forwards;pointer-events:none}
+@keyframes snFall{0%{opacity:0;transform:translate(0,0) rotate(0)}12%{opacity:1}100%{opacity:1;transform:translate(var(--sw),300px) rotate(300deg)}}
+.sn-row{display:flex;align-items:flex-end;gap:.4rem;font-size:4.2rem;line-height:1;margin-bottom:.8rem}
+.sn-shoe{animation:snDrop .7s cubic-bezier(.34,1.5,.64,1) backwards;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+@keyframes snDrop{from{opacity:0;transform:translateY(-140px) rotate(-30deg)}}
+.sn-carrot,.sn-gift{opacity:0;transform:scale(.2) translateY(30px);transition:opacity .4s,transform .6s cubic-bezier(.34,1.8,.64,1)}
+.sn-carrot{font-size:3rem;transform-origin:bottom}.sn-gift{font-size:3.2rem}
+.sn-carrot.in,.sn-gift.in{opacity:1;transform:none}
+.sn-cap{font-family:'Caveat',cursive;font-size:2.2rem;color:#fff3dc;text-shadow:0 2px 8px rgba(0,0,0,.6);min-height:2.4rem;transition:transform .4s}
+.sn-cap.pop{transform:scale(1.18);color:var(--gold)}
+@media (prefers-reduced-motion:reduce){.sn-nut,.sn-shoe{animation-duration:.01s;animation-delay:0s}}
