@@ -468,7 +468,7 @@ html{scrollbar-gutter:stable}body.xm-page{overflow-x:clip}
   <h2 class="xm-sec">Dutch word of the day</h2>
   <div class="pc">
     <div><div class="lbl">Voor Ann ♡</div><div class="du-word" id="du-w"></div><div class="du-en" id="du-e"></div><button class="du-say" id="du-say" type="button" aria-label="Hear the Dutch word said out loud" hidden><span aria-hidden="true">🔊</span> <span id="du-say-t">say it</span></button><div class="du-note" id="du-note" hidden></div></div>
-    <div class="pc-stamp"><span>🎄</span><small>KERST<br>2026</small></div>
+    <div class="pc-stamp"><span></span><small><br></small></div>
     <svg class="pc-mark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="#8f0f1e" stroke-width="3"/><circle cx="50" cy="50" r="30" fill="none" stroke="#8f0f1e" stroke-width="1.5"/><path d="M-6 44q14-8 28 0t28 0 28 0M-6 56q14-8 28 0t28 0 28 0" fill="none" stroke="#8f0f1e" stroke-width="2.5"/></svg>
   </div>
 
@@ -971,7 +971,7 @@ html{scrollbar-gutter:stable}body.xm-page{overflow-x:clip}
     btn.hidden = false;
     const dutch = () => (speechSynthesis.getVoices() || []).filter(v => /^nl([-_]|$)/i.test(v.lang));
     const best = () => { const l = dutch(); return l.find(v => /^nl[-_]NL/i.test(v.lang)) || l[0] || null; };
-    function check(){ const loaded = (speechSynthesis.getVoices() || []).length > 0; note.hidden = !(loaded && !best()); if(!note.hidden) note.textContent = 'this device has no Dutch voice installed, so it may sound a bit English'; }
+    function check(){ const loaded = (speechSynthesis.getVoices() || []).length > 0; note.hidden = !(loaded && !best()); if(!note.hidden) note.textContent = ''; }
     check(); if(speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', check);
     let speaking = false;
     const off = () => { speaking = false; btn.classList.remove('speaking'); $('du-say-t').textContent = 'say it'; };
