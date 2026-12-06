@@ -50,6 +50,7 @@ const NAV = [
       { href: 'us.html',          label: 'Us' },
       { href: 'reasons.html',     label: 'Reasons ♡' },
       { href: 'dutch.html',       label: 'Dutch Learning' },
+      { href: 'store.html',       label: 'Supermarket' },
     ],
   },
   {
