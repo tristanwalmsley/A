@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Besties ♡</title>
+<link rel="icon" type="image/x-icon" href="media/shared/images/site_icon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Caveat:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/themes.css">
+<script src="js/theme.js"></script>
+<style>
+/* The Shrine. Night-time interior; every colour here is local to this page so the seasonal themes can't wash it out. */
+body.sh{--n1:#0e0716;--n2:#2a1119;--wood:#6b4020;--wood2:#3a2010;--lac:#8f1d1d;--gl:#e2b04a;--glow:#ffcf70;--pap:#f6ecd2;--lit:0;
+  background:radial-gradient(ellipse 90% 46% at 50% 0,rgba(255,207,112,calc(.05 + var(--lit) * .011)),transparent 70%),linear-gradient(180deg,var(--n1),var(--n2) 62%,#1b0d09);background-attachment:fixed;color:#f3e6c8;min-height:100vh}
+.sh-wrap{max-width:1020px;margin:0 auto;padding:0 1.2rem 7rem}
+.sh-hero{text-align:center;padding:2.6rem 1rem 1.2rem}
+.sh-kick{font-family:var(--font-display);font-size:.85rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gl);opacity:.9}
+.sh-title{font-family:var(--font-display);font-weight:400;font-size:clamp(1.9rem,6vw,3.4rem);line-height:1.1;margin:.5rem 0 .3rem;text-shadow:0 2px 0 rgba(0,0,0,.5)}
+.sh-title em{display:block;color:var(--glow);font-style:italic;font-weight:700}
+.sh-sub{font-family:var(--font-hand);font-size:1.35rem;color:#ffd9b0;opacity:.92}
+.sh-live{display:inline-block;margin-top:.9rem;padding:.3rem 1.1rem;border:1px solid rgba(226,176,74,.5);border-radius:99px;background:rgba(0,0,0,.28);font-family:var(--font-hand);font-size:1.15rem;color:var(--glow)}
+.sh-sec{margin-top:3.2rem}
+.sh-h{font-family:var(--font-display);font-style:italic;font-weight:400;font-size:clamp(1.5rem,4vw,2.1rem);color:var(--glow);text-align:center;text-shadow:0 2px 0 rgba(0,0,0,.5)}
+.sh-h::before,.sh-h::after{content:'✦';font-style:normal;font-size:.6em;color:var(--gl);margin:0 .8rem;vertical-align:.15em;opacity:.8}
+.sh-s{font-family:var(--font-hand);font-size:1.2rem;color:#ffd9b0;text-align:center;margin:.1rem 0 1.2rem;opacity:.9}
+/* altar */
+.altar{position:relative;max-width:860px;margin:1.2rem auto 0;aspect-ratio:800/500;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.65),0 0 0 3px rgba(226,176,74,.55),0 0 0 9px rgba(0,0,0,.35)}
+.altar svg.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sh-lan{animation:lanSway 6s ease-in-out infinite alternate}.sh-lan.b{animation-delay:-3s}
+@keyframes lanSway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+.sh-halo{animation:haloP 3.6s ease-in-out infinite alternate}@keyframes haloP{from{opacity:.65}to{opacity:1}}
+.plaque{position:absolute;left:50%;top:15%;transform:translateX(-50%);width:34%;text-align:center;padding:.5rem .6rem .6rem;background:linear-gradient(180deg,#2b0f10,#1a0809);border:2px solid var(--gl);border-radius:6px;box-shadow:0 0 0 3px #1a0809,0 8px 20px rgba(0,0,0,.6),0 0 24px rgba(255,207,112,.25)}
+.plaque b{display:block;font-family:var(--font-display);font-style:italic;font-weight:400;font-size:clamp(.7rem,2.2vw,1.2rem);color:var(--glow);line-height:1.15}
+.plaque small{display:block;font-family:var(--font-hand);font-size:clamp(.6rem,1.9vw,1rem);color:#ffd9b0}
+.tag-l,.tag-r{position:absolute;top:82.5%;width:21%;text-align:center;font-family:var(--font-hand);font-size:clamp(.65rem,2vw,1.05rem);color:#ffd9b0;line-height:1.05;text-shadow:0 1px 2px #000}
+.tag-l{left:3.5%}.tag-r{right:3.5%}.tag-l b,.tag-r b{display:block;font-family:var(--font-display);font-style:italic;font-weight:400;color:var(--glow);font-size:clamp(.65rem,1.9vw,1rem)}
+.off{position:absolute;transform:translate(-50%,-50%);background:none;border:0;padding:0;cursor:pointer;font-size:clamp(1.3rem,4.4vw,2.7rem);line-height:1;filter:drop-shadow(0 3px 3px rgba(0,0,0,.6));animation:offIn .7s cubic-bezier(.3,1.6,.5,1) both;transition:transform .2s}
+.off:hover,.off:focus-visible{transform:translate(-50%,-58%) scale(1.15)}
+@keyframes offIn{from{opacity:0;transform:translate(-50%,-150%) scale(.4)}}
+.incense{position:absolute;left:50%;top:70%;transform:translate(-50%,-50%);width:9%;min-width:44px;background:none;border:0;cursor:pointer;padding:0}
+.incense svg{width:100%;display:block;overflow:visible}
+.smoke{position:absolute;left:50%;bottom:62%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55),transparent 70%);opacity:0;pointer-events:none}
+.incense.on .smoke{animation:smk 4.2s ease-out infinite}.incense.on .smoke:nth-child(2){animation-delay:-1.4s}.incense.on .smoke:nth-child(3){animation-delay:-2.8s}
+@keyframes smk{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:.75}100%{opacity:0;transform:translate(14px,-120px) scale(3.2)}}
+.incense .ember{opacity:0}.incense.on .ember{opacity:1;animation:emb 1.2s ease-in-out infinite alternate}@keyframes emb{from{fill:#ff7a1a}to{fill:#ffd36a}}
+.steam{position:absolute;pointer-events:none;width:3%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.45),transparent 70%);animation:stm 5s ease-out infinite;opacity:0}
+@keyframes stm{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:.7}100%{opacity:0;transform:translate(10px,-70px) scale(2.4)}}
+.altar-note{text-align:center;font-family:var(--font-hand);font-size:1.15rem;color:#ffd9b0;min-height:1.6em;margin-top:.7rem}
+/* panels */
+.panel{background:linear-gradient(180deg,rgba(60,32,18,.72),rgba(32,16,10,.78));border:1px solid rgba(226,176,74,.45);border-radius:16px;padding:1.3rem 1.2rem;box-shadow:0 10px 30px rgba(0,0,0,.5),inset 0 0 0 1px rgba(0,0,0,.35)}
+/* candle stand */
+.rack{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem .4rem}
+@media(max-width:620px){.rack{grid-template-columns:repeat(4,1fr)}}
+.cd{background:none;border:0;padding:.2rem .1rem;cursor:pointer;color:inherit;font:inherit;border-radius:10px;position:relative}
+.cd:hover,.cd:focus-visible{background:rgba(255,207,112,.1);outline:none}
+.cd svg{width:100%;max-width:64px;display:block;margin:0 auto;overflow:visible}
+.cd .nm{display:block;text-align:center;font-family:var(--font-hand);font-size:1rem;color:#ffd9b0;min-height:1.1em;opacity:.9}
+.cd.sel{background:rgba(255,207,112,.16)}
+.flm{transform-box:fill-box;transform-origin:50% 100%;animation:flk .5s ease-in-out infinite alternate}.cd:nth-child(3n) .flm{animation-duration:.38s}.cd:nth-child(3n+1) .flm{animation-duration:.62s}
+@keyframes flk{from{transform:scale(1,.86) skewX(-3deg)}to{transform:scale(1.06,1.08) skewX(3deg)}}
+.cd-info{min-height:2.6em;margin-top:.9rem;text-align:center;font-family:var(--font-hand);font-size:1.25rem;color:var(--glow)}
+.cd-form{display:none;margin-top:.6rem;text-align:center}.cd-form.show{display:block}
+.fld{font:inherit;font-size:1.05rem;padding:.45rem .8rem;border-radius:10px;border:2px solid var(--gl);background:#fff6df;color:var(--ink);width:min(380px,100%)}
+.bt{font-family:var(--font-hand);font-size:1.2rem;background:linear-gradient(180deg,#b92a2a,#8f1d1d);color:#fff3dc;border:2px solid #5e1010;padding:.3rem 1.2rem;border-radius:99px;cursor:pointer;box-shadow:0 3px 0 #5e1010}
+.bt:hover{filter:brightness(1.12)}.bt:disabled{opacity:.5;cursor:default}.bt.ghost{background:rgba(0,0,0,.3);border-color:rgba(226,176,74,.6);box-shadow:none;color:#ffd9b0}
+/* offerings */
+.offs{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:.7rem}
+.ofb{background:linear-gradient(180deg,#f6ecd2,#e8d6a8);color:#3a2010;border:2px solid #b8893a;border-radius:12px;padding:.6rem .3rem .5rem;cursor:pointer;text-align:center;font:inherit;box-shadow:0 3px 0 #7a5a20;transition:transform .15s}
+.ofb:hover{transform:translateY(-3px)}.ofb:active{transform:translateY(1px);box-shadow:none}.ofb:disabled{opacity:.55;cursor:default}
+.ofb i{display:block;font-style:normal;font-size:2.1rem;line-height:1.1}.ofb span{font-family:var(--font-hand);font-size:1.05rem;line-height:1.1;display:block;margin-top:.15rem}
+.offrow{display:flex;gap:.7rem;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:1rem;font-family:var(--font-hand);font-size:1.15rem;color:#ffd9b0}
+.ledger{margin-top:1rem;font-size:1rem}.ledger summary{cursor:pointer;font-family:var(--font-hand);font-size:1.15rem;color:var(--glow);text-align:center}
+.ledger ul{list-style:none;margin:.6rem 0 0;padding:0;max-height:220px;overflow:auto;scrollbar-width:thin}.ledger li{padding:.25rem .3rem;border-bottom:1px dashed rgba(226,176,74,.25)}.ledger li small{opacity:.65}
+/* wishes */
+.wish-form{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin-bottom:1.2rem}
+.rail{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:1.4rem 1rem;padding-top:.6rem}
+.plq{position:relative;min-height:150px;padding:2rem .8rem .9rem;text-align:center;color:#3a2010;filter:drop-shadow(0 6px 6px rgba(0,0,0,.55));transform:rotate(var(--r,0deg));transform-origin:50% 0;animation:plqSw 5s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+@keyframes plqSw{from{transform:rotate(calc(var(--r,0deg) - 1.2deg))}to{transform:rotate(calc(var(--r,0deg) + 1.2deg))}}
+.plq::before{content:'';position:absolute;inset:0;clip-path:polygon(50% 0,100% 20%,100% 100%,0 100%,0 20%);background:linear-gradient(160deg,#d9a466,#a9743a);z-index:0}
+.plq::after{content:'';position:absolute;left:50%;top:-16px;width:2px;height:22px;background:#e8d9b0;transform:translateX(-50%)}
+.plq>*{position:relative;z-index:1}.plq.done::before{background:linear-gradient(160deg,#fff0a8,#e2b04a)}
+.plq p{font-family:var(--font-hand);font-size:1.3rem;line-height:1.15;word-break:break-word}.plq small{display:block;margin-top:.5rem;font-family:var(--font-body);font-size:.85rem;opacity:.75}
+.plq button{margin-top:.4rem;background:rgba(255,255,255,.55);border:1px solid rgba(58,32,16,.5);border-radius:99px;font-family:var(--font-hand);font-size:.95rem;cursor:pointer;padding:0 .7rem;color:#3a2010}
+.plq .star{position:absolute;top:1.1rem;right:.9rem;font-size:1.2rem}
+/* fortune + bell */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}@media(max-width:760px){.two{grid-template-columns:1fr}}
+.fort{min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.7rem}
+.slip{width:min(260px,90%);background:linear-gradient(180deg,#fffaf0,#f1e3c0);color:#3a2010;border:2px solid #b8893a;border-radius:4px;padding:.9rem .9rem 1rem;box-shadow:0 8px 18px rgba(0,0,0,.5);transform-origin:50% 0;animation:slipIn .9s cubic-bezier(.3,1.3,.5,1) both}
+@keyframes slipIn{from{transform:scaleY(.05);opacity:0}}
+.slip .jp{font-family:serif;font-size:2.4rem;color:#8f1d1d;line-height:1}.slip .en{font-family:var(--font-display);font-style:italic;font-size:1.1rem;color:#8f1d1d}
+.slip p{font-family:var(--font-hand);font-size:1.25rem;line-height:1.15;margin:.5rem 0}.slip small{font-size:.9rem;opacity:.75}
+.bellbox{min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.5rem}
+.bell{background:none;border:0;cursor:pointer;transform-origin:50% 0;padding:0}.bell svg{width:130px;display:block;overflow:visible}.bell.ring{animation:bellRing 1.6s ease-out}
+@keyframes bellRing{0%{transform:rotate(0)}12%{transform:rotate(14deg)}28%{transform:rotate(-11deg)}44%{transform:rotate(7deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(2deg)}100%{transform:rotate(0)}}
+.mute{background:none;border:0;color:#ffd9b0;font-family:var(--font-hand);font-size:1.05rem;cursor:pointer;text-decoration:underline;opacity:.8}
+/* devotion */
+.dv{display:grid;grid-template-columns:1fr 1fr;gap:1rem}@media(max-width:620px){.dv{grid-template-columns:1fr}}
+.dv .pp h3{font-family:var(--font-display);font-style:italic;font-weight:400;font-size:1.5rem;color:var(--glow);text-align:center}.dv .rank{text-align:center;font-family:var(--font-hand);font-size:1.3rem;color:#ffd9b0;margin-bottom:.6rem}
+.dv dl{display:grid;grid-template-columns:1fr auto;gap:.3rem .8rem;margin:0;font-size:1.05rem}.dv dt{opacity:.85}.dv dd{margin:0;font-family:var(--font-display);font-weight:700;color:var(--pap);text-align:right}.dv dd.lead::after{content:' 👑'}
+#sh-toast{position:fixed;left:50%;bottom:2.4rem;transform:translate(-50%,30px);max-width:min(92vw,520px);padding:.7rem 1.3rem;border-radius:14px;background:rgba(20,8,10,.96);color:var(--glow);border:1px solid var(--gl);font-family:var(--font-hand);font-size:1.3rem;text-align:center;opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;z-index:9990;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+#sh-toast.show{opacity:1;transform:translate(-50%,0)}
+.sh-fine{text-align:center;font-family:var(--font-hand);font-size:1.05rem;color:#ffd9b0;opacity:.7;margin-top:3rem}
+body.sh #theme-deco,body.sh #theme-drift{display:none!important}
+@media(prefers-reduced-motion:reduce){.sh-lan,.sh-halo,.flm,.plq,.steam,.smoke,.ember{animation:none!important}}
+</style>
+</head>
+<body class="sh">
+<nav id="site-nav" data-theme="dark">
+  <a href="index.html" class="nav-brand">Besties ♡</a>
+  <div class="nav-links"></div>
+</nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <radialGradient id="sgf" cx="50%" cy="60%" r="50%"><stop offset="0" stop-color="#ffcf70" stop-opacity=".95"/><stop offset="1" stop-color="#ff9a3a" stop-opacity="0"/></radialGradient>
+</defs></svg>
+
+<main class="sh-wrap">
+  <header class="sh-hero">
+    <div class="sh-kick">🕯 the shrine 🕯</div>
+    <h1 class="sh-title"><span id="t1"></span><em id="t2"></em></h1>
+    <div class="sh-sub" id="t3"></div>
+    <div class="sh-live" id="sh-live">lighting the lanterns...</div>
+  </header>
+
+  <section class="sh-sec" style="margin-top:1rem">
+    <div class="altar" id="altar">
+      <svg class="scene" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="shoji" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dca0" stop-opacity=".34"/><stop offset="1" stop-color="#d9a65a" stop-opacity=".08"/></linearGradient>
+          <linearGradient id="woodT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a30"/><stop offset="1" stop-color="#5b3519"/></linearGradient>
+          <radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffcf70" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf70" stop-opacity="0"/></radialGradient>
+          <radialGradient id="vig" cx="50%" cy="46%" r="70%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient>
+        </defs>
+        <rect width="800" height="500" fill="#150a14"/>
+        <g stroke="#5b3519" stroke-width="6" fill="url(#shoji)">
+          <rect x="34" y="52" width="140" height="262"/><rect x="178" y="52" width="140" height="262"/><rect x="322" y="52" width="140" height="262"/><rect x="466" y="52" width="140" height="262"/><rect x="610" y="52" width="140" height="262"/>
+        </g>
+        <g stroke="#5b3519" stroke-width="2" opacity=".75"><path d="M34 140H750M34 228H750M104 52V314M248 52V314M392 52V314M536 52V314M680 52V314"/></g>
+        <rect width="800" height="46" fill="#6e1414"/><rect y="42" width="800" height="8" fill="#e2b04a" opacity=".85"/><rect y="0" width="800" height="6" fill="#3d0a0a"/>
+        <g class="sh-lan" style="transform-origin:130px 50px"><line x1="130" y1="50" x2="130" y2="92" stroke="#e2b04a" stroke-width="2"/><ellipse cx="130" cy="130" rx="34" ry="42" fill="#c4372a"/><path d="M96 130Q130 90 164 130M96 130Q130 170 164 130M130 88V172" stroke="#7d1010" stroke-width="2" fill="none"/><rect x="118" y="84" width="24" height="8" fill="#2a1a0e"/><rect x="118" y="168" width="24" height="8" fill="#2a1a0e"/><ellipse cx="130" cy="130" rx="46" ry="54" fill="url(#halo)"/></g>
+        <g class="sh-lan b" style="transform-origin:670px 50px"><line x1="670" y1="50" x2="670" y2="92" stroke="#e2b04a" stroke-width="2"/><ellipse cx="670" cy="130" rx="34" ry="42" fill="#c4372a"/><path d="M636 130Q670 90 704 130M636 130Q670 170 704 130M670 88V172" stroke="#7d1010" stroke-width="2" fill="none"/><rect x="658" y="84" width="24" height="8" fill="#2a1a0e"/><rect x="658" y="168" width="24" height="8" fill="#2a1a0e"/><ellipse cx="670" cy="130" rx="46" ry="54" fill="url(#halo)"/></g>
+        <circle class="sh-halo" cx="150" cy="238" r="96" fill="url(#halo)"/><circle class="sh-halo" cx="650" cy="238" r="96" fill="url(#halo)" style="animation-delay:-1.8s"/>
+        <rect x="88" y="290" width="124" height="46" rx="4" fill="#3a2010" stroke="#e2b04a" stroke-width="2"/><rect x="588" y="290" width="124" height="46" rx="4" fill="#3a2010" stroke="#e2b04a" stroke-width="2"/>
+        <g transform="translate(150 236)">
+          <path d="M-8 -68Q-26 -92 2 -108" stroke="#efe2bc" fill="none" stroke-width="2.4"/>
+          <rect x="-4" y="-130" width="32" height="24" rx="3" fill="#f6ecd2" stroke="#8f1d1d" stroke-width="2"/><text x="12" y="-112" text-anchor="middle" font-size="16" fill="#c4372a">♥</text>
+          <path d="M-36 -68H36V40Q0 54 -36 40Z" fill="#e7cf9c" stroke="#a0763a" stroke-width="3"/>
+          <path d="M-36 -52H36" stroke="#a0763a" stroke-width="2.4" stroke-dasharray="6 5"/>
+          <circle cx="-13" cy="-8" r="4" fill="#3a2010"/><circle cx="13" cy="-8" r="4" fill="#3a2010"/><path d="M-10 8Q0 20 10 8" stroke="#3a2010" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="-24" cy="4" r="6" fill="#e58a7a" opacity=".5"/><circle cx="24" cy="4" r="6" fill="#e58a7a" opacity=".5"/>
+          <path d="M-26 -72L-18 -90L-8 -76L0 -94L8 -76L18 -90L26 -72Z" fill="#e2b04a" stroke="#a8741f" stroke-width="2"/>
+        </g>
+        <g transform="translate(650 252)">
+          <path d="M44 -6Q82 -30 78 -56Q64 -30 40 -18Z" fill="#e8f1f2" stroke="#6f98a3" stroke-width="3"/>
+          <path d="M-46 -14Q-90 -10 -80 20Q-72 38 -44 28" stroke="#6f98a3" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <ellipse cx="0" cy="0" rx="54" ry="42" fill="#e8f1f2" stroke="#6f98a3" stroke-width="3"/>
+          <path d="M-52 -4Q0 18 52 -4" stroke="#8fb8c4" stroke-width="5" fill="none"/>
+          <ellipse cx="0" cy="-38" rx="28" ry="11" fill="#d4e6ea" stroke="#6f98a3" stroke-width="3"/><circle cx="0" cy="-52" r="7" fill="#c4372a" stroke="#7d1010" stroke-width="2"/>
+          <circle cx="-17" cy="6" r="4" fill="#3a2010"/><circle cx="17" cy="6" r="4" fill="#3a2010"/><path d="M-10 20Q0 31 10 20" stroke="#3a2010" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="-30" cy="16" r="6" fill="#e58a7a" opacity=".5"/><circle cx="30" cy="16" r="6" fill="#e58a7a" opacity=".5"/>
+          <path d="M-22 -50L-14 -68L-4 -54L4 -72L12 -54L22 -68L30 -50Z" transform="translate(-4 -8)" fill="#e2b04a" stroke="#a8741f" stroke-width="2"/>
+        </g>
+        <path d="M82 328H718L772 398H28Z" fill="url(#woodT)"/><path d="M82 328H718" stroke="#a8743a" stroke-width="3"/>
+        <rect x="28" y="398" width="744" height="82" fill="#3a2010"/><rect x="28" y="398" width="744" height="5" fill="#e2b04a" opacity=".8"/>
+        <g stroke="#e2b04a" stroke-width="2" fill="none" opacity=".55"><rect x="48" y="414" width="704" height="50" rx="4"/><path d="M60 439H740"/></g>
+        <path d="M262 328H538L578 398H222Z" fill="#8f1d1d" opacity=".92"/><path d="M262 328H538L578 398H222Z" fill="none" stroke="#e2b04a" stroke-width="2"/>
+        <rect x="60" y="480" width="22" height="20" fill="#2a1508"/><rect x="718" y="480" width="22" height="20" fill="#2a1508"/>
+        <rect width="800" height="500" fill="url(#vig)"/>
+      </svg>
+      <div class="plaque"><b id="plq-t"></b><small>est. 2026</small></div>
+      <div class="tag-l"><b id="tl-n"></b><span id="tl-a"></span></div>
+      <div class="tag-r"><b id="tr-n"></b><span id="tr-a"></span></div>
+      <span class="steam" style="left:77%;top:44%"></span><span class="steam" style="left:79%;top:44%;animation-delay:-2.2s"></span>
+      <button class="incense" id="incense" type="button" aria-label="Light the incense">
+        <svg viewBox="0 0 60 70"><ellipse cx="30" cy="58" rx="24" ry="8" fill="#2a1508" stroke="#e2b04a" stroke-width="2"/><path d="M10 50Q10 62 30 62Q50 62 50 50Z" fill="#6b4020" stroke="#e2b04a" stroke-width="2"/><ellipse cx="30" cy="50" rx="20" ry="6" fill="#d8c9a0"/><g stroke="#8b5a2b" stroke-width="2.4" stroke-linecap="round"><line x1="24" y1="48" x2="20" y2="14"/><line x1="30" y1="48" x2="30" y2="10"/><line x1="36" y1="48" x2="40" y2="14"/></g><circle class="ember" cx="20" cy="14" r="2.6" fill="#ff7a1a"/><circle class="ember" cx="30" cy="10" r="2.6" fill="#ff7a1a"/><circle class="ember" cx="40" cy="14" r="2.6" fill="#ff7a1a"/></svg>
+        <span class="smoke"></span><span class="smoke"></span><span class="smoke"></span>
+      </button>
+      <div id="sh-offs"></div>
+    </div>
+    <div class="altar-note" id="altar-note">tap an offering to read about it · tap the incense to light it</div>
+  </section>
+
+  <section class="sh-sec">
+    <h2 class="sh-h">The Candle Stand</h2>
+    <div class="sh-s">light one for someone - it burns for 24 hours, then it's free for the next</div>
+    <div class="panel">
+      <div class="rack" id="rack"></div>
+      <div class="cd-info" id="cd-info">tap a candle</div>
+      <div class="cd-form" id="cd-form"><input class="fld" id="cd-msg" maxlength="60" placeholder="a thought to leave with it (optional)" autocomplete="off"> <button class="bt" id="cd-go" type="button">light it 🔥</button> <button class="bt ghost" id="cd-no" type="button">not now</button></div>
+    </div>
+  </section>
+
+  <section class="sh-sec">
+    <h2 class="sh-h">Offerings</h2>
+    <div class="sh-s">leave something on the altar - the shrine always has an opinion</div>
+    <div class="panel">
+      <div class="offrow"><input class="fld" id="off-note" maxlength="80" placeholder="add a note to your offering (optional)" autocomplete="off" style="width:min(340px,100%)"><span id="off-left"></span></div>
+      <div class="offs" id="offs"></div>
+      <details class="ledger"><summary>the offering ledger</summary><ul id="ledger"></ul></details>
+    </div>
+  </section>
+
+  <section class="sh-sec">
+    <h2 class="sh-h">The Wish Plaques</h2>
+    <div class="sh-s">write a wish and hang it up - either of you can mark one as come true</div>
+    <div class="panel">
+      <div class="wish-form"><input class="fld" id="wish-t" maxlength="140" placeholder="I wish..." autocomplete="off"> <button class="bt" id="wish-go" type="button">hang it up</button></div>
+      <div class="rail" id="rail"></div>
+    </div>
+  </section>
+
+  <section class="sh-sec">
+    <div class="two">
+      <div><h2 class="sh-h" style="font-size:1.6rem">Daily Fortune</h2><div class="sh-s">one slip per day</div><div class="panel fort" id="fort"></div></div>
+      <div><h2 class="sh-h" style="font-size:1.6rem">The Bell</h2><div class="sh-s">ring it before you wish</div>
+        <div class="panel bellbox"><button class="bell" id="bell" type="button" aria-label="Ring the bell"><svg viewBox="0 0 120 150"><line x1="60" y1="0" x2="60" y2="26" stroke="#e8d9b0" stroke-width="5"/><path d="M60 24C30 24 24 56 20 90H100C96 56 90 24 60 24Z" fill="#e2b04a" stroke="#a8741f" stroke-width="3"/><rect x="14" y="88" width="92" height="12" rx="6" fill="#c8943a" stroke="#a8741f" stroke-width="3"/><circle cx="60" cy="112" r="10" fill="#a8741f"/><path d="M42 40Q38 62 36 80" stroke="#fff3c4" stroke-width="5" opacity=".6" fill="none" stroke-linecap="round"/></svg></button>
+          <div id="bell-count" style="font-family:var(--font-hand);font-size:1.25rem;color:#ffd9b0"></div><button class="mute" id="mute" type="button"></button></div></div>
+    </div>
+  </section>
+
+  <section class="sh-sec">
+    <h2 class="sh-h">Devotion</h2>
+    <div class="sh-s">who tends the shrine more? (this is a competition now)</div>
+    <div class="panel dv" id="dv"></div>
+  </section>
+
+  <div class="sh-fine" id="sh-fine"></div>
+</main>
+<div id="sh-toast" role="status" aria-live="polite"></div>
+<script src="js/bestie_storage.js"></script>
+<script src="js/nav.js"></script>
+<script>
+/* ---- shrine core: pure functions. Runs in the Worker (src/shrine.js) AND in the page (offline fallback). ---- */
+const SHRINE_PEOPLE = ['tristan', 'ann'];
+const SHRINE_SLOTS = 24, CANDLE_MS = 24 * 3600 * 1000, OFFER_PER_DAY = 8, CANDLES_ACTIVE_MAX = 12, WISH_ACTIVE_MAX = 12;
+const SHRINE_ITEMS = ['teapot', 'cuppa', 'spice', 'gingernut', 'beans', 'plushie', 'flowers', 'cake', 'chocolate', 'note', 'gift', 'stroopwafel'];
+const clean = (s, n) => String(s == null ? '' : s).replace(/<3/g, '\u2665').replace(/[\u0000-\u001f\u007f<>]/g, '').trim().slice(0, n);
+const dayOf = (now) => new Date(now).toLocaleDateString('en-CA', { timeZone: 'Europe/London' });
+const both = (v) => ({ tristan: v, ann: v });
+function emptyState(){ return { candles: [], offerings: [], wishes: [], stats: { rings: both(0), lit: both(0), offered: both(0), visits: { tristan: [], ann: [] } } }; }
+function normalise(st){
+  const e = emptyState(); st = (st && typeof st === 'object') ? st : {}; const s2 = (st.stats && typeof st.stats === 'object') ? st.stats : {};
+  const per = (k, def) => { const o = (s2[k] && typeof s2[k] === 'object') ? s2[k] : {}; return { tristan: Array.isArray(def) ? (Array.isArray(o.tristan) ? o.tristan : []) : (Number(o.tristan) || 0), ann: Array.isArray(def) ? (Array.isArray(o.ann) ? o.ann : []) : (Number(o.ann) || 0) }; };
+  return { candles: Array.isArray(st.candles) ? st.candles : e.candles, offerings: Array.isArray(st.offerings) ? st.offerings : e.offerings, wishes: Array.isArray(st.wishes) ? st.wishes : e.wishes,
+    stats: { rings: per('rings', 0), lit: per('lit', 0), offered: per('offered', 0), visits: per('visits', []) } };
+}
+function prune(st, now){ st.candles = st.candles.filter((c) => now - Date.parse(c.at) < CANDLE_MS); return st; }
+// body: { op, ... }. Mutates st. Returns { ok:true } or { error:'message' }.
+function applyOp(st, user, body, now){
+  if(!SHRINE_PEOPLE.includes(user)) return { error: 'unknown user' };
+  if(!body || typeof body !== 'object') return { error: 'bad request' };
+  prune(st, now); const iso = new Date(now).toISOString(), id = () => 'x' + now.toString(36) + Math.random().toString(36).slice(2, 6);
+  switch(body.op){
+    case 'visit': { const d = dayOf(now), v = st.stats.visits[user]; if(!v.includes(d)){ v.push(d); if(v.length > 500) v.shift(); } return { ok: true }; }
+    case 'ring': st.stats.rings[user]++; return { ok: true };
+    case 'candle': {
+      const slot = Number(body.slot);
+      if(!Number.isInteger(slot) || slot < 0 || slot >= SHRINE_SLOTS) return { error: 'No such candle' };
+      if(st.candles.some((c) => c.slot === slot)) return { error: 'That candle is already burning' };
+      if(st.candles.filter((c) => c.by === user).length >= CANDLES_ACTIVE_MAX) return { error: 'You already have plenty burning - let some burn down first' };
+      st.candles.push({ slot, by: user, at: iso, msg: clean(body.msg, 60) }); st.stats.lit[user]++; return { ok: true };
+    }
+    case 'offer': {
+      if(!SHRINE_ITEMS.includes(body.item)) return { error: 'The shrine does not accept that' };
+      if(st.offerings.filter((o) => o.by === user && now - Date.parse(o.at) < 864e5).length >= OFFER_PER_DAY) return { error: 'The shrine is full for today - come back tomorrow' };
+      st.offerings.push({ id: id(), item: body.item, by: user, at: iso, note: clean(body.note, 80) }); if(st.offerings.length > 40) st.offerings.splice(0, st.offerings.length - 40); st.stats.offered[user]++; return { ok: true };
+    }
+    case 'wish': {
+      const text = clean(body.text, 140); if(!text) return { error: 'Write something first' };
+      if(st.wishes.filter((w) => w.by === user && !w.done).length >= WISH_ACTIVE_MAX) return { error: 'That is a lot of open wishes - let some come true first' };
+      st.wishes.push({ id: id(), by: user, at: iso, text, done: false }); if(st.wishes.length > 120) st.wishes.splice(0, st.wishes.length - 120); return { ok: true };
+    }
+    case 'grant': {
+      const w = st.wishes.find((x) => x.id === String(body.id)); if(!w) return { error: 'That wish has gone' };
+      w.done = !!body.done; if(w.done){ w.doneBy = user; w.doneAt = iso; } else { delete w.doneBy; delete w.doneAt; } return { ok: true };
+    }
+    default: return { error: 'unknown action' };
+  }
+}
+
+
+/* ================= EDIT ME: who the shrine is for ================= */
+const CFG = {
+  title1: 'The Shrine of', title2: 'the Tea Bag & the Pot',
+  sub: 'dedicated to two legends, eternally steeping together',
+  left:  { who: 'tristan', name: 'The Spice King',    alias: 'the Tea Bag' },
+  right: { who: 'ann',     name: 'The Queen of Sass', alias: 'the Pot' }
+};
+const NAME = { tristan: 'Tristan', ann: 'Ann' };
+// what can be left on the altar: g = emoji, n = name, b = what the shrine says about it
+const OFFER = {
+  teapot:     { g: '🫖', n: 'a pot of tea',      b: ['The Pot approves. Steeping intensifies.', 'A fine brew. Somewhere, a kettle sings.'] },
+  cuppa:      { g: '☕', n: 'a perfect cuppa',   b: ['Exactly the right amount of milk. Suspicious.', 'Accepted. It was still hot, which is a miracle.'] },
+  spice:      { g: '🌶️', n: 'a jar of spice',   b: ['The Spice King is pleased. Heat levels rising.', 'The whole shrine now smells incredible.'] },
+  gingernut:  { g: '🍪', n: 'a gingernut',       b: ['Dunked immediately. Structural integrity: questionable.', 'A noble biscuit. It will be missed.'] },
+  beans:      { g: '🥫', n: 'a tin of beans',    b: ['The plushies recognise their old travel can.', 'A humble offering. The shrine respects the classics.'] },
+  plushie:    { g: '🧸', n: 'a plushie',         b: ['A small ambassador joins the shrine.', 'Stamped, approved and cleared for travel.'] },
+  flowers:    { g: '🌸', n: 'some flowers',      b: ['The altar has never looked so good.', 'Petals everywhere. Nobody is cleaning that up.'] },
+  cake:       { g: '🍰', n: 'a slice of cake',   b: ['Gone in four seconds. The shrine regrets nothing.', 'Cake accepted. Forks not included.'] },
+  chocolate:  { g: '🍫', n: 'some chocolate',    b: ['A sacred snack. The shrine is thrilled.', 'The wrapper was opened with great ceremony.'] },
+  note:       { g: '💌', n: 'a little note',     b: ['Folded neatly and tucked under the candle.', 'The shrine will keep this one forever.'] },
+  gift:       { g: '🎁', n: 'a tiny gift',       b: ['Wrapped badly, which makes it better.', 'It rattles. The shrine is intrigued.'] },
+  stroopwafel:{ g: '🧇', n: 'a stroopwafel',     b: ['Warmed on a mug of tea. Perfect.', 'Gooey, golden, and entirely sacred.'] }
+};
+const TIERS = [
+  { en: 'Great Blessing', jp: '大吉', w: 8,  t: ['Today is for long calls and zero regrets. Stock up on snacks.', 'Someone is thinking of you right now. They are also holding a biscuit.', 'Whatever you try today goes better than expected.'] },
+  { en: 'Blessing',       jp: '吉',   w: 22, t: ['Your tea will be exactly the right temperature.', 'A small joy is hiding in your day. Check near a window.', 'You will say something funny and not even notice.'] },
+  { en: 'Middle Blessing',jp: '中吉', w: 25, t: ['A steady day. Be kind to future you and drink some water.', 'You will find the thing in the last place you look. Obviously.', 'Good news arrives sideways, usually at an odd hour.'] },
+  { en: 'Small Blessing', jp: '小吉', w: 20, t: ['The good chair will be free.', 'A biscuit will break in half in a very satisfying way.', 'Your phone battery will last just long enough.'] },
+  { en: 'Future Blessing',jp: '末吉', w: 15, t: ['Good things are coming - slowly, like a kettle you are watching.', 'Patience pays off. Preferably with biscuits.', 'The thing you are waiting for is closer than it feels.'] },
+  { en: 'Burnt-Toast Warning', jp: '凶', w: 10, t: ['Beware: your tea will go cold because you got distracted. Worth it.', 'A gingernut will dunk one second too long. Prepare to grieve.', 'You will forget why you walked into the room. The shrine forgives you.'] }
+];
+const RANKS = [[0, 'Wandering Tea Leaf'], [3, 'Steeping Novice'], [7, 'Keeper of the Kettle'], [14, 'Candle Warden'], [30, 'High Brewer'], [60, 'Eternal Tea Bag']];
+
+/* ================= small helpers ================= */
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; };
+const ago = (iso) => { const m = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000)); if(m < 1) return 'just now'; if(m < 60) return m + ' min ago'; const h = Math.round(m / 60); if(h < 24) return h + 'h ago'; return Math.round(h / 24) + 'd ago'; };
+const left = (iso) => { const m = Math.max(0, Math.round((Date.parse(iso) + CANDLE_MS - Date.now()) / 60000)); return m >= 60 ? Math.round(m / 60) + 'h' : m + ' min'; };
+const hash = (s) => { let h = 2166136261; for(let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+const seeded = (a) => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+let toastT; const toast = (m) => { const t = $('sh-toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 3200); };
+
+/* ================= state: shared (server) or this-device-only (offline) ================= */
+let ST = normalise(null), ME = 'tristan', MODE = 'local', selSlot = null, incenseUntil = 0;
+const LKEY = 'shrine_local_v1';
+const localLoad = () => { try{ return normalise(JSON.parse(localStorage.getItem(LKEY))); }catch(e){ return normalise(null); } };
+async function api(body){
+  if(MODE === 'server'){
+    const r = await fetch('/api/shrine', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({})); if(j.state) ST = normalise(j.state);
+    if(!r.ok) throw new Error(j.error || 'The shrine could not do that just now'); return j;
+  }
+  const st = localLoad(), r = applyOp(st, ME, body, Date.now()); if(r.error) throw new Error(r.error);
+  try{ localStorage.setItem(LKEY, JSON.stringify(st)); }catch(e){} ST = st; return { ok: true };
+}
+async function refresh(){ if(MODE !== 'server') { ST = localLoad(); prune(ST, Date.now()); renderAll(); return; } try{ const r = await fetch('/api/shrine', { cache: 'no-store' }); if(r.ok){ const j = await r.json(); if(j.state){ ST = normalise(j.state); renderAll(); } } }catch(e){} }
+const act = async (body, ok) => { try{ await api(body); if(ok) toast(ok); renderAll(); return true; }catch(e){ toast(e.message); return false; } };
+
+/* ================= candles ================= */
+function candleSVG(c){
+  const lit = !!c, frac = c ? Math.max(0, Math.min(1, (Date.parse(c.at) + CANDLE_MS - Date.now()) / CANDLE_MS)) : 0, h = lit ? 16 + 40 * frac : 56, top = 84 - h;
+  return '<svg viewBox="0 0 40 96" aria-hidden="true"><ellipse cx="20" cy="88" rx="17" ry="5" fill="#241208" stroke="#6b4020"/><rect x="11" y="' + top + '" width="18" height="' + h + '" rx="3" fill="' + (lit ? '#f6ecd0' : '#b9ad92') + '"/>'
+    + (lit ? '<rect x="11" y="' + top + '" width="6" height="' + h + '" rx="3" fill="#fff" opacity=".35"/>' : '') + '<rect x="19" y="' + (top - 7) + '" width="2" height="8" fill="#333"/>'
+    + (lit ? '<circle cx="20" cy="' + (top - 22) + '" r="20" fill="url(#sgf)"/><g class="flm"><path d="M20 ' + (top - 38) + 'C29 ' + (top - 26) + ' 28 ' + (top - 12) + ' 20 ' + (top - 8) + 'C12 ' + (top - 12) + ' 11 ' + (top - 26) + ' 20 ' + (top - 38) + 'Z" fill="#ff9a2e"/><path d="M20 ' + (top - 30) + 'C25 ' + (top - 22) + ' 24 ' + (top - 14) + ' 20 ' + (top - 11) + 'C16 ' + (top - 14) + ' 15 ' + (top - 22) + ' 20 ' + (top - 30) + 'Z" fill="#ffe08a"/></g>' : '') + '</svg>';
+}
+function renderCandles(){
+  const rack = $('rack'); rack.innerHTML = '';
+  for(let i = 0; i < SHRINE_SLOTS; i++){
+    const c = ST.candles.find((x) => x.slot === i), b = el('button', 'cd' + (selSlot === i ? ' sel' : '')); b.type = 'button'; b.dataset.slot = i;
+    b.innerHTML = candleSVG(c) + '<span class="nm">' + (c ? NAME[c.by][0] : '') + '</span>';
+    b.setAttribute('aria-label', c ? 'Candle ' + (i + 1) + ', lit by ' + NAME[c.by] : 'Candle ' + (i + 1) + ', not lit');
+    b.onclick = () => pickCandle(i); rack.appendChild(b);
+  }
+  document.body.style.setProperty('--lit', ST.candles.length);
+}
+function pickCandle(i){
+  const c = ST.candles.find((x) => x.slot === i), info = $('cd-info'), form = $('cd-form');
+  if(c){ selSlot = null; form.classList.remove('show'); info.textContent = NAME[c.by] + ' lit this ' + ago(c.at) + (c.msg ? ' - "' + c.msg + '"' : '') + ' · burns out in about ' + left(c.at); }
+  else { selSlot = i; form.classList.add('show'); info.textContent = 'Candle ' + (i + 1) + ' is waiting to be lit'; $('cd-msg').focus(); }
+  renderCandles();
+}
+
+/* ================= altar + offerings ================= */
+const SPOTS = [[40, 77], [60, 77], [28, 78], [72, 78], [16, 76], [84, 76], [36, 68], [64, 68], [24, 68], [76, 68]];
+function renderAltar(){
+  const box = $('sh-offs'); box.innerHTML = '';
+  ST.offerings.slice(-SPOTS.length).reverse().forEach((o, i) => {
+    const d = OFFER[o.item]; if(!d) return; const b = el('button', 'off', d.g); b.type = 'button'; b.style.left = SPOTS[i][0] + '%'; b.style.top = SPOTS[i][1] + '%'; b.style.animationDelay = (i * 0.07) + 's';
+    b.setAttribute('aria-label', NAME[o.by] + ' left ' + d.n);
+    b.onclick = () => { $('altar-note').textContent = NAME[o.by] + ' left ' + d.n + ' (' + ago(o.at) + ')' + (o.note ? ' - "' + o.note + '"' : '') + '  ·  "' + d.b[hash(o.id) % d.b.length] + '"'; };
+    box.appendChild(b);
+  });
+}
+function renderOfferings(){
+  const grid = $('offs'); grid.innerHTML = ''; const used = ST.offerings.filter((o) => o.by === ME && Date.now() - Date.parse(o.at) < 864e5).length, leftN = Math.max(0, OFFER_PER_DAY - used);
+  $('off-left').textContent = leftN + ' offering' + (leftN === 1 ? '' : 's') + ' left today';
+  Object.keys(OFFER).forEach((k) => { const d = OFFER[k], b = el('button', 'ofb'); b.type = 'button'; b.disabled = leftN === 0; b.append(el('i', '', d.g), el('span', '', d.n));
+    b.onclick = async () => { const note = $('off-note').value; const ok = await act({ op: 'offer', item: k, note }); if(ok){ $('off-note').value = ''; const o = ST.offerings[ST.offerings.length - 1]; $('altar-note').textContent = 'You left ' + d.n + '. "' + d.b[hash(o.id) % d.b.length] + '"'; toast(d.b[hash(o.id) % d.b.length]); $('altar').scrollIntoView({ behavior: 'smooth', block: 'center' }); } };
+    grid.appendChild(b); });
+  const ul = $('ledger'); ul.innerHTML = ''; ST.offerings.slice().reverse().forEach((o) => { const d = OFFER[o.item]; if(!d) return; const li = el('li'); li.append(document.createTextNode(d.g + ' ' + NAME[o.by] + ' offered ' + d.n + (o.note ? ': "' + o.note + '" ' : ' ')), el('small', '', '· ' + ago(o.at))); ul.appendChild(li); });
+  if(!ST.offerings.length) ul.appendChild(el('li', '', 'Nothing yet - the altar is waiting.'));
+}
+
+/* ================= wishes ================= */
+function renderWishes(){
+  const rail = $('rail'); rail.innerHTML = '';
+  if(!ST.wishes.length){ rail.appendChild(el('p', '', 'No wishes hanging yet. Be the first.')); rail.firstChild.style.cssText = 'text-align:center;grid-column:1/-1;font-family:var(--font-hand);font-size:1.3rem;color:#ffd9b0'; return; }
+  ST.wishes.slice().reverse().slice(0, 60).forEach((w) => {
+    const r = seeded(hash(w.id)), p = el('div', 'plq' + (w.done ? ' done' : '')); p.style.setProperty('--r', ((r() - .5) * 5).toFixed(1) + 'deg'); p.style.setProperty('--d', '-' + (r() * 5).toFixed(1) + 's');
+    if(w.done) p.appendChild(el('span', 'star', '✨'));
+    p.append(el('p', '', w.text), el('small', '', NAME[w.by] + ' · ' + ago(w.at) + (w.done ? ' · came true (' + NAME[w.doneBy || w.by] + ' ticked it)' : '')));
+    const b = el('button', '', w.done ? 'undo' : 'it came true ✓'); b.type = 'button'; b.onclick = () => act({ op: 'grant', id: w.id, done: !w.done }, w.done ? '' : 'A wish came true ✨'); p.appendChild(b); rail.appendChild(p);
+  });
+}
+
+/* ================= fortune (one per person per day) ================= */
+function fortuneFor(user, day){
+  const r = seeded(hash(user + '|' + day)); let roll = r() * 100, tier = TIERS[0]; for(const t of TIERS){ if(roll < t.w){ tier = t; break; } roll -= t.w; }
+  const keys = Object.keys(OFFER); return { tier, text: tier.t[Math.floor(r() * tier.t.length)], item: OFFER[keys[Math.floor(r() * keys.length)]].n, num: 1 + Math.floor(r() * 99) };
+}
+function renderFortune(){
+  const box = $('fort'), day = dayOf(Date.now()), drawn = localStorage.getItem('shrine_fortune_' + ME) === day; box.innerHTML = '';
+  if(!drawn){ box.append(el('div', '', '🎋'), el('p', '', 'Shake the box and draw today\'s slip.')); const b = el('button', 'bt', 'draw my fortune'); b.type = 'button'; b.onclick = () => { try{ localStorage.setItem('shrine_fortune_' + ME, day); }catch(e){} renderFortune(); }; box.appendChild(b); box.querySelector('p').style.cssText = 'font-family:var(--font-hand);font-size:1.3rem;color:#ffd9b0'; box.firstChild.style.fontSize = '3rem'; return; }
+  const f = fortuneFor(ME, day), s = el('div', 'slip'); s.append(el('div', 'jp', f.tier.jp), el('div', 'en', f.tier.en), el('p', '', f.text), el('small', '', 'lucky offering: ' + f.item + ' · lucky number: ' + f.num)); box.append(s, el('small', '', 'come back tomorrow for a new one')); box.lastChild.style.cssText = 'font-family:var(--font-hand);font-size:1.1rem;color:#ffd9b0;opacity:.8';
+}
+
+/* ================= bell ================= */
+let AC, MUTE = localStorage.getItem('shrine_mute') === '1';
+function bellSound(){ if(MUTE) return; try{ AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const t = AC.currentTime; [[1, .5], [2.76, .28], [5.4, .16], [8.93, .08]].forEach((p, i) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.value = 330 * p[0]; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(p[1] * .5, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + 3.4 - i * .6); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + 3.5); }); }catch(e){} }
+function renderBell(){ const n = ST.stats.rings[ME], tot = ST.stats.rings.tristan + ST.stats.rings.ann; $('bell-count').textContent = 'rung ' + tot + ' time' + (tot === 1 ? '' : 's') + ' (you: ' + n + ')'; $('mute').textContent = MUTE ? 'sound off - turn on' : 'sound on - mute'; }
+
+/* ================= devotion ================= */
+const prevDay = (d) => new Date(Date.parse(d + 'T12:00:00Z') - 864e5).toISOString().slice(0, 10);
+function streakOf(v){ const s = new Set(v); let d = dayOf(Date.now()); if(!s.has(d)) d = prevDay(d); let n = 0; while(s.has(d)){ n++; d = prevDay(d); } return n; }
+function rankOf(days){ let r = RANKS[0][1]; RANKS.forEach((x) => { if(days >= x[0]) r = x[1]; }); return r; }
+function renderDevotion(){
+  const box = $('dv'); box.innerHTML = ''; const m = {}; SHRINE_PEOPLE.forEach((u) => { m[u] = { days: ST.stats.visits[u].length, streak: streakOf(ST.stats.visits[u]), lit: ST.stats.lit[u], offered: ST.stats.offered[u], rings: ST.stats.rings[u] }; });
+  const rows = [['days visited', 'days'], ['current streak', 'streak'], ['candles lit', 'lit'], ['offerings made', 'offered'], ['bell rings', 'rings']];
+  [CFG.left.who, CFG.right.who].forEach((u) => { const pp = el('div', 'pp'); pp.append(el('h3', '', NAME[u] + (u === ME ? ' (you)' : '')), el('div', 'rank', rankOf(m[u].days))); const dl = el('dl');
+    rows.forEach((r) => { const other = SHRINE_PEOPLE.find((x) => x !== u), lead = m[u][r[1]] > m[other][r[1]]; dl.append(el('dt', '', r[0]), el('dd', lead ? 'lead' : '', String(m[u][r[1]]))); }); pp.appendChild(dl); box.appendChild(pp); });
+}
+
+/* ================= hero + master render ================= */
+function renderHero(){
+  const n = ST.candles.length, open = ST.wishes.filter((w) => !w.done).length;
+  $('sh-live').textContent = n + ' candle' + (n === 1 ? '' : 's') + ' burning · ' + ST.offerings.length + ' offering' + (ST.offerings.length === 1 ? '' : 's') + ' on the altar · ' + open + ' open wish' + (open === 1 ? '' : 'es');
+}
+function renderAll(){ renderHero(); renderAltar(); renderCandles(); renderOfferings(); renderWishes(); renderFortune(); renderBell(); renderDevotion(); $('incense').classList.toggle('on', Date.now() < incenseUntil); }
+
+/* ================= wire up ================= */
+$('t1').textContent = CFG.title1; $('t2').textContent = CFG.title2; $('t3').textContent = CFG.sub; $('plq-t').textContent = CFG.title2.replace(/^the /i, 'The ');
+$('tl-n').textContent = CFG.left.name; $('tl-a').textContent = CFG.left.alias; $('tr-n').textContent = CFG.right.name; $('tr-a').textContent = CFG.right.alias;
+$('cd-go').onclick = async () => { if(selSlot == null) return; const slot = selSlot, ok = await act({ op: 'candle', slot, msg: $('cd-msg').value }, 'A candle is lit ✨'); if(ok){ $('cd-msg').value = ''; selSlot = null; $('cd-form').classList.remove('show'); $('cd-info').textContent = 'It will burn for 24 hours.'; renderCandles(); } };
+$('cd-msg').onkeydown = (e) => { if(e.key === 'Enter') $('cd-go').click(); };
+$('cd-no').onclick = () => { selSlot = null; $('cd-form').classList.remove('show'); $('cd-info').textContent = 'tap a candle'; renderCandles(); };
+$('wish-go').onclick = async () => { const ok = await act({ op: 'wish', text: $('wish-t').value }, 'Wish hung up ✨'); if(ok) $('wish-t').value = ''; };
+$('wish-t').onkeydown = (e) => { if(e.key === 'Enter') $('wish-go').click(); };
+$('bell').onclick = () => { const b = $('bell'); b.classList.remove('ring'); void b.offsetWidth; b.classList.add('ring'); bellSound(); ST.stats.rings[ME]++; renderBell(); api({ op: 'ring' }).then(renderBell).catch(() => {}); };
+$('mute').onclick = () => { MUTE = !MUTE; try{ localStorage.setItem('shrine_mute', MUTE ? '1' : '0'); }catch(e){} renderBell(); };
+$('incense').onclick = () => { incenseUntil = Date.now() + 120000; $('incense').classList.add('on'); $('altar-note').textContent = 'The incense is lit. It will burn for a couple of minutes.'; setTimeout(() => { if(Date.now() >= incenseUntil) $('incense').classList.remove('on'); }, 120500); };
+
+(async function init(){
+  if(typeof buildNav === 'function') buildNav('shrine.html');
+  try{ const r = await fetch('/api/shrine', { cache: 'no-store' }); if(r.ok){ const j = await r.json(); if(j && j.state && SHRINE_PEOPLE.includes(j.user)){ ME = j.user; ST = normalise(j.state); MODE = 'server'; } } }catch(e){}
+  if(MODE === 'local'){ const as = new URLSearchParams(location.search).get('as'); ME = SHRINE_PEOPLE.includes(as) ? as : (SHRINE_PEOPLE.includes(localStorage.getItem('bestie_current_user')) ? localStorage.getItem('bestie_current_user') : 'tristan'); ST = localLoad(); $('sh-fine').textContent = 'offline mode - saved on this device only, not shared yet'; }
+  try{ await api({ op: 'visit' }); }catch(e){}
+  prune(ST, Date.now()); renderAll();
+  setInterval(() => { prune(ST, Date.now()); renderCandles(); renderHero(); }, 60000);
+  setInterval(refresh, 40000); document.addEventListener('visibilitychange', () => { if(!document.hidden) refresh(); });
+})();
+</script>
+</body>
+</html>
