@@ -75,6 +75,7 @@ const NAV = [
       { href: 'bestle.html',    label: 'Bestle' },
       { href: 'pairs.html',     label: 'Pairs' },
       { href: 'snowglobe.html', label: 'Snow Globe' },
+      { href: 'phasmo.html',    label: 'Phasmo' },
     ],
   },
   {
