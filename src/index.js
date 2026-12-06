@@ -1,6 +1,8 @@
 // Besties Worker: serves the static site (ASSETS) and a tiny /api for per-person data in KV.
 // Identity comes ONLY from Cloudflare Access's signed token, never from the request body.
 
+import { handleDutch, runReminders } from './dutch.js';
+
 const b64uToBytes = (s) => {
   s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '=';
   return Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
@@ -86,6 +88,7 @@ export default {
     const users = { [env.TRISTAN_EMAIL.toLowerCase()]: 'tristan', [env.ANN_EMAIL.toLowerCase()]: 'ann' };
     const user = email && users[email];
     if (!user) return json({ error: 'unauthorized' }, 401);
+    if (url.pathname.startsWith('/api/dutch')) return handleDutch(request, env, user, url);
 
 
     if (url.pathname === '/api/shared' && request.method === 'GET') return json({ user, shared: await loadShared(env) });
@@ -130,4 +133,5 @@ export default {
     }
     return json({ error: 'not found' }, 404);
   },
+  async scheduled(event, env, ctx) { ctx.waitUntil(runReminders(env)); },
 };
