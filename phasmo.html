@@ -368,6 +368,24 @@ body[data-z="3"] #mid{background-image:url("data:image/svg+xml,<svg xmlns='http:
 @media(max-width:900px){.shbd{grid-template-columns:1fr;overflow:auto}.shgr{grid-template-columns:1fr}}
 .shb{white-space:nowrap;font-size:1.2rem}
 
+.shw{min-height:0}.shs{flex:1;min-height:0;display:flex;background:#20262f}.shm{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}.shm .shbd{flex:1}
+.shsb{width:112px;flex:none;display:flex;flex-direction:column;gap:.6rem;padding:.8rem .3rem;background:linear-gradient(#3a3d44,#23262c)}
+.shsb button{background:none;border:0;color:#b8bcc8;font:500 1rem/1.05 'Barlow Condensed',sans-serif;letter-spacing:.04em;cursor:pointer;padding:.4rem .2rem;border-radius:4px}.shsb button b{display:block;font-size:2.4rem;font-weight:400;filter:saturate(.6)}.shsb button.on,.shsb button:hover{background:rgba(255,255,255,.1);color:#fff}
+.shl.mg{border-color:#7a6e58;background:#1f1d1a}.shl.mg .shban{background:linear-gradient(90deg,#8f8369,#b3a583);color:#fff}.shl.mg .shn{background:#b9ab8d;color:#fff}.shl.mg .shn.on{background:#e5be3a;color:#111}.shl.mg .sht{background:#7d7258}.shl.mg .sht.lk{background:#10141c}.shl.mg .shp1{background:#16130f}.shl.mg .shin{color:#e8e4d8}
+.pm{width:24px;height:24px;background:#3a3830;color:#ddd;border:0;cursor:pointer;font:700 1rem sans-serif;line-height:1;padding:0}.shl.mg .pm:not([disabled]),.lo .pm:not([disabled]){background:#d0a030;color:#111}.pm[disabled]{opacity:.35;cursor:default}
+.shp1 .pm{margin-left:.2rem}.dia{flex:1;text-align:center;letter-spacing:.1em;color:#fff;font-size:.9rem;white-space:nowrap}.dia i{font-style:normal;color:#444}.shl.mg .dia{color:#fff}
+.shbd .shd:empty{display:none}
+.lob{grid-template-columns:1fr}.shl.lo{background:#1b1e24;border-color:#c48a1a}.shl.lo .shban{background:linear-gradient(90deg,#c48a1a,#e3ad2c);color:#fff}.shl.lo .shin{color:#e8ecf4}
+.lom{flex:1;min-height:0;display:grid;grid-template-columns:200px 1fr 220px;gap:.7rem;padding:0 .6rem .6rem}
+.loh{background:#3a3d44;text-align:center;font-weight:600;letter-spacing:.06em;padding:.15rem;margin-bottom:.3rem;font-size:1.05rem}.lohr{display:grid;grid-template-columns:1fr 60px 60px 120px;gap:.2rem}
+.lolist{display:flex;flex-direction:column;gap:.3rem;min-height:0;overflow:auto}.lol{background:#b8641b;color:#fff;border:0;text-align:left;font:600 1.05rem 'Barlow Condensed',sans-serif;padding:.45rem .6rem;display:flex;justify-content:space-between;cursor:pointer}.lol.on{background:#e5be3a;color:#111}.lol.lk{background:#16120c;color:#ddd;text-align:center;display:block;cursor:default}
+.lotb,.lotr{display:flex;flex-direction:column;min-height:0}.lob2{flex:1;min-height:0;overflow:auto}
+.lor{display:grid;grid-template-columns:1fr 60px 60px 120px;gap:.2rem;align-items:center;padding:.18rem .3rem;background:#12151a;margin-bottom:2px;font-size:1rem;font-weight:500;text-transform:uppercase}.lotr .lor{grid-template-columns:1fr 70px}.lot,.loo{text-align:center}.loo{color:#555}.lot u{text-decoration:none;border:2px solid #e5be3a;color:#e5be3a;padding:0 .3rem}.loa{display:flex;align-items:center}
+.lobt{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:.4rem}.lobt .shb{background:#b8641b}
+@media(max-width:900px){.lom{grid-template-columns:1fr;overflow:auto}.shsb{width:70px}}
+.shbd{grid-template-columns:minmax(0,1fr) 300px}.shbd.lob{grid-template-columns:minmax(0,1fr)}.shn{font-size:1rem}@media(max-width:900px){.shbd{grid-template-columns:minmax(0,1fr)}}
+.shc{grid-template-columns:minmax(0,1fr) 44px 44px 44px}.sht{min-height:44px;font-size:.7rem}.sht span{font-size:1.5rem}.shgr{gap:.45rem .6rem}.shp1{min-width:0}
+
 #van{inset:calc(var(--navh) + 24px) 0 0 0!important;z-index:30}.stg{width:min(100vw,calc((100vh - var(--navh) - 24px)*1.7778))!important}
 .lockp{position:fixed;inset:var(--navh) 0 0 0;display:none;align-items:center;justify-content:center;text-align:center;padding:2rem;background:radial-gradient(ellipse at 50% 30%,#241448,#07040f 70%);color:#e8e0ff;font:1.2rem Georgia,serif;z-index:90}.lockp.on{display:flex}.lockp h1{font:italic 700 2.2rem 'Playfair Display',serif;margin:.5rem 0}.lockp a{color:#f6dc7a}
 </style>
@@ -469,14 +487,18 @@ const SHOP=[
 ['sound','Sound Sensor',80,0,4,10,32,52,'🔊','sound','Reports to the map when it hears noise.'],
 ['tri','Tripod',25,0,4,9,34,60,'🔭',null,'Holds a camera in place. Not carried into the van yet.']];
 const defInv=()=>Object.fromEntries(SHOP.map(x=>[x[0],x[3]]));
+const mapOf=f=>Object.fromEntries(SHOP.map(x=>[x[0],f(x)]));
+const LO0=[()=>mapOf(x=>x[3]),()=>mapOf(x=>x[3]||['cross','pcam','salt','smudge','rec'].includes(x[0])?1:x[0]=='pills'?2:0),()=>mapOf(x=>x[4]),()=>mapOf(x=>x[3])];
+const defLo=()=>({sel:0,act:-1,l:[{n:'STARTER',a:LO0[0]()},{n:'SOLO',a:LO0[1]()},{n:'ALL',a:LO0[2]()},{n:'CUSTOM',a:LO0[3]()},{lk:1},{lk:1}]});
 const PHK='besties_phasmo_v1';
-const defSave=()=>({v:1,lvl:1,xp:0,money:0,inv:defInv(),log:{},st:{started:0,done:0,deaths:0,photos:0,time:0,earned:0,wrong:0}});
-const loadSave=()=>{try{const s=JSON.parse(localStorage.getItem(PHK)),d=defSave();return s&&s.v?Object.assign(d,s,{inv:Object.assign(defInv(),s.inv||{})},{st:Object.assign(d.st,s.st||{})}):d}catch(e){return defSave()}};
+const defSave=()=>({v:1,lvl:1,xp:0,money:0,inv:defInv(),truck:null,lo:null,log:{},st:{started:0,done:0,deaths:0,photos:0,time:0,earned:0,wrong:0}});
+const loadSave=()=>{try{const s=JSON.parse(localStorage.getItem(PHK)),d=defSave();if(!(s&&s.v))return fixSave(d);const r=Object.assign(d,s,{inv:Object.assign(defInv(),s.inv||{}),st:Object.assign(d.st,s.st||{})});return fixSave(r,s)}catch(e){return fixSave(defSave())}};
+const fixSave=(r,raw)=>{if(!r.truck)r.truck=raw&&raw.inv?Object.assign({},r.inv):defInv();else r.truck=Object.assign(defInv(),r.truck);if(!r.lo||!r.lo.l)r.lo=defLo();return r};
 const putSave=s=>{try{localStorage.setItem(PHK,JSON.stringify(s))}catch(e){}};
 const need=l=>250+(l-1)*60,fmt=n=>'$'+Math.round(n).toLocaleString('en-GB'),mm=s=>{s=Math.round(s);return Math.floor(s/60)+':'+pad(s%60)},hrs=s=>s>=3600?(s/3600).toFixed(1)+' h':Math.round(s/60)+' min';
 const EVN_L=Object.fromEntries([['emf','EMF Level 5'],['spirit','Spirit Box'],['uv','Ultraviolet'],['orb','Ghost Orb'],['book','Ghost Writing'],['freeze','Freezing Temps'],['dots','D.O.T.S Projector']]);
 const PH={
- has(k){const s=loadSave().inv;return SHOP.some(x=>x[9]==k&&(s[x[0]]||0)>0)},
+ has(k){const s=loadSave().truck;return SHOP.some(x=>x[9]==k&&(s[x[0]]||0)>0)},
  add(k,n){const s=loadSave();s.st[k]=(s.st[k]||0)+n;putSave(s)},
  reward(r){const s=loadSave(),L=[],add=(t,m,x)=>L.push({t,m,x}),old=s.log[r.ghost],wrong=Math.max(0,(r.att||1)-1);
   add('Ghost identified',250,200);const ph=Math.min(5,r.photos||0);if(ph)add('Ghost photos ×'+ph,ph*40,ph*30);
@@ -493,10 +515,10 @@ const CT={name:'Hollybrook Cottage',addr:'Lapland Lane',rooms:8,stairs:3};
 const HSVG='<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="hsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1440"/><stop offset="1" stop-color="#4a3a6a"/></linearGradient></defs><rect width="200" height="200" fill="url(#hsk)"/><circle cx="160" cy="36" r="14" fill="#f2f0ff"/><path d="M0 170Q60 150 120 164T200 158V200H0Z" fill="#e8eef6"/><rect x="40" y="94" width="120" height="76" fill="#17111f"/><path d="M30 98L100 50L170 98Z" fill="#0f0b18"/><rect x="132" y="56" width="14" height="36" fill="#17111f"/><rect x="54" y="112" width="30" height="26" fill="#ffd98a"/><rect x="122" y="112" width="30" height="26" fill="#9b7cff"/><rect x="88" y="132" width="24" height="38" fill="#07050c"/><circle cx="170" cy="130" r="4" fill="#ff6b81"/><circle cx="178" cy="142" r="3" fill="#f6dc7a"/><path d="M0 200V176Q50 168 100 176T200 172V200Z" fill="#cfd8e4"/></svg>';
 const GHSVG='<svg viewBox="0 0 60 100"><defs><linearGradient id="lgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf1ff"/><stop offset="1" stop-color="#9fb4ff" stop-opacity=".1"/></linearGradient></defs><path d="M30 6c-8 0-13 6-13 14 0 6 3 10 5 13-7 4-12 14-12 28 0 8-4 14-8 20 8-2 12-6 14-10 2 4 6 8 10 8s8-4 10-8c2 4 6 8 14 10-4-6-8-12-8-20 0-14-5-24-12-28 2-3 5-7 5-13 0-8-5-14-13-14z" fill="url(#lgr)"/><ellipse cx="25" cy="21" rx="2.6" ry="4" fill="#0a0414"/><ellipse cx="35" cy="21" rx="2.6" ry="4" fill="#0a0414"/><ellipse cx="30" cy="31" rx="2.6" ry="4.4" fill="#0a0414"/></svg>';
 const AVSVG='<svg viewBox="0 0 40 46"><rect width="40" height="46" fill="#2a2f3a"/><circle cx="20" cy="26" r="9" fill="#f0c9a0"/><path d="M10 24Q20 4 30 24Z" fill="#d12a3a"/><rect x="10" y="22" width="20" height="4" rx="2" fill="#fff"/><circle cx="20" cy="6" r="3.4" fill="#fff"/><circle cx="16.5" cy="27" r="1.1" fill="#222"/><circle cx="23.5" cy="27" r="1.1" fill="#222"/><path d="M16 32Q20 35 24 32" stroke="#a55" fill="none" stroke-width="1.2"/><rect x="6" y="38" width="28" height="12" rx="6" fill="#2f6b6a"/></svg>';
-const KIT=()=>{const inv=loadSave().inv;return SHOP.filter(x=>inv[x[0]]>0).map(x=>[x[3]?'m':'o',x[1],inv[x[0]]])};
+const KIT=()=>{const inv=loadSave().truck;return SHOP.filter(x=>inv[x[0]]>0).map(x=>[x[3]?'m':'o',x[1],inv[x[0]]])};
 const RANK=l=>l>=50?'Legend':l>=40?'Veteran':l>=30?'Expert':l>=20?'Specialist':l>=15?'Senior Investigator':l>=10?'Investigator':l>=5?'Junior Investigator':'Intern',L3=n=>String(n).padStart(3,'0');
 const SCR=['Lobby','Contracts','Ghost Log','Shop','Statistics'];
-const LB={scr:0,vote:false,g:null,sh:null};
+const LB={scr:0,vote:false,g:null,sh:null,sub:'shop',msg:''};
 const lobbyHome=()=>{const s=loadSave(),nm=(localStorage.getItem('bestie_current_user')||'investigator').toUpperCase(),v=LB.vote;
  const kit=['m','o'].map(t=>'<h5>'+(t=='m'?'Main equipment':'Optional equipment')+'</h5>'+KIT().filter(k=>k[0]==t).map(k=>'<div class="lit"><span>'+k[1]+'</span><i class="'+t+'">'+'◆'.repeat(k[2])+'<span style="opacity:.2">'+'◆'.repeat(Math.max(0,3-k[2]))+'</span></i></div>').join('')).join('');
  return '<div class="hmf"><div class="hm"><div class="lf"><div><span class="ltape">Phasmophobia</span></div><div class="row"><div class="pol2"><div class="im">'+(v?HSVG:'?')+'</div></div><div class="col"><div class="pap big">'+(v?'<h4>'+CT.name+'</h4>':'<h4>Choose a contract</h4><p>Vote on a contract using the contracts board.</p>')+'</div><div class="pap pgr">Difficulty:<span style="float:right">Professional</span></div></div></div>'
@@ -510,20 +532,47 @@ const lobbyLog=()=>{const lg=loadSave().log,f=GH_L.filter(g=>lg[g[0]]).length,g=
  else if(g)det='<div class="lgd" style="grid-template-columns:1fr"><div class="pap"><h4>'+g[0]+'</h4>Not identified yet. Work out the evidence and file the right report to log this ghost.</div></div>';
  const grid='<div class="lgg">'+GH_L.map((x,i)=>{const o=lg[x[0]];return '<div class="lgc'+(o?'':' lkd')+(LB.g==i?' on':'')+'" data-i="'+i+'"><div class="im">'+(o?GHSVG:'?')+'</div>'+x[0]+(o?'<small>×'+o.n+'</small>':'')+'</div>'}).join('')+'</div>';
  return head+det+grid};
-const lobbyShop=()=>{const s=loadSave(),sel=SHOP.find(x=>x[0]==LB.sh)||SHOP[0],nm=(localStorage.getItem('bestie_current_user')||'investigator').toUpperCase();
- const own=x=>s.inv[x[0]]||0,lock=x=>s.lvl<x[5];
- const cell=x=>{const o=own(x),lk=lock(x);return '<div class="shc"><button class="shn'+(x==sel?' on':'')+'" data-id="'+x[0]+'">'+x[1]+'</button><div class="shp1"><span class="sho">'+L3(o)+'</span><b>'+fmt(x[2])+'</b></div>'
-  +'<button class="sht'+(x==sel?' on':'')+(lk?' lk':'')+'" data-id="'+x[0]+'">'+(lk?'<u>🔒</u><em>LEVEL '+x[5]+'</em>':'<span>'+x[8]+'</span>')+'</button>'
-  +'<div class="sht lk dis"><u>🔒</u><em>LEVEL '+x[6]+'</em></div><div class="sht lk dis"><u>🔒</u><em>LEVEL '+x[7]+'</em></div></div>'};
- const sec=(t,d)=>'<div class="shh">'+t+'</div><div class="shgr">'+SHOP.filter(x=>!!x[3]==d).map(cell).join('')+'</div>';
- const o=own(sel),lk=lock(sel),sell=Math.floor(sel[2]/2),canSell=o>(sel[3]?1:0),canBuy=!lk&&o<sel[4]&&s.money>=sel[2];
- return '<div class="shw"><div class="shtop"><span>GH//OST.OS3</span><span class="shr"><b>'+nm+'</b><b>LEVEL '+s.lvl+'</b><b>'+fmt(s.money)+'</b></span></div><div class="shbd"><div class="shl"><div class="shban">SHOP</div><p class="shin">Welcome to the Ghost Huntin\' Distribution Shop! Buy equipment here and it is added to the truck, ready for the next contract. Select a piece of equipment to view more info, buy or sell.</p><div class="shg" id="shg">'+sec('MAIN EQUIPMENT',true)+sec('OPTIONAL EQUIPMENT',false)+'</div></div>'
- +'<div class="shd"><div class="shdh"><span>'+sel[1]+'</span><span>TIER 1</span></div><div class="shdp"><span>'+fmt(sel[2])+'</span><span>'+L3(o)+' owned</span></div><div class="shim">'+sel[8]+'</div><p class="shdd">'+sel[10]+'</p><p class="shdm">'+(lk?'Unlocks at level '+sel[5]+'.':'Carry up to '+sel[4]+' on a contract.')+'</p><div class="shbs"><button class="shb" id="shbuy"'+(canBuy?'':' disabled')+'>BUY: '+fmt(sel[2])+'</button><button class="shb sl" id="shsell"'+(canSell?'':' disabled')+'>SELL: '+fmt(sell)+'</button></div></div></div></div>'};
-const shopHook=L=>{const re=()=>{const g=$('shg'),t=g?g.scrollTop:0;showLobby();const n=$('shg');if(n)n.scrollTop=t};
- L.querySelectorAll('.shn,.sht[data-id]').forEach(b=>b.onclick=()=>{LB.sh=b.dataset.id;tone(520,0,.05,'square',.03);re()});
- const by=$('shbuy'),sl=$('shsell'),it=()=>SHOP.find(x=>x[0]==(LB.sh||SHOP[0][0]));
- if(by)by.onclick=()=>{const x=it(),s=loadSave();if(s.lvl<x[5]||(s.inv[x[0]]||0)>=x[4]||s.money<x[2])return;s.money-=x[2];s.inv[x[0]]=(s.inv[x[0]]||0)+1;putSave(s);PH.add('bought',1);chime();re()};
- if(sl)sl.onclick=()=>{const x=it(),s=loadSave();if((s.inv[x[0]]||0)<=(x[3]?1:0))return;s.money+=Math.floor(x[2]/2);s.inv[x[0]]--;putSave(s);tone(300,0,.1,'triangle',.05);re()}};
+const lock=(x,s)=>s.lvl<x[5],cap=x=>x[4];
+const tiers=(x,s,sel,a)=>{const lk=lock(x,s);return '<button class="sht'+(sel?' on':'')+(lk?' lk':'')+'" data-a="'+a+'" data-id="'+x[0]+'">'+(lk?'<u>🔒</u><em>LEVEL '+x[5]+'</em>':'<span>'+x[8]+'</span>')+'</button><div class="sht lk dis"><u>🔒</u><em>LEVEL '+x[6]+'</em></div><div class="sht lk dis"><u>🔒</u><em>LEVEL '+x[7]+'</em></div>'};
+const dia=(n,m)=>'<span class="dia">'+'◆'.repeat(n)+'<i>'+'◆'.repeat(Math.max(0,m-n))+'</i></span>';
+const buyCost=(s,a)=>SHOP.reduce((t,x)=>t+(lock(x,s)?0:Math.max(0,Math.min(a[x[0]]||0,x[4])-s.inv[x[0]])*x[2]),0);
+const applyLo=s=>{const l=s.lo.l[s.lo.act];if(!l||l.lk)return 0;let miss=0;SHOP.forEach(x=>{let w=Math.max(x[3],Math.min(l.a[x[0]]||0,x[4]));if(lock(x,s))w=x[3];while(s.inv[x[0]]<w){if(s.money>=x[2]){s.money-=x[2];s.inv[x[0]]++}else{miss++;break}}s.truck[x[0]]=Math.min(w,s.inv[x[0]])});return miss};
+PH.applyLoadout=()=>{const s=loadSave();if(s.lo.act<0)return;applyLo(s);putSave(s)};
+const SUBS=[['shop','🛒','Shop'],['mgr','📦','Equipment Manager'],['lo','⚡','Quick-Loadouts']];
+const lobbyShop=()=>{const s=loadSave(),sub=LB.sub||'shop',nm=(localStorage.getItem('bestie_current_user')||'investigator').toUpperCase(),sel=SHOP.find(x=>x[0]==LB.sh)||SHOP[0];
+ const own=x=>s.inv[x[0]]-x[3],tr=x=>s.truck[x[0]];
+ const side='<div class="shsb">'+SUBS.map(t=>'<button data-a="sub" data-id="'+t[0]+'" class="'+(sub==t[0]?'on':'')+'"><b>'+t[1]+'</b>'+t[2]+'</button>').join('')+'</div>';
+ const top='<div class="shtop"><span>GH//OST.OS3</span><span class="shr"><b>'+nm+'</b><b>LEVEL '+s.lvl+'</b><b>'+fmt(s.money)+'</b></span></div>';
+ const secs=f=>['MAIN EQUIPMENT','OPTIONAL EQUIPMENT'].map((t,i)=>'<div class="shh">'+t+'</div><div class="shgr">'+SHOP.filter(x=>!!x[3]==(i==0)).map(f).join('')+'</div>').join('');
+ const detail=btns=>{const lk=lock(sel,s);return '<div class="shd"><div class="shdh"><span>'+sel[1]+'</span><span>TIER 1</span></div><div class="shdp"><span>'+fmt(sel[2])+'</span><span>'+L3(own(sel))+' owned</span></div><div class="shim">'+sel[8]+'</div><p class="shdd">'+sel[10]+'</p><p class="shdm">'+(lk?'Unlocks at level '+sel[5]+'.':'Carry up to '+sel[4]+' on a contract.')+'</p>'+btns+'</div>'};
+ let main;
+ if(sub=='shop'){const o=s.inv[sel[0]],canBuy=!lock(sel,s)&&o<sel[4]&&s.money>=sel[2],canSell=o>sel[3];
+  main='<div class="shbd"><div class="shl"><div class="shban">SHOP</div><p class="shin">'+(LB.msg||'Welcome to the Ghost Huntin\' Distribution Shop! Buy equipment here and it is sent instantly to the Equipment Manager, ready to be added to the truck. Select a piece of equipment below to view more info, buy or sell.')+'</p><div class="shg" id="shg">'+secs(x=>'<div class="shc"><button class="shn'+(x==sel?' on':'')+'" data-a="sel" data-id="'+x[0]+'">'+x[1]+'</button><div class="shp1"><span class="sho">'+L3(own(x))+'</span><b>'+fmt(x[2])+'</b></div>'+tiers(x,s,x==sel,'sel')+'</div>')+'</div></div>'
+  +detail('<div class="shbs"><button class="shb" data-a="buy"'+(canBuy?'':' disabled')+'>BUY: '+fmt(sel[2])+'</button><button class="shb sl" data-a="sell"'+(canSell?'':' disabled')+'>SELL: '+fmt(Math.floor(sel[2]/2))+'</button></div>')+'</div>'}
+ else if(sub=='mgr'){
+  main='<div class="shbd"><div class="shl mg"><div class="shban">EQUIPMENT MANAGER</div><p class="shin">Welcome to the Equipment Manager! You can add and remove equipment to and from the truck with the \' + \' and \' - \' buttons below.</p><div class="shg" id="shg">'+secs(x=>{const n=tr(x),m=Math.min(x[4],s.inv[x[0]]);return '<div class="shc"><button class="shn'+(x==sel?' on':'')+'" data-a="sel" data-id="'+x[0]+'">'+x[1]+'</button><div class="shp1"><span class="sho">'+L3(own(x))+'</span><button class="pm" data-a="tm" data-id="'+x[0]+'"'+(n<=x[3]?' disabled':'')+'>−</button>'+dia(n,x[4])+'<button class="pm" data-a="tp" data-id="'+x[0]+'"'+(n>=m?' disabled':'')+'>+</button></div>'+tiers(x,s,x==sel,'sel')+'</div>'})+'</div></div>'+detail('')+'</div>'}
+ else{const lo=s.lo,l=lo.l[lo.sel]&&!lo.l[lo.sel].lk?lo.l[lo.sel]:lo.l[0],si=lo.l[lo.sel]&&!lo.l[lo.sel].lk?lo.sel:0,on=lo.act==si;
+  const list=lo.l.map((q,i)=>q.lk?'<div class="lol lk">🔒</div>':'<button class="lol'+(i==si?' on':'')+'" data-a="lsel" data-id="'+i+'"><span>'+q.n+': '+fmt(buyCost(s,q.a))+'</span>'+(lo.act==i?'<i>✔</i>':'')+'</button>').join('');
+  const rows=SHOP.map(x=>{const a=Math.max(x[3],Math.min(l.a[x[0]]||0,x[4])),lk=lock(x,s);return '<div class="lor"><span class="lon">'+x[1]+'</span><span class="lot">'+(lk?'🔒':'<u>Ⅰ</u>')+'</span><span class="loo">'+L3(own(x))+'</span><span class="loa"><button class="pm" data-a="lm" data-id="'+x[0]+'"'+(a<=x[3]?' disabled':'')+'>−</button>'+dia(a,x[4])+'<button class="pm" data-a="lp" data-id="'+x[0]+'"'+(a>=x[4]||lk?' disabled':'')+'>+</button></span></div>'}).join('');
+  const trk=SHOP.filter(x=>l.a[x[0]]>0||x[3]).map(x=>'<div class="lor"><span class="lon">'+x[1]+'</span>'+dia(Math.max(x[3],Math.min(l.a[x[0]]||0,x[4])),x[4])+'</div>').join('');
+  main='<div class="shbd lob"><div class="shl lo"><div class="shban">QUICK-LOADOUTS</div><p class="shin">'+(LB.msg||'Welcome to Quick-Loadouts! Select one on the left and use the \' + \' and \' - \' buttons to add and remove equipment. Click \'Enable Loadout\' to automatically buy any missing equipment and add that loadout to the truck every game. Changes save automatically.')+'</p><div class="lom"><div class="lolist"><div class="loh">LOADOUTS</div>'+list+'</div><div class="lotb"><div class="loh lohr"><span>NAME</span><span>TIER</span><span>OWNED</span><span>AMOUNT</span></div><div class="lob2" id="lot">'+rows+'</div><div class="lobt"><button class="shb" data-a="len">'+(on?'DISABLE LOADOUT':'ENABLE LOADOUT')+'</button><button class="shb" data-a="lrs">RESET LOADOUT</button></div></div><div class="lotr"><div class="loh">TRUCK</div><div class="lob2">'+trk+'</div></div></div></div></div>'}
+ return '<div class="shw">'+top+'<div class="shs">'+side+'<div class="shm">'+main+'</div></div></div>'};
+const shopHook=L=>{const re=m=>{LB.msg=m||'';const sc=['shg','lot'].map(i=>{const e=$(i);return e?e.scrollTop:0});showLobby();['shg','lot'].forEach((i,k)=>{const e=$(i);if(e)e.scrollTop=sc[k]})};
+ const it=id=>SHOP.find(x=>x[0]==id);
+ L.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a,id=b.dataset.id,s=loadSave(),x=it(id||LB.sh||SHOP[0][0]);tone(520,0,.05,'square',.03);
+  if(a=='sub'){LB.sub=id;return re()}
+  if(a=='sel'){LB.sh=id;return re()}
+  if(a=='buy'){if(s.lvl<x[5]||s.inv[x[0]]>=x[4]||s.money<x[2])return;s.money-=x[2];s.inv[x[0]]++;putSave(s);PH.add('bought',1);chime();return re()}
+  if(a=='sell'){if(s.inv[x[0]]<=x[3])return;s.money+=Math.floor(x[2]/2);s.inv[x[0]]--;s.truck[x[0]]=Math.min(s.truck[x[0]],s.inv[x[0]]);putSave(s);return re()}
+  if(a=='tp'){s.truck[id]=Math.min(s.truck[id]+1,x[4],s.inv[id]);putSave(s);return re()}
+  if(a=='tm'){s.truck[id]=Math.max(x[3],s.truck[id]-1);putSave(s);return re()}
+  const lo=s.lo;
+  if(a=='lsel'){lo.sel=+id;putSave(s);return re()}
+  const q=lo.l[lo.sel]&&!lo.l[lo.sel].lk?lo.l[lo.sel]:lo.l[0],qi=lo.l[lo.sel]&&!lo.l[lo.sel].lk?lo.sel:0;
+  if(a=='lp'){q.a[id]=Math.min(x[4],(q.a[id]||0)+1);putSave(s);if(lo.act==qi){}return re()}
+  if(a=='lm'){q.a[id]=Math.max(x[3],(q.a[id]||0)-1);putSave(s);return re()}
+  if(a=='lrs'){q.a=LO0[Math.min(qi,3)]();putSave(s);return re()}
+  if(a=='len'){if(lo.act==qi){lo.act=-1;putSave(s);return re('Loadout disabled.')}lo.act=qi;const miss=applyLo(s);putSave(s);chime();return re(miss?'Loadout enabled, but you could not afford '+miss+' item'+(miss>1?'s':'')+'.':'Loadout enabled. Missing equipment bought and added to the truck.')}})};
 const lobbyStats=()=>{const s=loadSave(),t=s.st,f=GH_L.filter(g=>s.log[g[0]]).length;const rows=[['Contracts started',t.started],['Contracts completed',t.done],['Ghosts identified',f+' / '+GH_L.length],['Times caught',t.deaths],['Ghost photos taken',t.photos],['Rejected reports',t.wrong],['Time inside',hrs(t.time)],['Total earned',fmt(t.earned)],['Current level',s.lvl]];
  return '<span class="ltape">Statistics</span><div class="pap stl">'+rows.map(r=>'<div class="lit"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join('')+'</div>'};
 function showLobby(){const L=$('lobby'),s=loadSave();L.classList.add('on');
@@ -533,7 +582,7 @@ function showLobby(){const L=$('lobby'),s=loadSave();L.classList.add('on');
  L.querySelectorAll('.lbt button').forEach(b=>b.onclick=()=>go(+b.dataset.s));$('lbp').onclick=()=>go(LB.scr-1);$('lbn').onclick=()=>go(LB.scr+1);
  const c=$('lbc');if(c){const cn=$('lbcnt');c.onmouseenter=()=>{cn.style.visibility='visible'};c.onmouseleave=()=>{if(!LB.vote)cn.style.visibility='hidden'}}if(c)c.onclick=()=>{LB.vote=!LB.vote;tone(LB.vote?700:400,0,.1,'triangle',.05);showLobby()};
  L.querySelectorAll('.lgc').forEach(c=>c.onclick=()=>{LB.g=LB.g==+c.dataset.i?null:+c.dataset.i;showLobby();L.querySelector('.lbb').scrollTop=0});
- if(LB.scr==3)shopHook(L);const ls=$('lbs');if(ls)ls.onclick=()=>{if(!LB.vote)return;PH.add('started',1);L.classList.remove('on');van(0)}}
+ if(LB.scr==3)shopHook(L);const ls=$('lbs');if(ls)ls.onclick=()=>{if(!LB.vote)return;PH.add('started',1);PH.applyLoadout();L.classList.remove('on');van(0)}}
 addEventListener('keydown',e=>{const L=$('lobby');if(!L||!L.classList.contains('on'))return;if(e.key==='ArrowRight'){LB.scr=(LB.scr+1)%SCR.length;showLobby()}else if(e.key==='ArrowLeft'){LB.scr=(LB.scr+SCR.length-1)%SCR.length;showLobby()}});
 
 function van(i){const V=$('van');V.className='on';V.classList.remove('strobe');mmode='g';
