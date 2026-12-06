@@ -3,8 +3,8 @@
    Self-contained: injects its own CSS and canvas. Fills <div id="slot-xmas"> in index.html. */
 (function(){
   'use strict';
-  const SHOW = '2026-12-01', HIDE = '2027-01-07', PAGE = 'christmas_2026.html';   /* EDIT ME (HIDE = day the banner disappears) */
-  const GIFT_NOTE = '';   /* EDIT ME when the date is known */
+  const SHOW = '2026-12-01', HIDE = '2027-01-12', PAGE = 'christmas_2026.html';   /* EDIT ME (HIDE = day the banner disappears) */
+  const GIFT_DATE = [2027, 1, 11], GIFT_LABEL = '11 January';   /* EDIT ME: gift opening [y, m, d] + how it reads */
   const dm = (location.search.match(/[?&]date=(\d{4}-\d{2}-\d{2})/) || [])[1], t0 = Date.now();
   const now = () => dm ? new Date(new Date(dm + 'T12:00:00').getTime() + Date.now() - t0) : new Date();
   const at = s => new Date(s + 'T00:00:00');
@@ -14,12 +14,16 @@
 
   const Y = n0.getFullYear(), mon = n0.getMonth(), day = n0.getDate(), inDec = mon === 11, jan = mon === 0;
   const toXmas = Math.round((new Date(Y, 11, 25) - new Date(Y, mon, day)) / 864e5);
+  const GD = new Date(GIFT_DATE[0], GIFT_DATE[1]-1, GIFT_DATE[2]), TODAY = new Date(Y, mon, day), XMAS = new Date(jan ? Y - 1 : Y, 11, 25);
+  const tg = Math.round((GD - TODAY) / 864e5), giftTotal = Math.max(0, Math.round((GD - XMAS) / 864e5) - 1), gIdx = TODAY >= GD ? giftTotal + 1 : Math.round((TODAY - XMAS) / 864e5);
   let num, sub;
-  if(jan || toXmas < 0){ num = '✦'; sub = jan ? 'happy new year, Bestie Ann' : 'Christmas is over, but the cabin is still open'; }
-  else if(toXmas === 0){ num = '🎄'; sub = 'Merry Christmas, Bestie Ann!'; }
-  else if(toXmas === 1){ num = '1'; sub = 'sleep until Christmas'; }
-  else { num = String(toXmas); sub = 'sleeps until Christmas'; }
-  const door = inDec && day <= 25 ? 'Door ' + day + ' is open today' : (jan ? 'every door is open' : '');
+  if(!jan && toXmas > 1){ num = String(toXmas); sub = 'sleeps until Christmas'; }
+  else if(!jan && toXmas === 1){ num = '1'; sub = 'sleep until Christmas'; }
+  else if(!jan && toXmas === 0){ num = '🎄'; sub = 'Merry Christmas, Bestie Ann!'; }
+  else if(tg > 1){ num = String(tg); sub = 'sleeps until the gifts'; }
+  else if(tg === 1){ num = '1'; sub = 'sleep until the gifts'; }
+  else { num = '🎁'; sub = tg === 0 ? 'gift opening day!' : 'happy new year, Bestie Ann'; }
+  const door = inDec && day <= 25 ? 'Door ' + day + ' is open today' : (gIdx >= 1 && gIdx <= giftTotal ? 'A new gift is under the tree today' : (gIdx > giftTotal ? 'every gift is under the tree' : ''));
 
   const GR = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E\")";
   const css = document.createElement('style');
@@ -59,7 +63,6 @@
     + '<h2 class="xb-h">Christmas 2026<span>is here.</span></h2>'
     + '<p class="xb-p"></p>'
     + (door ? '<span class="xb-chip">🗓 ' + door + '</span>' : '')
-    + '<p class="xb-gift">🎁 ' + GIFT_NOTE + '</p>'
     + '<a class="xb-btn" href="' + PAGE + '">Step into the cabin</a></div></div><div class="xb-edge"></div>';
   const slot = document.getElementById('slot-xmas'); if(slot) slot.appendChild(sec); else anchor.parentNode.insertBefore(sec, anchor);
 

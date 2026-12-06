@@ -67,9 +67,9 @@
     const href = PAGE + (dm ? '?date=' + dm : '');
     const tag = o ? 'a' : 'div', fan = '<' + tag + (o ? ' href="' + href + '"' : '') + ' class="wr-fan" aria-hidden="' + !o + '">' + FAN.map((f, n) =>
       '<div class="wr-fc" style="--i:' + (n - 2) + ';z-index:' + (5 - Math.abs(n - 2)) + ';background:linear-gradient(165deg,' + f[0] + ',#120a03)"><div class="wr-fb"><i></i><i></i><i></i></div><div class="wr-fi"><div class="wr-fg">' + f[1] + '</div><div class="wr-fl">' + (o ? f[2] : '? ? ?') + '</div></div></div>').join('') + '</' + tag + '>';
-    inn.innerHTML = (o && !seen ? '<div class="wr-new">NEW</div>' : '') + '<div class="wr-kick">' + (o ? 'it’s ready ✨' : 'sealed until 11 January') + '</div><div class="wr-year">' + YEAR + '</div><div class="wr-h">Wrapped</div>' +
-      '<p class="wr-p">' + (o ? 'A whole year of Tristan &amp; Ann, played back: the days, the moments, the numbers and a song. Find a quiet minute and tap through it.' : 'Something’s being wrapped… a whole year of us, played back. Numbers, moments, and a song or two. No peeking.') + '</p>' + fan +
-      (o ? '<a class="wr-btn" href="' + href + '">' + (seen ? 'Watch it again ↺' : 'Open it ✨') + '</a>' : '<div class="wr-seal" aria-hidden="true">♡</div><div class="wr-cd" id="wr-cd"></div><div class="wr-note">opens 11 January ♡</div>');
+    inn.innerHTML = (o && !seen ? '<div class="wr-new">NEW</div>' : '') + (o ? '<div class="wr-kick">it’s ready ✨</div>' : '') + '<div class="wr-year">' + YEAR + '</div><div class="wr-h">Wrapped</div>' +
+      (o ? '<p class="wr-p">A whole year of Tristan &amp; Ann, played back: the days, the moments, the numbers and a song. Find a quiet minute and tap through it.</p>' : '') + fan +
+      (o ? '<a class="wr-btn" href="' + href + '">' + (seen ? 'Watch it again ↺' : 'Open it ✨') + '</a>' : '<div class="wr-seal" aria-hidden="true">♡</div><div class="wr-cd" id="wr-cd"></div>');
     size(); seed(); if(!o) tick();
   }
   function tick(){

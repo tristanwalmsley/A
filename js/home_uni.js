@@ -37,7 +37,7 @@
   const sec = document.createElement('section'); sec.className = 'uob-full'; sec.setAttribute('aria-label', 'University of Besties');
   sec.innerHTML = '<div class="uob-bg"><i class="uob-au"></i><i class="uob-au"></i><i class="uob-au"></i></div><canvas class="uob-cv" aria-hidden="true"></canvas><div class="uob-gr"></div><div class="uob-edge"></div>'
     + '<div class="uob-in"><div class="uob-art"><img src="images/uob_mark_light.png" alt="University of Besties open book and stars"></div><div>'
-    + '<div class="uob-kick">' + (open ? 'now accepting applications' : 'classes begin January 2027') + '</div>'
+    + (open ? '' : '<div class="uob-kick">classes begin January 2027</div>')
     + '<h2 class="uob-h">University of Besties™<span>' + (open ? 'is open.' : 'is in session soon.') + '</span></h2>'
     + '<p class="uob-p">' + (open ? 'British Studies, BA (Hons) starts in January. No essays, no fees, and a strong tolerance for biscuits.' : 'Applications have closed. Your lectures are waiting on BestieBoard.') + '</p>'
     + '<a class="uob-btn" href="' + PAGE + '">' + (open ? 'Step inside' : 'Visit the University') + '</a></div></div><div class="uob-edge"></div>';
