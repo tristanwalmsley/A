@@ -1165,9 +1165,10 @@ function initWeeklyCorkboard(){
 }
 
 // ---------- EVERYWHERE TO GO: every page in NAV as a postage stamp ----------
-const CAT_COLOR = { story:'#cf4a63', media:'#2f9c7a', fun:'#e39a14', bday26:'#8d5fd0', contract:'#a06a38', uni:'#a3283f', xmas26:'#1f8a54' };
-const FEATURED = ['xmas26'];   // EDIT ME: categories shown as a big card above the stamps (the thing that is "on" right now)
-const FEATURED_CTA = { xmas26:'Step into the cabin' };
+const CAT_COLOR = { story:'#cf4a63', media:'#2f9c7a', fun:'#e39a14', bday26:'#8d5fd0', contract:'#a06a38', uni:'#a3283f', xmas26:'#1f8a54', wrapped:'#d6a021' };
+const CAT_PALETTE = ['#cf4a63','#2f9c7a','#e39a14','#8d5fd0','#3b82c4','#d9643a','#a3283f','#1f8a54'];   // any category that is not listed above gets a stable colour from here
+const catColor = id => CAT_COLOR[id] || CAT_PALETTE[Array.from(String(id)).reduce((t, c) => t + c.charCodeAt(0), 0) % CAT_PALETTE.length];
+const LIVE = ['xmas26'];   // EDIT ME: categories that get an "on now" tag (whatever is happening right now)
 const GLYPH = {
   'our_journey.html':'🗺', 'us.html':'♡', 'reasons.html':'💌',
   'passport.html':'✈', 'postcard_gallery.html':'🏞', 'letters_archive.html':'✉',
@@ -1179,88 +1180,57 @@ function renderSheet(){
   let n = 0, total = 0, open = 0, hiddenCount = 0;
   sheet.innerHTML = '';
   const isNew = item => !!(seen && !seen.has(item.key));
-  const tilt = () => (((n++ * 37) % 7) - 3) * 0.7;
 
   // one vivid postage stamp
-  const stamp = (item, cat, fallback) => {
-    const live = item && item.unlocked, color = CAT_COLOR[cat && cat.id] || '#c8943a';
+  const stamp = (item, cat, color) => {
+    const live = item && item.unlocked;
     const el = document.createElement(live ? 'a' : 'div');
     el.className = 'pst' + (live ? '' : ' blank');
-    el.style.setProperty('--c', color); el.style.setProperty('--t', tilt() + 'deg'); el.style.setProperty('--i', n);
-    if(cat) el.dataset.cat = cat.id;
-    el.innerHTML = '<span class="pst-body"><span class="pst-art"><span class="pst-cat"></span><span class="pst-glyph"></span><span class="pst-val">1st</span></span><span class="pst-label"></span></span>';
-    el.querySelector('.pst-glyph').textContent = live ? (GLYPH[item.key] || fallback || '✦') : '?';
+    el.style.setProperty('--c', color || '#c8943a'); el.style.setProperty('--t', (((n * 37) % 7) - 3) * 0.7 + 'deg'); el.style.setProperty('--i', n++);
+    el.innerHTML = '<span class="pst-body"><span class="pst-art"><span class="pst-glyph"></span><span class="pst-val">1st</span></span><span class="pst-label"></span></span>';
+    el.querySelector('.pst-glyph').textContent = live ? (GLYPH[item.key] || cat.glyph || '✦') : '?';
     if(live){
-      el.querySelector('.pst-cat').textContent = cat.label;
       el.querySelector('.pst-label').textContent = item.label;
       el.href = item.href;
       if(isNew(item)){ const t = document.createElement('span'); t.className = 'tag'; t.textContent = 'new'; el.appendChild(t); }
     } else {
-      el.querySelector('.pst-cat').remove(); el.querySelector('.pst-val').remove(); el.querySelector('.pst-label').remove();
+      el.querySelector('.pst-val').remove(); el.querySelector('.pst-label').remove();
       el.setAttribute('aria-hidden', 'true');
     }
     return el;
   };
 
-  // the big "on right now" card
-  const feature = (item, cat) => {
-    const el = document.createElement('a'); el.className = 'feat'; el.href = item.href; el.dataset.cat = cat.id;
-    el.style.setProperty('--c', CAT_COLOR[cat.id] || '#c8943a');
-    el.innerHTML = '<span class="feat-art"><span class="feat-glyph"></span></span><span class="feat-txt"><span class="feat-kick"></span><span class="feat-name"></span></span><span class="feat-cta"></span>';
-    el.querySelector('.feat-glyph').textContent = cat.glyph || GLYPH[item.key] || '✦';
-    el.querySelector('.feat-kick').textContent = (isNew(item) ? 'new · ' : '') + (cat.blurb || 'out now');
-    el.querySelector('.feat-name').textContent = item.label;
-    el.querySelector('.feat-cta').textContent = (FEATURED_CTA[cat.id] || 'Open it') + ' →';
-    return el;
+  // one row per category: its name on the left, its stamps on the right
+  const row = (name, color, els, extraClass) => {
+    const s = document.createElement('section');
+    s.className = 'alb' + (extraClass ? ' ' + extraClass : '');
+    s.style.setProperty('--c', color);
+    s.innerHTML = '<h3 class="alb-name"><span class="alb-t"></span></h3><div class="stamps"></div>';
+    s.querySelector('.alb-t').textContent = name;
+    els.forEach(e => s.querySelector('.stamps').appendChild(e));
+    sheet.appendChild(s);
+    return s;
   };
 
-  const feats = [], list = [], chips = [];
   cats.forEach(cat => {
     const o = cat.items.filter(i => i.unlocked).length;
     total += cat.items.length; open += o;
     if(!o){ hiddenCount += cat.items.length; return; }   // never reveal a fully locked category
-    chips.push({ id: cat.id, label: cat.label, count: o });
-    cat.items.forEach(i => {
-      if(FEATURED.indexOf(cat.id) >= 0 && i.unlocked) feats.push(feature(i, cat));
-      else list.push(stamp(i, cat, cat.glyph));
-    });
+    const color = catColor(cat.id), isLive = LIVE.indexOf(cat.id) >= 0;
+    const r = row(cat.label, color, cat.items.map(i => stamp(i, cat, color)), isLive ? 'live' : '');
+    if(isLive){ const t = document.createElement('span'); t.className = 'alb-live'; t.textContent = 'on now'; r.querySelector('.alb-name').appendChild(t); }
   });
-
-  if(feats.length){ const f = document.createElement('div'); f.className = 'feats'; feats.forEach(e => f.appendChild(e)); sheet.appendChild(f); }
-
-  // filter chips (only worth having when there is something to filter)
-  if(chips.length > 1){
-    const bar = document.createElement('div'); bar.className = 'chips'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Filter the collection');
-    [{ id:'all', label:'Everything', count: open }].concat(chips).forEach(c => {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.dataset.f = c.id; b.setAttribute('aria-pressed', c.id === 'all' ? 'true' : 'false');
-      b.style.setProperty('--c', CAT_COLOR[c.id] || '#fff6e6');
-      b.innerHTML = '<i></i><span></span><small></small>';
-      b.querySelector('span').textContent = c.label; b.querySelector('small').textContent = c.count;
-      bar.appendChild(b);
-    });
-    sheet.appendChild(bar);
-  }
-
-  const grid = document.createElement('div'); grid.className = 'stamps';
-  list.forEach(e => grid.appendChild(e));
   if(hiddenCount){
-    const m = stamp(null, null); m.classList.add('more');
+    const m = stamp(null, null, '#c8943a'); m.classList.add('more');
     m.querySelector('.pst-glyph').textContent = '+' + hiddenCount;
-    const l = document.createElement('span'); l.className = 'pst-label'; l.textContent = 'more to find'; m.querySelector('.pst-body').appendChild(l);
-    m.dataset.cat = 'all-only'; grid.appendChild(m);
+    const l = document.createElement('span'); l.className = 'pst-label'; l.textContent = 'to find'; m.querySelector('.pst-body').appendChild(l);
+    row('Still hidden', '#c8943a', [m], 'hidden-row');
   }
-  sheet.appendChild(grid);
-
-  const apply = f => {
-    sheet.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
-    sheet.querySelectorAll('.pst, .feat').forEach(e => { e.hidden = !(f === 'all' || e.dataset.cat === f); });
-  };
-  sheet.querySelectorAll('.chip').forEach(b => { b.onclick = () => apply(b.dataset.f); });
 
   // stamps land one after another when the album scrolls into view
   if('IntersectionObserver' in window){
     sheet.classList.add('pre');
-    new IntersectionObserver((es, ob) => { if(es.some(e => e.isIntersecting)){ sheet.classList.add('in'); ob.disconnect(); } }, { threshold: .08 }).observe(sheet);
+    new IntersectionObserver((es, ob) => { if(es.some(e => e.isIntersecting)){ sheet.classList.add('in'); ob.disconnect(); } }, { threshold: .05 }).observe(sheet);
   }
 
   $('go-count').textContent = open + ' of ' + total + ' open';
