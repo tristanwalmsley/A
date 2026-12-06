@@ -346,6 +346,28 @@ body[data-z="3"] #mid{background-image:url("data:image/svg+xml,<svg xmlns='http:
 .bt2{font-weight:400}.bt2.br2{right:1.4rem}
 .idc{letter-spacing:.02em}.idc .ihd{font-size:1.05rem;letter-spacing:.16em}.idc small{font-size:.8rem;letter-spacing:.14em}.idc .lnm,.idc .lv{font-size:1.6rem;line-height:1.1}.idc .xb span{font-size:.9rem}.idc .lmon{font-size:1.25rem}.tk h5{font-size:1.15rem;letter-spacing:.16em}.pay,.shp{font-size:1.05rem}
 
+/* ---- shop ---- */
+.lbb:has(.shw){padding:0;background:#15181d;border-color:#2a2d33}
+.shw{height:100%;display:flex;flex-direction:column;font-family:'Barlow Condensed',sans-serif;color:#e8ecf4;background:#1d2128;min-height:0}
+.shtop{display:flex;justify-content:space-between;align-items:center;padding:.35rem 1rem;background:#0e1014;font-size:1.3rem;letter-spacing:.04em}.shtop>span:first-child{color:#e0a030;font-weight:700}.shr{display:flex;gap:2rem}.shr b{font-weight:600}.shr b:first-child{color:#3ecf6a}
+.shbd{flex:1;min-height:0;display:grid;grid-template-columns:1fr 340px;gap:.8rem;padding:.8rem;background:#20262f}
+.shl{display:flex;flex-direction:column;min-height:0;border:1px solid #2f5aa8;background:#14213d}.shban{background:linear-gradient(90deg,#2d5fc4,#3b82e0);font:italic 700 2.4rem 'Barlow Condensed',sans-serif;padding:.1rem 1rem}
+.shin{margin:.5rem .8rem;font-size:1.05rem;line-height:1.25;color:#e8ecf4}
+.shg{flex:1;min-height:0;overflow:auto;padding:0 .6rem .6rem}
+.shh{background:#e5be3a;color:#111;text-align:center;font-weight:700;font-size:1.3rem;letter-spacing:.04em;margin:.4rem 0}
+.shgr{display:grid;grid-template-columns:1fr 1fr;gap:.55rem .9rem}
+.shc{display:grid;grid-template-columns:1fr 54px 54px 54px;grid-template-rows:auto auto;gap:3px 3px}
+.shn{grid-column:1;grid-row:1;background:#dfe2ea;color:#111;border:0;text-align:left;font:600 1.1rem 'Barlow Condensed',sans-serif;text-transform:uppercase;padding:.35rem .5rem;cursor:pointer}.shn.on{background:#e5be3a}
+.shp1{grid-column:1;grid-row:2;background:#0e1118;display:flex;justify-content:space-between;align-items:center;padding:0 .5rem;font-size:1.05rem}.shp1 b{font-weight:600}.sho{color:#555c6b}
+.sht{border:0;background:#4a72c8;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 .8rem 'Barlow Condensed',sans-serif;cursor:pointer;grid-row:1/3;min-height:54px;padding:0}.sht span{font-size:1.7rem}.sht.on{outline:2px solid #e5be3a;background:#5d86de}
+.sht.lk{background:#10141c;color:#aab}.sht.lk u{text-decoration:none;font-size:1rem}.sht.lk em{font-style:normal}.sht.dis{cursor:default}
+.shd{display:flex;flex-direction:column;background:#14213d;border:1px solid #2f5aa8;padding:.4rem;min-height:0}
+.shdh{display:flex;justify-content:space-between;background:#e5be3a;color:#111;font-weight:700;font-size:1.2rem;padding:.15rem .5rem;text-transform:uppercase}.shdp{display:flex;justify-content:space-between;padding:.2rem .3rem;font-size:1.2rem}
+.shim{background:#050608;aspect-ratio:2/1;display:flex;align-items:center;justify-content:center;font-size:5rem}.shdd{font-style:italic;margin:.5rem .2rem;font-size:1.1rem;line-height:1.2;flex:1;overflow:auto}.shdm{color:#9db;margin:0 .2rem .4rem;font-size:1rem}
+.shbs{display:grid;grid-template-columns:1.2fr 1fr;gap:3px}.shb{background:#4a72c8;color:#fff;border:0;padding:.5rem;font:600 1.3rem 'Barlow Condensed',sans-serif;cursor:pointer;letter-spacing:.04em}.shb.sl{background:#1a2a50}.shb[disabled]{opacity:.35;cursor:default}
+@media(max-width:900px){.shbd{grid-template-columns:1fr;overflow:auto}.shgr{grid-template-columns:1fr}}
+.shb{white-space:nowrap;font-size:1.2rem}
+
 #van{inset:calc(var(--navh) + 24px) 0 0 0!important;z-index:30}.stg{width:min(100vw,calc((100vh - var(--navh) - 24px)*1.7778))!important}
 .lockp{position:fixed;inset:var(--navh) 0 0 0;display:none;align-items:center;justify-content:center;text-align:center;padding:2rem;background:radial-gradient(ellipse at 50% 30%,#241448,#07040f 70%);color:#e8e0ff;font:1.2rem Georgia,serif;z-index:90}.lockp.on{display:flex}.lockp h1{font:italic 700 2.2rem 'Playfair Display',serif;margin:.5rem 0}.lockp a{color:#f6dc7a}
 </style>
@@ -423,13 +445,38 @@ const GH_L=[
 ['Yurei','orb freeze dots','Sighs at the washing-up.','Drains sanity much faster when seen.','Smudge Sticks trap it in its room for 90 seconds.',50,'Normal','A ghost that sighs a lot. Still, it is not a pushover.']
 ].sort((a,b)=>a[0].replace(/^The /,'').localeCompare(b[0].replace(/^The /,'')));
 /* ================= lobby ================= */
+const SHOP=[
+['dots','D.O.T.S. Projector',65,1,2,1,27,49,'🔴','dots','A small laser pen that projects beams of light into the environment. Place it down and watch with the lights off for a ghost silhouette.'],
+['emf','EMF Reader',45,1,2,1,18,46,'📟','emf','Reads electromagnetic interference. A level 5 reading is a strong sign of the ghost.'],
+['flash','Flashlight',30,1,4,1,18,34,'🔦','flash','Lights up what you point at. Press F to toggle.'],
+['book','Ghost Writing Book',40,1,2,1,23,55,'📖','book','Place it down and leave it. The ghost may write in it when it feels like it.'],
+['spirit','Spirit Box',50,1,2,1,23,46,'📻','spirit','Ask a question with the lights off and listen for an answer.'],
+['therm','Thermometer',30,1,2,1,27,65,'🌡️','therm','Reads the room temperature. Below zero means freezing temperatures.'],
+['uv','UV Light',35,1,2,1,18,46,'🟣','uv','Reveals fingerprints and footprints that the ghost leaves behind.'],
+['vcam','Video Camera',50,1,4,1,27,49,'🎥','vcam','Place it down and watch the live feed on the truck monitors.'],
+['cross','Crucifix',30,0,2,7,34,80,'✝️','cross','Burns when the ghost tries to hunt near it, stopping the hunt before it starts.'],
+['dowse','Dowsing Rods',60,0,2,45,60,75,'📐',null,'Hold them and they swing toward the ghost room when it is close. Not carried into the van yet.'],
+['fire','Firelight',15,0,4,12,37,75,'🕯️',null,'A candle that keeps your sanity up while it burns. Not carried into the van yet.'],
+['head','Head Gear',60,0,4,13,42,80,'🪖',null,'A head-mounted camera. Not carried into the van yet.'],
+['ign','Igniter',10,0,4,12,37,52,'🔥',null,'Lights candles and incense. Not carried into the van yet.'],
+['smudge','Incense',15,0,4,14,37,80,'🌿','smudge','Burn it near the ghost to calm it for a while.'],
+['motion','Motion Sensor',100,0,4,3,42,70,'📡','motion','Reports to the map when it sees movement.'],
+['para','Parabolic Microphone',50,0,2,5,32,70,'🥄',null,'Listens for ghost sounds from far away. Not carried into the van yet.'],
+['pcam','Photo Camera',40,0,3,2,23,55,'📷','pcam','Take a photo of the ghost, a fingerprint or something strange for the journal.'],
+['salt','Salt',15,0,3,8,39,65,'🧂','salt','Ghosts leave footprints when they step in it.'],
+['pills','Sanity Medication',20,0,4,14,39,75,'💊','pills','Restores sanity when taken.'],
+['rec','Sound Recorder',30,0,2,4,39,60,'🎙️','rec','Records the ghost for the journal.'],
+['sound','Sound Sensor',80,0,4,10,32,52,'🔊','sound','Reports to the map when it hears noise.'],
+['tri','Tripod',25,0,4,9,34,60,'🔭',null,'Holds a camera in place. Not carried into the van yet.']];
+const defInv=()=>Object.fromEntries(SHOP.map(x=>[x[0],x[3]]));
 const PHK='besties_phasmo_v1';
-const defSave=()=>({v:1,lvl:1,xp:0,money:0,log:{},st:{started:0,done:0,deaths:0,photos:0,time:0,earned:0,wrong:0}});
-const loadSave=()=>{try{const s=JSON.parse(localStorage.getItem(PHK)),d=defSave();return s&&s.v?Object.assign(d,s,{st:Object.assign(d.st,s.st||{})}):d}catch(e){return defSave()}};
+const defSave=()=>({v:1,lvl:1,xp:0,money:0,inv:defInv(),log:{},st:{started:0,done:0,deaths:0,photos:0,time:0,earned:0,wrong:0}});
+const loadSave=()=>{try{const s=JSON.parse(localStorage.getItem(PHK)),d=defSave();return s&&s.v?Object.assign(d,s,{inv:Object.assign(defInv(),s.inv||{})},{st:Object.assign(d.st,s.st||{})}):d}catch(e){return defSave()}};
 const putSave=s=>{try{localStorage.setItem(PHK,JSON.stringify(s))}catch(e){}};
 const need=l=>250+(l-1)*60,fmt=n=>'$'+Math.round(n).toLocaleString('en-GB'),mm=s=>{s=Math.round(s);return Math.floor(s/60)+':'+pad(s%60)},hrs=s=>s>=3600?(s/3600).toFixed(1)+' h':Math.round(s/60)+' min';
 const EVN_L=Object.fromEntries([['emf','EMF Level 5'],['spirit','Spirit Box'],['uv','Ultraviolet'],['orb','Ghost Orb'],['book','Ghost Writing'],['freeze','Freezing Temps'],['dots','D.O.T.S Projector']]);
 const PH={
+ has(k){const s=loadSave().inv;return SHOP.some(x=>x[9]==k&&(s[x[0]]||0)>0)},
  add(k,n){const s=loadSave();s.st[k]=(s.st[k]||0)+n;putSave(s)},
  reward(r){const s=loadSave(),L=[],add=(t,m,x)=>L.push({t,m,x}),old=s.log[r.ghost],wrong=Math.max(0,(r.att||1)-1);
   add('Ghost identified',250,200);const ph=Math.min(5,r.photos||0);if(ph)add('Ghost photos ×'+ph,ph*40,ph*30);
@@ -446,12 +493,12 @@ const CT={name:'Hollybrook Cottage',addr:'Lapland Lane',rooms:8,stairs:3};
 const HSVG='<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="hsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1440"/><stop offset="1" stop-color="#4a3a6a"/></linearGradient></defs><rect width="200" height="200" fill="url(#hsk)"/><circle cx="160" cy="36" r="14" fill="#f2f0ff"/><path d="M0 170Q60 150 120 164T200 158V200H0Z" fill="#e8eef6"/><rect x="40" y="94" width="120" height="76" fill="#17111f"/><path d="M30 98L100 50L170 98Z" fill="#0f0b18"/><rect x="132" y="56" width="14" height="36" fill="#17111f"/><rect x="54" y="112" width="30" height="26" fill="#ffd98a"/><rect x="122" y="112" width="30" height="26" fill="#9b7cff"/><rect x="88" y="132" width="24" height="38" fill="#07050c"/><circle cx="170" cy="130" r="4" fill="#ff6b81"/><circle cx="178" cy="142" r="3" fill="#f6dc7a"/><path d="M0 200V176Q50 168 100 176T200 172V200Z" fill="#cfd8e4"/></svg>';
 const GHSVG='<svg viewBox="0 0 60 100"><defs><linearGradient id="lgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf1ff"/><stop offset="1" stop-color="#9fb4ff" stop-opacity=".1"/></linearGradient></defs><path d="M30 6c-8 0-13 6-13 14 0 6 3 10 5 13-7 4-12 14-12 28 0 8-4 14-8 20 8-2 12-6 14-10 2 4 6 8 10 8s8-4 10-8c2 4 6 8 14 10-4-6-8-12-8-20 0-14-5-24-12-28 2-3 5-7 5-13 0-8-5-14-13-14z" fill="url(#lgr)"/><ellipse cx="25" cy="21" rx="2.6" ry="4" fill="#0a0414"/><ellipse cx="35" cy="21" rx="2.6" ry="4" fill="#0a0414"/><ellipse cx="30" cy="31" rx="2.6" ry="4.4" fill="#0a0414"/></svg>';
 const AVSVG='<svg viewBox="0 0 40 46"><rect width="40" height="46" fill="#2a2f3a"/><circle cx="20" cy="26" r="9" fill="#f0c9a0"/><path d="M10 24Q20 4 30 24Z" fill="#d12a3a"/><rect x="10" y="22" width="20" height="4" rx="2" fill="#fff"/><circle cx="20" cy="6" r="3.4" fill="#fff"/><circle cx="16.5" cy="27" r="1.1" fill="#222"/><circle cx="23.5" cy="27" r="1.1" fill="#222"/><path d="M16 32Q20 35 24 32" stroke="#a55" fill="none" stroke-width="1.2"/><rect x="6" y="38" width="28" height="12" rx="6" fill="#2f6b6a"/></svg>';
-const KIT=[['m','D.O.T.S Projector',1],['m','EMF Reader',1],['m','Flashlight',1],['m','Ghost Writing Book',1],['m','Spirit Box',1],['m','Thermometer',1],['m','UV Light',1],['m','Video Camera',1],['o','Crucifix',1],['o','Motion Sensor',1],['o','Photo Camera',1],['o','Salt',1],['o','Sanity Medication',2],['o','Smudge Sticks',1],['o','Sound Recorder',1],['o','Sound Sensor',1]];
+const KIT=()=>{const inv=loadSave().inv;return SHOP.filter(x=>inv[x[0]]>0).map(x=>[x[3]?'m':'o',x[1],inv[x[0]]])};
 const RANK=l=>l>=50?'Legend':l>=40?'Veteran':l>=30?'Expert':l>=20?'Specialist':l>=15?'Senior Investigator':l>=10?'Investigator':l>=5?'Junior Investigator':'Intern',L3=n=>String(n).padStart(3,'0');
 const SCR=['Lobby','Contracts','Ghost Log','Shop','Statistics'];
-const LB={scr:0,vote:false,g:null};
+const LB={scr:0,vote:false,g:null,sh:null};
 const lobbyHome=()=>{const s=loadSave(),nm=(localStorage.getItem('bestie_current_user')||'investigator').toUpperCase(),v=LB.vote;
- const kit=['m','o'].map(t=>'<h5>'+(t=='m'?'Main equipment':'Optional equipment')+'</h5>'+KIT.filter(k=>k[0]==t).map(k=>'<div class="lit"><span>'+k[1]+'</span><i class="'+t+'">'+'◆'.repeat(k[2])+'<span style="opacity:.2">'+'◆'.repeat(Math.max(0,3-k[2]))+'</span></i></div>').join('')).join('');
+ const kit=['m','o'].map(t=>'<h5>'+(t=='m'?'Main equipment':'Optional equipment')+'</h5>'+KIT().filter(k=>k[0]==t).map(k=>'<div class="lit"><span>'+k[1]+'</span><i class="'+t+'">'+'◆'.repeat(k[2])+'<span style="opacity:.2">'+'◆'.repeat(Math.max(0,3-k[2]))+'</span></i></div>').join('')).join('');
  return '<div class="hmf"><div class="hm"><div class="lf"><div><span class="ltape">Phasmophobia</span></div><div class="row"><div class="pol2"><div class="im">'+(v?HSVG:'?')+'</div></div><div class="col"><div class="pap big">'+(v?'<h4>'+CT.name+'</h4>':'<h4>Choose a contract</h4><p>Vote on a contract using the contracts board.</p>')+'</div><div class="pap pgr">Difficulty:<span style="float:right">Professional</span></div></div></div>'
  +'<div class="idc"><div class="ihd">'+RANK(s.lvl)+'</div><div class="ibd"><div class="av">'+AVSVG+'</div><div class="inf"><small>NAME</small><div class="lnm">'+nm+'</div><small>LEVEL</small><div class="lv">'+L3(s.lvl)+'</div></div></div><div class="xb"><i style="width:'+Math.min(100,Math.round(s.xp/need(s.lvl)*100))+'%"></i><span>'+s.xp+' / '+need(s.lvl)+'</span></div><div class="lmon"><span>MONEY</span><span>'+fmt(s.money)+'</span></div></div></div>'
  +'<div class="tk"><h4>Truck</h4>'+kit+'</div></div><button class="bt2 br2" id="lbs"'+(v?'':' disabled')+'>Start</button></div>'};
@@ -463,7 +510,20 @@ const lobbyLog=()=>{const lg=loadSave().log,f=GH_L.filter(g=>lg[g[0]]).length,g=
  else if(g)det='<div class="lgd" style="grid-template-columns:1fr"><div class="pap"><h4>'+g[0]+'</h4>Not identified yet. Work out the evidence and file the right report to log this ghost.</div></div>';
  const grid='<div class="lgg">'+GH_L.map((x,i)=>{const o=lg[x[0]];return '<div class="lgc'+(o?'':' lkd')+(LB.g==i?' on':'')+'" data-i="'+i+'"><div class="im">'+(o?GHSVG:'?')+'</div>'+x[0]+(o?'<small>×'+o.n+'</small>':'')+'</div>'}).join('')+'</div>';
  return head+det+grid};
-const lobbyShop=()=>'<span class="ltape">Shop</span><div class="shp"><h2>SHOP</h2><p>Welcome to the Ghost Huntin\' Distribution Shop! The shop is still being stocked. Spend the money you earn on contracts here once it opens.</p><div class="sgr">'+KIT.slice(0,8).map(k=>'<div><b>🔒</b>'+k[1]+'</div>').join('')+'</div></div>';
+const lobbyShop=()=>{const s=loadSave(),sel=SHOP.find(x=>x[0]==LB.sh)||SHOP[0],nm=(localStorage.getItem('bestie_current_user')||'investigator').toUpperCase();
+ const own=x=>s.inv[x[0]]||0,lock=x=>s.lvl<x[5];
+ const cell=x=>{const o=own(x),lk=lock(x);return '<div class="shc"><button class="shn'+(x==sel?' on':'')+'" data-id="'+x[0]+'">'+x[1]+'</button><div class="shp1"><span class="sho">'+L3(o)+'</span><b>'+fmt(x[2])+'</b></div>'
+  +'<button class="sht'+(x==sel?' on':'')+(lk?' lk':'')+'" data-id="'+x[0]+'">'+(lk?'<u>🔒</u><em>LEVEL '+x[5]+'</em>':'<span>'+x[8]+'</span>')+'</button>'
+  +'<div class="sht lk dis"><u>🔒</u><em>LEVEL '+x[6]+'</em></div><div class="sht lk dis"><u>🔒</u><em>LEVEL '+x[7]+'</em></div></div>'};
+ const sec=(t,d)=>'<div class="shh">'+t+'</div><div class="shgr">'+SHOP.filter(x=>!!x[3]==d).map(cell).join('')+'</div>';
+ const o=own(sel),lk=lock(sel),sell=Math.floor(sel[2]/2),canSell=o>(sel[3]?1:0),canBuy=!lk&&o<sel[4]&&s.money>=sel[2];
+ return '<div class="shw"><div class="shtop"><span>GH//OST.OS3</span><span class="shr"><b>'+nm+'</b><b>LEVEL '+s.lvl+'</b><b>'+fmt(s.money)+'</b></span></div><div class="shbd"><div class="shl"><div class="shban">SHOP</div><p class="shin">Welcome to the Ghost Huntin\' Distribution Shop! Buy equipment here and it is added to the truck, ready for the next contract. Select a piece of equipment to view more info, buy or sell.</p><div class="shg" id="shg">'+sec('MAIN EQUIPMENT',true)+sec('OPTIONAL EQUIPMENT',false)+'</div></div>'
+ +'<div class="shd"><div class="shdh"><span>'+sel[1]+'</span><span>TIER 1</span></div><div class="shdp"><span>'+fmt(sel[2])+'</span><span>'+L3(o)+' owned</span></div><div class="shim">'+sel[8]+'</div><p class="shdd">'+sel[10]+'</p><p class="shdm">'+(lk?'Unlocks at level '+sel[5]+'.':'Carry up to '+sel[4]+' on a contract.')+'</p><div class="shbs"><button class="shb" id="shbuy"'+(canBuy?'':' disabled')+'>BUY: '+fmt(sel[2])+'</button><button class="shb sl" id="shsell"'+(canSell?'':' disabled')+'>SELL: '+fmt(sell)+'</button></div></div></div></div>'};
+const shopHook=L=>{const re=()=>{const g=$('shg'),t=g?g.scrollTop:0;showLobby();const n=$('shg');if(n)n.scrollTop=t};
+ L.querySelectorAll('.shn,.sht[data-id]').forEach(b=>b.onclick=()=>{LB.sh=b.dataset.id;tone(520,0,.05,'square',.03);re()});
+ const by=$('shbuy'),sl=$('shsell'),it=()=>SHOP.find(x=>x[0]==(LB.sh||SHOP[0][0]));
+ if(by)by.onclick=()=>{const x=it(),s=loadSave();if(s.lvl<x[5]||(s.inv[x[0]]||0)>=x[4]||s.money<x[2])return;s.money-=x[2];s.inv[x[0]]=(s.inv[x[0]]||0)+1;putSave(s);PH.add('bought',1);chime();re()};
+ if(sl)sl.onclick=()=>{const x=it(),s=loadSave();if((s.inv[x[0]]||0)<=(x[3]?1:0))return;s.money+=Math.floor(x[2]/2);s.inv[x[0]]--;putSave(s);tone(300,0,.1,'triangle',.05);re()}};
 const lobbyStats=()=>{const s=loadSave(),t=s.st,f=GH_L.filter(g=>s.log[g[0]]).length;const rows=[['Contracts started',t.started],['Contracts completed',t.done],['Ghosts identified',f+' / '+GH_L.length],['Times caught',t.deaths],['Ghost photos taken',t.photos],['Rejected reports',t.wrong],['Time inside',hrs(t.time)],['Total earned',fmt(t.earned)],['Current level',s.lvl]];
  return '<span class="ltape">Statistics</span><div class="pap stl">'+rows.map(r=>'<div class="lit"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join('')+'</div>'};
 function showLobby(){const L=$('lobby'),s=loadSave();L.classList.add('on');
@@ -473,7 +533,7 @@ function showLobby(){const L=$('lobby'),s=loadSave();L.classList.add('on');
  L.querySelectorAll('.lbt button').forEach(b=>b.onclick=()=>go(+b.dataset.s));$('lbp').onclick=()=>go(LB.scr-1);$('lbn').onclick=()=>go(LB.scr+1);
  const c=$('lbc');if(c){const cn=$('lbcnt');c.onmouseenter=()=>{cn.style.visibility='visible'};c.onmouseleave=()=>{if(!LB.vote)cn.style.visibility='hidden'}}if(c)c.onclick=()=>{LB.vote=!LB.vote;tone(LB.vote?700:400,0,.1,'triangle',.05);showLobby()};
  L.querySelectorAll('.lgc').forEach(c=>c.onclick=()=>{LB.g=LB.g==+c.dataset.i?null:+c.dataset.i;showLobby();L.querySelector('.lbb').scrollTop=0});
- const ls=$('lbs');if(ls)ls.onclick=()=>{if(!LB.vote)return;PH.add('started',1);L.classList.remove('on');van(0)}}
+ if(LB.scr==3)shopHook(L);const ls=$('lbs');if(ls)ls.onclick=()=>{if(!LB.vote)return;PH.add('started',1);L.classList.remove('on');van(0)}}
 addEventListener('keydown',e=>{const L=$('lobby');if(!L||!L.classList.contains('on'))return;if(e.key==='ArrowRight'){LB.scr=(LB.scr+1)%SCR.length;showLobby()}else if(e.key==='ArrowLeft'){LB.scr=(LB.scr+SCR.length-1)%SCR.length;showLobby()}});
 
 function van(i){const V=$('van');V.className='on';V.classList.remove('strobe');mmode='g';
@@ -486,7 +546,7 @@ const GH=[
 ['Banshee','uv orb dots','Sings a very sad version of a happy song.','Fixes on a single victim at a time and drains only their sanity.','Fears the Crucifix, which has a bigger range against it.',50,'Normal','A wailing spirit that picks one victim and follows them through the house. Its cry is unlike any other ghost.'],
 ['Dayan','emf orb spirit','Moves when you move. Freeze, it hates that.','A moving player within 10 m makes it faster and raises its hunt threshold.','A still player within 10 m slows it down and lowers its hunt threshold.',50,'Reacts to your movement','New in the 2025 updates. A ghost that mirrors the living: shuffle about and it grows bold, stand still and it loses interest.'],
 ['Deildegast','emf book dots','Slowed down by every bauble you knocked off the shelf.','Starts hunts at about 3 m/s, which is extremely fast, if nothing has been moved.','Every different movable object moved before a hunt slows it, and the dead can help.',50,'Very fast, slowed by moved objects','The journal notes it can be slowed by both the living and the dead. Pick things up, put them down and throw things about between hunts.'],
-['Demon','uv book freeze','Dramatic. Rolls its eyes at carol singers.','Hunts earlier and more often than any other ghost. Smudge Sticks work for a shorter time.','Successful Ouija questions do not cost sanity.',70,'Normal','The most aggressive ghost there is. It will start a hunt when you are still fairly sane.'],
+['Demon','uv book freeze','Dramatic. Rolls its eyes at carol singers.','Hunts earlier and more often than any other ghost. Incense work for a shorter time.','Successful Ouija questions do not cost sanity.',70,'Normal','The most aggressive ghost there is. It will start a hunt when you are still fairly sane.'],
 ['Deogen','spirit book dots','Always finds you. It has tea. Stop hiding.','Always knows where you are, and hiding does not fool it.','Becomes very slow when it gets close to you.',40,'Fast far away, crawls up close','It can find you anywhere, but it is a patient old thing. When it finally reaches you, you can simply walk away.'],
 ['Gallu','emf uv spirit','Furious about the wrong sort of wrapping paper.','Crucifix, Incense and Salt can push it into an enraged state that weakens protective gear.','If a hunt ends while enraged, it becomes weakened, slower and more affected by protection.',50,'Varies with its mood','New in 2025. A ghost with a temper: provoke it with protective items and it lashes out, then wears itself down.'],
 ['Goryo','emf uv dots','Camera-shy. Only ever seen on a monitor.','Its D.O.T.S. silhouette is only ever visible through a camera.','Rarely wanders far from its room.',50,'Normal','A ghost that refuses to be seen directly. If you want proof, you will need a camera pointed at the projector.'],
@@ -495,7 +555,7 @@ const GH=[
 ['Kormos','orb spirit uv','Blind, but can hear a carol from three rooms away.','Hears footsteps from far off, especially sprinting.','Nearly blind in a hunt. It only sees a moving player within about 5 m.',50,'Normal','Its journal entry describes it as completely blind, but with its hearing sharpened to compensate. Stand still in front of it and you may just be ignored.'],
 ['Mare','spirit orb book','Switches off the fairy lights, out of spite.','Stronger in the dark. It hunts earlier when the lights are off.','Turn the lights on and it is much weaker.',60,'Normal (hunts at 60% dark, 40% lit)','A nightmare spirit. It loves the dark and will switch lights off whenever it can. Keep them on.'],
 ['The Mimic','spirit uv freeze','Copies other ghosts. Terrible at original ideas.','Copies the behaviour of other ghosts, and always shows Ghost Orbs as extra evidence.','The Ghost Orbs that always come with it give it away.',50,'Whatever it is copying','A shapeshifting trickster. Whatever you think it is, it is probably pretending.'],
-['Moroi','spirit book freeze','Curses with a whisper. Hates compliments.','Curses anyone who hears it on the Spirit Box, draining sanity faster.','Speeds up as sanity falls, but Smudge Sticks blind it for longer.',50,'Faster as your sanity falls','A ghost that curses with whispers. Be careful what you ask it.'],
+['Moroi','spirit book freeze','Curses with a whisper. Hates compliments.','Curses anyone who hears it on the Spirit Box, draining sanity faster.','Speeds up as sanity falls, but Incense blind it for longer.',50,'Faster as your sanity falls','A ghost that curses with whispers. Be careful what you ask it.'],
 ['Myling','emf uv book','A noisy walker. Terrible at stealth.','Makes a lot more paranormal noises.','Very noisy, so you can hear it from afar.',50,'Normal','A restless little ghost that cannot keep quiet. Its racket gives it away.'],
 ['Obake','emf uv orb','A shapeshifter. Currently pretending to be a coat rack.','Can change shape during activity and hunts.','Leaves fewer fingerprints, and they fade quickly.',50,'Normal','A shape-shifter. It is hard to be sure of what you just saw.'],
 ['Obambo','book uv dots','Swings between jolly and furious, like uncle Barry.','In its aggressive state it hunts from 65% sanity and is faster.','Its calm state only hunts below 10% sanity, and is slower and easier to track.',65,'Fast when aggressive, slow when calm','New in 2025. It swings between two moods. Learn which mood it is in before you start poking around.'],
@@ -506,16 +566,16 @@ const GH=[
 ['Raiju','emf orb dots','Static-powered. Drains every battery.','Moves much faster near active electronics.','Slow when there is nothing electronic about.',65,'Faster near electronics','A ghost that feeds on electricity. Keep your gadgets away from it during a hunt.'],
 ['Revenant','orb book freeze','Slow, patient, and still waiting on that parcel.','Extremely fast when it is chasing a player.','Very slow when it cannot see you.',50,'Slow, then blisteringly fast','The slowest ghost when it is searching and the fastest when it has found you.'],
 ['Shade','emf book freeze','Shy. Will not perform in front of an audience.','Hard to find when people are about.','Will not hunt when someone is in the room with it. Hunts at only 35% sanity.',35,'Normal','A shy ghost. It does little while people are about, so be patient.'],
-['Spirit','emf spirit book','A carol-hummer. Rarely seen without a cup of tea.','None. A completely ordinary ghost.','Smudge Sticks stop its hunts for 180 s instead of 90 s.',50,'Normal','The most common ghost. It has no particular strength, which is its own kind of mystery.'],
+['Spirit','emf spirit book','A carol-hummer. Rarely seen without a cup of tea.','None. A completely ordinary ghost.','Incense stop its hunts for 180 s instead of 90 s.',50,'Normal','The most common ghost. It has no particular strength, which is its own kind of mystery.'],
 ['Thaye','orb book dots','Ages quickly. Very nostalgic about 1998.','Starts out highly active and aggressive.','Ages over time, becoming slower and less active.',75,'Slows down with age','Thaye ages as you linger in its house. Move fast, before it gets sleepy.'],
 ['The Twins','emf spirit freeze','Two of them. Both say it was the other one.','Either twin can interact, so activity can happen in two places at once.','Their hunts and interactions can overlap, so you may spot them both.',50,'Normal','Two ghosts for the price of one.'],
 ['Wraith','emf spirit dots','Floats through tinsel without touching it.','Can teleport to a player and rattle them.','Never touches the ground, so it never leaves salt footprints.',50,'Normal','A ghost that floats. It does not walk, so salt will tell you nothing.'],
 ['Yokai','spirit orb dots','Easily distracted. Eavesdrops on gossip.','Talking near it makes it much more eager to hunt.','Can only hear players who are very close during a hunt.',50,'Normal','Yokai are drawn to chatter. Keep your voice down.'],
-['Yurei','orb freeze dots','Sighs at the washing-up.','Drains sanity much faster when seen.','Smudge Sticks trap it in its room for 90 seconds.',50,'Normal','A ghost that sighs a lot. Still, it is not a pushover.']
+['Yurei','orb freeze dots','Sighs at the washing-up.','Drains sanity much faster when seen.','Incense trap it in its room for 90 seconds.',50,'Normal','A ghost that sighs a lot. Still, it is not a pushover.']
 ].sort((a,b)=>a[0].replace(/^The /,'').localeCompare(b[0].replace(/^The /,'')));
 const GHN=GH.map(g=>g[0]);
 /* items: icon, name, h/p, hint */
-const IT={flash:['🔦','Flashlight','h','Press F to toggle. Lights up what you point at.'],emf:['📟','EMF Reader','h','Always reads. Shows where the energy is coming from.'],spirit:['📻','Spirit Box','h','Ask a question. Needs the lights OFF.'],therm:['🌡️','Thermometer','h','Always reads. Below 0°C is freezing.'],uv:['🟣','UV Light','h','Reveals fingerprints. Fingerprints fade.'],pcam:['📷','Photo Camera','h','Click to snap. Catch the ghost when it shows.'],rec:['🎙️','Sound Recorder','h','Listen for the ghost room.'],smudge:['🌿','Smudge Sticks','h','One use. Calms the ghost for a while.'],pills:['💊','Sanity Pills','h','Two doses. Each restores 25% sanity.'],book:['📖','Ghost Writing Book','p','Place it. Check back much later.'],dots:['🔴','D.O.T.S Projector','p','Place it. Watch with the lights OFF.'],vcam:['🎥','Video Camera','p','Place it. Watch the live feed.'],motion:['📡','Motion Sensor','p','Reports to the map when it sees movement.'],sound:['🔊','Sound Sensor','p','Reports to the map on noise.'],cross:['✝️','Crucifix','p','One use. Burns if the ghost tries to hunt nearby.'],salt:['🧂','Salt','p','Ghosts leave footprints in it.']};
+const IT={flash:['🔦','Flashlight','h','Press F to toggle. Lights up what you point at.'],emf:['📟','EMF Reader','h','Always reads. Shows where the energy is coming from.'],spirit:['📻','Spirit Box','h','Ask a question. Needs the lights OFF.'],therm:['🌡️','Thermometer','h','Always reads. Below 0°C is freezing.'],uv:['🟣','UV Light','h','Reveals fingerprints. Fingerprints fade.'],pcam:['📷','Photo Camera','h','Click to snap. Catch the ghost when it shows.'],rec:['🎙️','Sound Recorder','h','Listen for the ghost room.'],smudge:['🌿','Incense','h','One use. Calms the ghost for a while.'],pills:['💊','Sanity Pills','h','Two doses. Each restores 25% sanity.'],book:['📖','Ghost Writing Book','p','Place it. Check back much later.'],dots:['🔴','D.O.T.S Projector','p','Place it. Watch with the lights OFF.'],vcam:['🎥','Video Camera','p','Place it. Watch the live feed.'],motion:['📡','Motion Sensor','p','Reports to the map when it sees movement.'],sound:['🔊','Sound Sensor','p','Reports to the map on noise.'],cross:['✝️','Crucifix','p','One use. Burns if the ghost tries to hunt nearby.'],salt:['🧂','Salt','p','Ghosts leave footprints in it.']};
 const RN=["Hallway","Living room","Kitchen","Bedroom","Kids’ room","Bathroom","Basement","Attic"];
 const RFL=[1,1,1,2,2,2,0,3];
 const FL=[['Basement',[6]],['Ground floor',[1,0,2]],['First floor',[3,4,5]],['Attic',[7]]];
@@ -658,7 +718,7 @@ const scTruck=()=>{leaveHouse();scr="truck";
  V.innerHTML='<div class="vint trk vtruck"><h2>🚐 THE TRUCK</h2><div class="vwall" id="vw"></div><div class="tcap" style="margin-top:.2rem">In your hands · only <b>3</b> things at once</div><div class="hands" id="hn"></div><div class="tbtn"><button class="btn" id="tj">📓 Journal</button><button class="btn" id="tm">🗺️ Floor plans</button><button class="btn" id="tv">📺 Monitors</button><button class="btn" id="ts">'+(G.t0?'Back into the house 🏚️':'Enter the house 🏚️')+'</button></div></div><div id="tt"></div><div class="vcap" id="vc" style="bottom:3%"></div><div class="vmod" id="vm"></div>';
  const tt=$("tt");const showT=(e,k)=>{const a=IT[k];tt.innerHTML="<h5>"+a[0]+" "+a[1]+"</h5><i>"+(a[2]=="h"?"handheld":"placed on the floor")+"</i><p>"+ITD[k]+"</p>";tt.className="on";mvT(e)};const mvT=e=>{const w=tt.offsetWidth;tt.style.left=Math.min(innerWidth-w-8,e.clientX+16)+"px";tt.style.top=Math.min(innerHeight-tt.offsetHeight-8,e.clientY+16)+"px"};
  const draw=()=>{$("hn").innerHTML=G.slots.map((k,n)=>k?'<div class="hsl f" data-s="'+n+'"><span>'+IT[k][0]+'</span>'+IT[k][1]+'</div>':'<div class="hsl"><span>·</span>empty</div>').join("");
-  $("vw").innerHTML=Object.entries(IT).map(([k,a])=>{const inh=G.slots.includes(k),pl=G.placed[k],gn=G.gone.has(k);return '<div class="pgi'+(inh?" in":"")+(gn?" gn":"")+(pl&&!gn?" ho":"")+'" data-k="'+k+'"><span class="ic">'+a[0]+'</span><b>'+a[1]+'</b>'+(pl&&!gn?'<em>in the house</em>':gn?'<em>used up</em>':"")+'</div>'}).join("");
+  $("vw").innerHTML=Object.entries(IT).filter(([k])=>PH.has(k)).map(([k,a])=>{const inh=G.slots.includes(k),pl=G.placed[k],gn=G.gone.has(k);return '<div class="pgi'+(inh?" in":"")+(gn?" gn":"")+(pl&&!gn?" ho":"")+'" data-k="'+k+'"><span class="ic">'+a[0]+'</span><b>'+a[1]+'</b>'+(pl&&!gn?'<em>in the house</em>':gn?'<em>used up</em>':"")+'</div>'}).join("");
   const tg=k=>{if(G.gone.has(k))return msg("That one is used up.");if(G.placed[k])return msg("It is still in the "+RN[G.placed[k].room].toLowerCase()+". Fetch it from there.");const s=G.slots.indexOf(k);if(s>=0)G.slots[s]=null;else{const e=G.slots.indexOf(null);if(e<0)return msg("Your hands are full. Hang something back on the wall first.");G.slots[e]=k}tone(500,0,.06,"square",.04);nse(.06,.08,2000,1);tt.className="";draw()};
   $("vw").querySelectorAll(".pgi").forEach(e=>{const k=e.dataset.k;e.onclick=()=>tg(k);e.onmouseenter=ev=>showT(ev,k);e.onmousemove=mvT;e.onmouseleave=()=>tt.className=""});
   $("hn").querySelectorAll(".hsl.f").forEach(e=>e.onclick=()=>{G.slots[+e.dataset.s]=null;draw()})};draw();
