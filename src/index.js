@@ -1,6 +1,7 @@
 // Besties Worker: serves the static site (ASSETS) and a tiny /api for per-person data in KV.
 // Identity comes ONLY from Cloudflare Access's signed token, never from the request body.
 
+import { handleStore } from './store.js'
 import { handleDutch, runReminders } from './dutch.js';
 
 const b64uToBytes = (s) => {
