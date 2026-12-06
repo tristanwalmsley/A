@@ -9,3 +9,48 @@
 .home-banners{position:relative}
 #content{scroll-margin-top:1rem;outline:none}
 @media(prefers-reduced-motion:reduce){.skip-btn span{animation:none}}
+
+/* ---------- banner clean-up: one consistent, compact rhythm for all three banners ----------
+   The banners inject their own CSS at load, so everything here is prefixed with .home-banners to win over it.
+   To go back to the big versions, delete everything below this line. */
+.home-banners{margin-top:1.4rem}
+.home-banners .xb-full,.home-banners .uob-full,.home-banners .wr-full{margin-top:0;margin-bottom:1.2rem}
+.home-banners #slot-wrapped .wr-full{margin-bottom:.4rem}
+.home-banners .xb-kick:empty,.home-banners .xb-p:empty{display:none}
+
+/* Christmas */
+.home-banners .xb-in{padding:2.2rem 1.2rem 2.4rem;gap:1.8rem}
+.home-banners .xb-wreath{width:min(100%,250px);border-width:8px}
+.home-banners .xb-num{font-size:clamp(3.2rem,10vw,5.2rem)}
+.home-banners .xb-sub{font-size:1.05rem;max-width:10rem}
+.home-banners .xb-h{font-size:clamp(2.2rem,6vw,3.6rem);margin:.1rem 0 .7rem}
+.home-banners .xb-gift{margin:.1rem 0 1.1rem}
+.home-banners .xb-btn,.home-banners .uob-btn{padding:.8rem 2.1rem;font-size:1.2rem}
+
+/* University */
+.home-banners .uob-in{padding:2.2rem 1.2rem 2.4rem;gap:1.8rem}
+.home-banners .uob-art img{width:min(100%,290px)}
+.home-banners .uob-kick{font-size:clamp(1.3rem,3.4vw,1.7rem)}
+.home-banners .uob-h{font-size:clamp(2.2rem,6vw,3.6rem);margin:.1rem 0 .7rem}
+.home-banners .uob-p{font-size:1.1rem;margin-bottom:1.2rem}
+
+/* Wrapped (was the tallest by far) */
+.home-banners .wr-in{padding:2.2rem 1.2rem 2.4rem}
+.home-banners .wr-kick{font-size:clamp(1.3rem,3.4vw,1.7rem)}
+.home-banners .wr-year{font-size:clamp(4.6rem,20vw,9rem);-webkit-text-stroke-width:1.5px}
+.home-banners .wr-h{font-size:clamp(1.4rem,5vw,2.1rem);margin:.1rem 0 .5rem}
+.home-banners .wr-p{font-size:clamp(1rem,2.4vw,1.15rem)}
+.home-banners .wr-fan{height:clamp(150px,26vw,210px);margin-top:1.2rem}
+.home-banners .wr-fc{--w:clamp(74px,14vw,108px);border-radius:12px}
+.home-banners .wr-fl{font-size:.95rem}
+.home-banners .wr-seal{width:72px;height:72px;margin-top:-34px;font-size:1.9rem}
+.home-banners .wr-cd{margin:1rem 0 .3rem}
+.home-banners .wr-cd div{padding:.5rem .3rem}
+.home-banners .wr-btn{margin-top:1.1rem;padding:.8rem 2.1rem;font-size:1.15rem}
+.home-banners .wr-note{font-size:1.25rem}
+
+@media(max-width:820px){
+  .home-banners .xb-in,.home-banners .uob-in{padding:1.8rem 1.2rem 2rem;gap:1rem}
+  .home-banners .xb-wreath{width:190px}
+  .home-banners .uob-art img{width:130px}
+}
