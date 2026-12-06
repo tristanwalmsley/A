@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Besties ♡</title>
+<title>Dutch Streak 🇳🇱 · Besties ♡</title>
 <script src="js/bestie_storage.js"></script>
 <link rel="icon" type="image/x-icon" href="media/shared/images/site_icon.ico">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Caveat:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
@@ -14,83 +14,90 @@
 <style>
 :root{--nav-menu-bg:#2a1a0e;--nav-menu-fg:var(--warm);--nav-menu-border:rgba(255,255,255,.18);--nav-menu-hover:rgba(255,255,255,.09);--nav-accent:var(--gold);--page-bg:var(--deep);--grain-opacity:.714;
   --nl-red:#ae1c28;--nl-blue:#21468b;--ok:#6fae6a}
+/* the page owns its palette and backdrop so no seasonal theme can wash it out */
 .dz,.dz-bg{--cream:#faf4e8;--warm:#f0ddb8;--tan:#d4b483;--brown:#7a5230;--deep:#3a2010;--gold:#c8943a;--gold-hover:#e0a840;--gold-light:#e8b95a;--paper:#fffdf5}
 .dz-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0,#3d2614 0,#2a1a0e 55%,#1d1209 100%)}
-.dz{max-width:720px;margin:0 auto;padding:0 1.2rem 5rem;position:relative;z-index:1;color:var(--cream)}
-.dz-flag{height:6px;background:linear-gradient(90deg,var(--nl-red) 0 33.3%,#fff 33.3% 66.6%,var(--nl-blue) 66.6%);margin-bottom:0}
-.dz-head{text-align:center;padding:2.6rem 0 1.2rem}
-.dz-head h1{font-family:var(--font-display);font-style:italic;font-weight:400;font-size:clamp(1.9rem,5vw,2.9rem);color:var(--cream)}
-.dz-head p{font-family:var(--font-hand);font-size:1.2rem;color:var(--tan);margin-top:.3rem}
-.card{background:color-mix(in srgb,var(--paper) 7%,transparent);border:1px solid rgba(255,255,255,.12);padding:1.3rem 1.4rem;margin-top:1.1rem}
-.card h2{font-family:var(--font-display);font-weight:400;font-style:italic;font-size:1.25rem;color:var(--cream);margin-bottom:.7rem}
+.dz-flag{height:6px;background:linear-gradient(90deg,var(--nl-red) 0 33.3%,#fff 33.3% 66.6%,var(--nl-blue) 66.6%);position:relative;z-index:1}
+.dz{max-width:1360px;margin:0 auto;padding:0 1.5rem 3.5rem;position:relative;z-index:1;color:var(--cream)}
+.dz-head{display:flex;align-items:baseline;gap:1.2rem;flex-wrap:wrap;padding:1.6rem 0 .4rem}
+.dz-head h1{font-family:var(--font-display);font-style:italic;font-weight:400;font-size:clamp(1.8rem,3.6vw,2.6rem);color:var(--cream)}
+.dz-head p{font-family:var(--font-hand);font-size:1.3rem;color:var(--tan)}
+.card{background:color-mix(in srgb,var(--paper) 7%,transparent);border:1px solid rgba(255,255,255,.12);padding:1.2rem 1.4rem;min-width:0}
+.card h2{font-family:var(--font-display);font-weight:400;font-style:italic;font-size:1.25rem;color:var(--cream);margin-bottom:.8rem;display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
+.card h2 small{font:400 1rem var(--font-hand);color:var(--tan)}
 .muted{color:var(--tan);font-size:.98rem}
+.grid{display:grid;gap:1.1rem;margin-top:1.1rem}
+.grid.top{grid-template-columns:minmax(240px,1fr) minmax(320px,1.5fr) minmax(200px,.7fr)}
+.grid.bottom{grid-template-columns:2fr 1fr}.grid.bottom.solo{grid-template-columns:1fr}
 
 /* streak hero */
-.hero{text-align:center;padding:1.8rem 1rem 1.5rem}
-.flame{font-size:3.2rem;line-height:1;display:inline-block;filter:drop-shadow(0 0 18px rgba(255,150,40,.6));animation:flick 1.8s ease-in-out infinite}
+.hero{text-align:center;display:flex;flex-direction:column;justify-content:center;padding:1.4rem 1rem}
+.flame{font-size:2.8rem;line-height:1;display:inline-block;filter:drop-shadow(0 0 18px rgba(255,150,40,.6));animation:flick 1.8s ease-in-out infinite}
 .flame.out{filter:grayscale(1) opacity(.45);animation:none}
 @keyframes flick{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.08) rotate(2deg)}}
-.big{font-family:var(--font-display);font-weight:700;font-size:clamp(4rem,16vw,6.5rem);line-height:1;color:var(--gold-light);margin:.2rem 0 .1rem}
-.big small{display:block;font:italic 400 1.15rem var(--font-display);color:var(--tan);letter-spacing:.04em;margin-top:.4rem}
-.status{margin-top:.8rem;font-family:var(--font-hand);font-size:1.35rem}
+.big{font-family:var(--font-display);font-weight:700;font-size:clamp(4rem,9vw,6rem);line-height:1;color:var(--gold-light);margin:.2rem 0 .1rem}
+.big small{display:block;font:italic 400 1.1rem var(--font-display);color:var(--tan);letter-spacing:.04em;margin-top:.4rem}
+.status{margin-top:.5rem;min-height:1.6rem;font-family:var(--font-hand);font-size:1.3rem}
 .status.ok{color:var(--ok)}.status.risk{color:#ffb35c}
 
-/* today / actions */
-.btn-do{display:block;width:100%;font-family:var(--font-display);font-weight:700;font-size:1.3rem;padding:1.1rem 1rem;background:var(--gold);color:var(--deep);border:none;cursor:pointer;box-shadow:5px 5px 0 var(--brown);transition:transform .15s,box-shadow .15s}
+/* today: the main control grows to fill the card */
+.card.today{display:flex;flex-direction:column}
+.card.today .btn-do{flex:1;min-height:110px;font-size:1.5rem}
+.card.today textarea{flex:1;min-height:3.2rem}
+.card.today .done-box{flex:1}
+.btn-do{display:block;width:100%;font-family:var(--font-display);font-weight:700;font-size:1.25rem;padding:1.1rem 1rem;background:var(--gold);color:var(--deep);border:none;cursor:pointer;box-shadow:5px 5px 0 var(--brown);transition:transform .15s,box-shadow .15s}
 .btn-do:hover:not(:disabled){background:var(--gold-hover);transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--brown)}
 .btn-do:focus-visible,.btn-nag:focus-visible,.link-btn:focus-visible,textarea:focus-visible{outline:3px solid var(--gold-light);outline-offset:3px}
 .btn-do:disabled,.btn-nag:disabled{opacity:.6;cursor:default}
-.done-box{text-align:center;padding:.4rem 0}
-.done-box .tick{font-size:2.4rem;color:var(--ok)}
-.done-box b{display:block;font-family:var(--font-display);font-size:1.35rem;color:var(--cream);margin:.2rem 0}
-.link-btn{background:none;border:none;color:var(--tan);text-decoration:underline;cursor:pointer;font:inherit;font-size:.9rem;margin-top:.6rem}
+.done-box{display:flex;align-items:center;gap:.9rem;font-family:var(--font-display);font-size:1.35rem}
+.done-box .tick{font-size:2.2rem;color:var(--ok);line-height:1}
+.link-btn{background:none;border:none;color:var(--tan);text-decoration:underline;cursor:pointer;font:inherit;font-size:.92rem;margin-top:.7rem;padding:0}
 .btn-nag{display:block;width:100%;font-family:var(--font-display);font-weight:700;font-size:1.2rem;padding:1rem;background:var(--nl-red);color:#fff;border:none;cursor:pointer;box-shadow:5px 5px 0 #5c0e15;margin-top:.7rem;transition:transform .15s,box-shadow .15s}
 .btn-nag:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:7px 7px 0 #5c0e15}
 textarea{width:100%;font:inherit;font-size:1rem;padding:.7rem .8rem;background:color-mix(in srgb,var(--paper) 10%,transparent);color:var(--cream);border:1px solid rgba(255,255,255,.2);resize:vertical;min-height:3.2rem}
 textarea::placeholder{color:rgba(250,244,232,.45)}
-.fine{font-size:.88rem;color:var(--tan);margin-top:.55rem}
-.msg{margin-top:.8rem;padding:.6rem .8rem;background:color-mix(in srgb,var(--gold) 16%,transparent);border-left:3px solid var(--gold);font-size:1rem}
+.fine{font-size:.9rem;color:var(--tan);margin-top:.5rem}
+.msg{margin-top:.8rem;padding:.55rem .8rem;background:color-mix(in srgb,var(--gold) 16%,transparent);border-left:3px solid var(--gold);font-size:1rem}
 .msg.err{background:color-mix(in srgb,var(--nl-red) 25%,transparent);border-color:var(--nl-red)}
-.nags{list-style:none;margin-top:.9rem}
-.nags li{padding:.45rem 0;border-top:1px dashed rgba(255,255,255,.14);font-size:1rem}
-.nags .t{font-family:var(--font-hand);color:var(--gold-light);margin-right:.4rem}
+.nags{list-style:none;margin-top:.8rem}
+.nags li{padding:.4rem 0;border-top:1px dashed rgba(255,255,255,.14);font-size:1rem}
+.nags .t{font-family:var(--font-hand);color:var(--gold-light);margin-right:.5rem}
+.preview{grid-column:1/-1;background:color-mix(in srgb,var(--nl-blue) 40%,transparent);border:1px solid var(--nl-blue);padding:.6rem 1rem;font-size:.98rem;display:flex;gap:1.2rem;flex-wrap:wrap;align-items:center}
+.preview a,.preview .link-btn{color:var(--gold-light);margin:0;font-size:.98rem}
 
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.1rem}
-.stat{background:color-mix(in srgb,var(--paper) 7%,transparent);border:1px solid rgba(255,255,255,.12);padding:1rem .5rem;text-align:center}
-.stat b{display:block;font-family:var(--font-display);font-size:1.9rem;color:var(--gold-light)}
-.stat span{font-size:.9rem;color:var(--tan)}
+/* stats: stacked in the right column */
+.stats{display:grid;grid-template-rows:repeat(3,1fr);gap:1.1rem}
+.stat{background:color-mix(in srgb,var(--paper) 7%,transparent);border:1px solid rgba(255,255,255,.12);padding:.9rem .6rem;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.stat b{display:block;font-family:var(--font-display);font-size:2rem;line-height:1.1;color:var(--gold-light)}
+.stat span{font-size:.92rem;color:var(--tan)}
 
-/* heatmap */
-.heat-wrap{overflow-x:auto;padding-bottom:.3rem}
-.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:4px;width:max-content;margin:0 auto}
-.cell{width:clamp(11px,3vw,19px);height:clamp(11px,3vw,19px);background:rgba(255,255,255,.08);border-radius:3px}
+/* calendar: 7 Dec to 4 Aug, Monday-first, day letters down the side */
+.cal-wrap{overflow-x:auto;padding-bottom:.3rem}
+.cal{display:grid;grid-template-columns:1.1rem repeat(var(--weeks),minmax(15px,1fr));grid-template-rows:auto repeat(7,auto);gap:4px;min-width:min-content}
+.cal .dl{font-size:.78rem;color:var(--tan);display:flex;align-items:center;justify-content:center}
+.cal .ml{font-size:.85rem;color:var(--tan);white-space:nowrap;align-self:end;padding-bottom:.15rem}
+.cell{aspect-ratio:1;border-radius:3px;background:rgba(255,255,255,.09)}
 .cell.done{background:var(--gold)}
-.cell.miss{background:rgba(255,255,255,.05)}
-.cell.today{outline:2px solid var(--cream);outline-offset:1px}
-.cell.fut{visibility:hidden}
-.legend{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:.8rem;font-size:.85rem;color:var(--tan)}
+.cell.miss{background:color-mix(in srgb,var(--nl-red) 38%,transparent)}
+.cell.trip{background:var(--nl-blue);box-shadow:0 0 0 1px #fff}
+.cell.today{outline:2px solid var(--cream);outline-offset:1px;position:relative;z-index:1}
+.legend{display:flex;gap:1.1rem;flex-wrap:wrap;margin-top:.9rem;font-size:.85rem;color:var(--tan)}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:.3rem;vertical-align:-1px}
 
 /* milestones */
 .miles{display:flex;flex-wrap:wrap;gap:.6rem}
-.mile{flex:1 1 64px;text-align:center;padding:.7rem .3rem;border:1px dashed rgba(255,255,255,.2);opacity:.45}
-.mile b{display:block;font-family:var(--font-display);font-size:1.4rem}
-.mile span{font-size:.8rem;color:var(--tan)}
-.mile.got{opacity:1;border:1px solid var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent)}
-.mile.got b{color:var(--gold-light)}
+.mile{flex:1 1 70px;text-align:center;padding:.8rem .3rem;border:1px dashed rgba(255,255,255,.2);opacity:.45;font-family:var(--font-display);font-weight:700;font-size:1.5rem}
+.mile.got{opacity:1;border:1px solid var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--gold-light)}
+.mile.got::after{content:' ✓';font-size:1rem}
 
-.chan{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-top:1px dashed rgba(255,255,255,.14)}
+.chan{display:flex;justify-content:space-between;gap:1rem;padding:.45rem 0;border-top:1px dashed rgba(255,255,255,.14)}
 .chan:first-of-type{border-top:none}
-.pill{font-family:var(--font-hand);font-size:1.05rem}.pill.on{color:var(--ok)}.pill.off{color:#ffb35c}
-.preview{background:color-mix(in srgb,var(--nl-blue) 40%,transparent);border:1px solid var(--nl-blue);padding:.8rem 1rem;margin-top:1rem;font-size:.98rem}
-.preview a,.preview button{color:var(--gold-light)}
-.wrapped{text-align:center;padding:2.2rem 1rem}.wrapped .gift{font-size:3rem}
-.sig{display:block;text-align:right;font-family:var(--font-hand);font-size:1.3rem;color:var(--tan);margin-top:2rem}
+.pill{font-family:var(--font-hand);font-size:1.1rem}.pill.on{color:var(--ok)}.pill.off{color:#ffb35c}
 .pop{position:fixed;pointer-events:none;z-index:50;font-size:1.6rem;animation:pop 1.3s ease-out forwards}
 @keyframes pop{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
 @media(prefers-reduced-motion:reduce){.flame{animation:none}.pop{display:none}}
-@media(max-width:480px){.stat b{font-size:1.5rem}.card{padding:1.1rem 1rem}}
+@media(max-width:1000px){.grid.top{grid-template-columns:1fr 1fr}.stats{grid-column:1/-1;grid-template-rows:none;grid-template-columns:repeat(3,1fr)}.grid.bottom{grid-template-columns:1fr}}
+@media(max-width:640px){.dz{padding:0 .9rem 3rem}.grid.top{grid-template-columns:1fr}.card{padding:1rem}.stat b{font-size:1.5rem}}
 </style>
 </head>
 <body>
@@ -101,12 +108,8 @@ textarea::placeholder{color:rgba(250,244,232,.45)}
 <div class="dz-bg" aria-hidden="true"></div>
 <div class="dz-flag" aria-hidden="true"></div>
 <main class="dz" id="main">
-  <header class="dz-head">
-    <h1>Tristan's Dutch Streak</h1>
-    <p>Hallo. Hoe gaat het? &nbsp;·&nbsp; one lesson a day, with Ann watching</p>
-  </header>
-  <div id="app"><div class="card muted" style="text-align:center">Loading the streak…</div></div>
-  <span class="sig">Bestie Tristan xo</span>
+  <header class="dz-head"><h1>Tristan's Dutch Streak</h1><p>Hallo. Hoe gaat het?</p></header>
+  <div id="app"><div class="card muted">Loading…</div></div>
 </main>
 
 <script src="js/nav.js"></script>
@@ -115,16 +118,16 @@ textarea::placeholder{color:rgba(250,244,232,.45)}
 (function(){
   'use strict';
   const app = document.getElementById('app');
-  const MILES = [[3,'a start'],[7,'one week'],[14,'two weeks'],[30,'one month'],[60,'two months'],[100,'100 days'],[200,'200 days']];
-  const PRAISE = ['Goed gedaan!','Top!','Prima!','Geweldig!','Lekker bezig!'];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let S = null, notice = null, busy = false, tick = null;
+  let S = null, notice = null, busy = false;
   const AS = new URLSearchParams(location.search).get('as') === 'ann' ? 'as=ann' : '';   // Tristan-only preview of Ann's side; the SERVER checks who is asking
   const withAs = (path) => AS ? path + (path.includes('?') ? '&' : '?') + AS : path;
 
   const el = (tag, cls, text) => { const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; };
-  const card = (title) => { const c = el('section', 'card'); if(title) c.appendChild(el('h2', '', title)); return c; };
+  const card = (title, small) => { const c = el('section', 'card'); if(title){ const h = el('h2', '', title); if(small) h.appendChild(el('small', '', small)); c.appendChild(h); } return c; };
   const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+  const addDays = (day, n) => { const d = new Date(day + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+  const fmt = (day, o) => new Date(day + 'T12:00:00Z').toLocaleDateString('en-GB', Object.assign({ timeZone: 'UTC' }, o));
 
   async function api(path, method, body){
     const r = await fetch(withAs(path), { method: method || 'GET', headers: body ? { 'Content-Type': 'application/json' } : undefined, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' });
@@ -132,7 +135,14 @@ textarea::placeholder{color:rgba(250,244,232,.45)}
     if(!r.ok){ const e = new Error((data && data.error) || 'Something went wrong (' + r.status + ')'); e.status = r.status; throw e; }
     return data;
   }
-  async function load(){ try{ S = await api('/api/dutch'); render(); }catch(e){ if(S) return; const why = e.status === 401 || e.status === 403 ? 'You need to be signed in through Cloudflare Access for this to load. It can’t work in a local preview.' : e.status === 404 ? 'The streak service isn’t switched on yet: the updated Worker (with the /api/dutch route) still needs deploying.' : 'Couldn’t reach the streak right now. Check your connection and refresh.'; const c = card(); c.appendChild(el('p', 'muted', why)); app.replaceChildren(c); } }
+  async function load(){
+    try{ S = await api('/api/dutch'); render(); }
+    catch(e){
+      if(S) return;
+      const why = e.status === 401 || e.status === 403 ? 'You need to be signed in through Cloudflare Access for this to load. It can’t work in a local preview.' : e.status === 404 ? 'The streak service isn’t switched on yet: the updated Worker (with the /api/dutch route) still needs deploying.' : 'Couldn’t reach the streak right now. Check your connection and refresh.';
+      const c = card(); c.appendChild(el('p', 'muted', why)); app.replaceChildren(c);
+    }
+  }
 
   function confetti(){
     if(reduce) return;
@@ -143,135 +153,110 @@ textarea::placeholder{color:rgba(250,244,232,.45)}
       document.body.appendChild(p); setTimeout(() => p.remove(), 1400);
     }
   }
-
-  async function checkin(done){
-    if(busy) return; busy = true; notice = null; render();
-    try{ const was = S.doneToday; S = await api('/api/dutch/checkin', 'POST', { done }); if(done && !was) confetti(); }
-    catch(e){ notice = { err: true, text: e.message }; }
-    busy = false; render();
-  }
-  async function nag(){
-    if(busy) return; busy = true; notice = null; render();
+  async function act(fn){ if(busy) return; busy = true; notice = null; render(); try{ await fn(); }catch(e){ notice = { err: true, text: e.message }; } busy = false; render(); }
+  const checkin = (done) => act(async () => { const was = S.doneToday; S = await api('/api/dutch/checkin', 'POST', { done }); if(done && !was) confetti(); });
+  const nag = () => act(async () => {
     const note = (document.getElementById('nag-note') || {}).value || '';
     try{
-      const r = await api('/api/dutch/nag', 'POST', { note }); S = r;
-      const s = r.sent || {}, where = [s.push && 'his phone', s.email && 'his inbox'].filter(Boolean).join(' and ');
-      notice = { text: where ? 'Nag delivered to ' + where + ' 😈' : 'Nag logged, but no phone or email notifications are connected yet, so he only sees it on this page.' };
+      const r = await api('/api/dutch/nag', 'POST', { note }); S = r; const s = r.sent || {}, where = [s.push && 'phone', s.email && 'inbox'].filter(Boolean).join(' and ');
+      notice = where ? { text: 'Sent to his ' + where + ' 😈' } : { text: 'Logged. No notifications are connected yet.' };
     }catch(e){ notice = { err: true, text: e.message }; try{ S = await api('/api/dutch'); }catch(_){} }
-    busy = false; render();
-  }
-  async function testNag(){
-    if(busy) return; busy = true; notice = null; render();
-    try{ const r = await api('/api/dutch/test', 'POST', {}); const s = r.sent || {}; notice = { text: (s.push || s.email) ? 'Test sent to ' + [s.push && 'your phone', s.email && 'your inbox'].filter(Boolean).join(' and ') + '.' : 'Nothing went out. Notifications aren’t set up yet.', err: !(s.push || s.email) }; }
-    catch(e){ notice = { err: true, text: e.message }; }
-    busy = false; render();
-  }
+  });
+  const testNag = () => act(async () => { const s = (await api('/api/dutch/test', 'POST', {})).sent || {}; notice = (s.push || s.email) ? { text: 'Test sent to your ' + [s.push && 'phone', s.email && 'inbox'].filter(Boolean).join(' and ') } : { err: true, text: 'Nothing went out. Notifications aren’t set up yet.' }; });
 
-  function heatmap(){
-    const WEEKS = 20, done = new Set(S.days), first = S.first || S.days[0] || S.today;
-    const d0 = new Date(S.today + 'T12:00:00Z'), dow = (d0.getUTCDay() + 6) % 7;   // Monday = 0
-    const start = new Date(d0); start.setUTCDate(start.getUTCDate() - dow - (WEEKS - 1) * 7);
-    const grid = el('div', 'heat'); grid.setAttribute('role', 'img'); grid.setAttribute('aria-label', 'Calendar of the last ' + WEEKS + ' weeks. Gold squares are days with a Dutch lesson done.');
-    for(let i = 0; i < WEEKS * 7; i++){
-      const d = new Date(start); d.setUTCDate(start.getUTCDate() + i); const key = d.toISOString().slice(0, 10), c = el('i', 'cell');
-      if(key > S.today) c.classList.add('fut');
-      else if(done.has(key)) c.classList.add('done');
-      else if(key >= first) c.classList.add('miss');
-      if(key === S.today) c.classList.add('today');
-      c.title = d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }) + (done.has(key) ? ' ✓' : '');
+  // 7 Dec -> 4 Aug, Monday-first columns, day letters down the side, month names along the top
+  function calendar(){
+    const done = new Set(S.days), startDow = (new Date(S.start + 'T12:00:00Z').getUTCDay() + 6) % 7, weeks = Math.ceil((startDow + S.span) / 7);
+    const grid = el('div', 'cal'); grid.style.setProperty('--weeks', weeks);
+    grid.setAttribute('role', 'img'); grid.setAttribute('aria-label', 'Calendar from ' + fmt(S.start, { day: 'numeric', month: 'long' }) + ' to ' + fmt(S.trip.date, { day: 'numeric', month: 'long' }) + '. Gold squares are days with a lesson done.');
+    ['M','T','W','T','F','S','S'].forEach((l, i) => { const d = el('span', 'dl', l); d.style.gridColumn = 1; d.style.gridRow = i + 2; grid.appendChild(d); });
+    let todayEl = null;
+    for(let i = 0; i < S.span; i++){
+      const key = addDays(S.start, i), pos = startDow + i, c = el('i', 'cell');
+      c.style.gridColumn = Math.floor(pos / 7) + 2; c.style.gridRow = (pos % 7) + 2;
+      if(done.has(key)) c.classList.add('done'); else if(key < S.today) c.classList.add('miss');
+      if(key === S.trip.date) c.classList.add('trip');
+      if(key === S.today){ c.classList.add('today'); todayEl = c; }
+      c.title = fmt(key, { weekday: 'short', day: 'numeric', month: 'short' }) + (done.has(key) ? ' ✓' : key === S.trip.date ? ' 🇳🇱' : '');
       grid.appendChild(c);
+      if(i === 0 || key.endsWith('-01')){ const m = el('span', 'ml', fmt(key, { month: 'short' })); m.style.gridColumn = Math.floor(pos / 7) + 2; m.style.gridRow = 1; grid.appendChild(m); }
     }
-    const w = el('div', 'heat-wrap'); w.appendChild(grid); return w;
+    const wrap = el('div', 'cal-wrap'); wrap.appendChild(grid); wrap._today = todayEl; return wrap;
   }
 
   function render(){
     if(!S) return;
-    if(S.notLive){ const w = card(); w.classList.add('wrapped'); w.appendChild(el('div', 'gift', '🎁')); w.appendChild(el('h2', '', 'Something is being wrapped…')); w.appendChild(el('p', 'muted', 'This page isn’t open yet. Check back soon ♡')); app.replaceChildren(w); return; }
-    const me = S.me, tristan = me === 'tristan', root = document.createDocumentFragment();
+    const tristan = S.me === 'tristan', root = document.createDocumentFragment();
+    const top = el('div', 'grid top');
 
     if(S.preview){
-      const pv = el('div', 'preview'); pv.appendChild(document.createTextNode('👀 Previewing Ann’s side. Only you can see this. Her nag button sends the nag to your own phone and email, marked as a preview. '));
-      const x = el('a', '', 'Exit preview'); x.href = 'dutch.html'; pv.appendChild(x); pv.appendChild(document.createTextNode(' · '));
-      const c = el('button', 'link-btn', 'Clear test nags'); c.type = 'button'; c.style.margin = '0'; c.onclick = async () => { try{ S = await api('/api/dutch/cleartests', 'POST', {}); notice = null; }catch(e){ notice = { err: true, text: e.message }; } render(); };
-      pv.appendChild(c); root.appendChild(pv);
+      const pv = el('div', 'preview'); pv.appendChild(el('span', '', '👀 Previewing Ann’s side'));
+      const x = el('a', '', 'Exit preview'); x.href = 'dutch.html'; pv.appendChild(x);
+      const c = el('button', 'link-btn', 'Clear test nags'); c.type = 'button'; c.onclick = () => act(async () => { S = await api('/api/dutch/cleartests', 'POST', {}); });
+      pv.appendChild(c); top.appendChild(pv);
     }
-    // streak hero
+
     const hero = card(); hero.classList.add('hero');
     const fl = el('div', 'flame' + (S.current ? '' : ' out'), '🔥'); fl.setAttribute('aria-hidden', 'true');
-    const big = el('div', 'big', String(S.current)); big.appendChild(el('small', '', S.current === 1 ? 'day streak' : 'day streak'));
-    const st = el('div', 'status ' + (S.doneToday ? 'ok' : S.atRisk ? 'risk' : ''), S.doneToday ? 'Safe for today ✓' : S.atRisk ? (tristan ? 'Do today’s lesson to keep it alive!' : 'Tristan hasn’t done his lesson yet today…') : (tristan ? 'No streak right now. Start a new one today!' : 'No streak right now.'));
-    hero.append(fl, big, st); root.appendChild(hero);
+    const big = el('div', 'big', String(S.current)); big.appendChild(el('small', '', 'day streak'));
+    hero.append(fl, big, el('div', 'status ' + (S.doneToday ? 'ok' : S.atRisk ? 'risk' : ''), S.doneToday ? 'Done today ✓' : S.atRisk ? 'Not done yet today' : ''));
+    top.appendChild(hero);
 
-    // today
-    const today = card('Today');
-    if(tristan){
-      if(S.doneToday){
-        const b = el('div', 'done-box'); b.appendChild(el('div', 'tick', '✓'));
-        b.appendChild(el('b', '', PRAISE[new Date(S.today).getDate() % PRAISE.length] + ' Lesson done at ' + S.doneAt));
-        b.appendChild(el('div', 'muted', 'Ann can see it. See you tomorrow.'));
-        const u = el('button', 'link-btn', 'Ticked it by mistake? Undo'); u.type = 'button'; u.disabled = busy; u.onclick = () => { if(confirm('Undo today’s tick?')) checkin(false); };
-        b.appendChild(u); today.appendChild(b);
-      } else {
-        const b = el('button', 'btn-do', busy ? 'Saving…' : 'I did my Dutch lesson today ✓'); b.type = 'button'; b.disabled = busy; b.onclick = () => checkin(true);
-        today.appendChild(b); today.appendChild(el('p', 'fine', 'Honour system, but Ann sees the time you tick it. Do the actual lesson first.'));
-      }
+    const today = card('Today', S.now); today.classList.add('today');
+    if(S.doneToday){
+      const b = el('div', 'done-box'); b.append(el('span', 'tick', '✓'), el('span', '', 'Done at ' + S.doneAt)); today.appendChild(b);
+      if(tristan){ const u = el('button', 'link-btn', 'Undo'); u.type = 'button'; u.disabled = busy; u.onclick = () => { if(confirm('Undo today’s tick?')) checkin(false); }; today.appendChild(u); }
+    } else if(tristan){
+      const b = el('button', 'btn-do', busy ? 'Saving…' : 'I did my Dutch lesson ✓'); b.type = 'button'; b.disabled = busy; b.onclick = () => checkin(true); today.appendChild(b);
     } else {
-      if(S.doneToday){
-        const b = el('div', 'done-box'); b.appendChild(el('div', 'tick', '✓')); b.appendChild(el('b', '', 'Tristan did his Dutch at ' + S.doneAt)); b.appendChild(el('div', 'muted', 'No nagging needed today. Reward: a very smug “goed gedaan”.')); today.appendChild(b);
-      } else {
-        today.appendChild(el('p', '', 'Nothing yet today. It’s ' + S.now + ' in the UK.'));
-        const ta = el('textarea'); ta.id = 'nag-note'; ta.maxLength = 120; ta.placeholder = 'Add a personal message (optional)'; ta.setAttribute('aria-label', 'Optional message to include in the nag'); ta.value = (document.getElementById('nag-note') || {}).value || '';
-        today.appendChild(ta);
-        const b = el('button', 'btn-nag'); b.type = 'button'; b.id = 'nag-btn'; b.onclick = nag; today.appendChild(b);
-        today.appendChild(el('p', 'fine', 'Sends a loud notification to his phone and an email. ' + (S.nagsLeft > 0 ? plural(S.nagsLeft, 'nag') + ' left today.' : 'That’s your lot for today.')));
-      }
+      const ta = el('textarea'); ta.id = 'nag-note'; ta.maxLength = 120; ta.placeholder = 'Message (optional)'; ta.setAttribute('aria-label', 'Optional message to include in the nag'); ta.value = (document.getElementById('nag-note') || {}).value || '';
+      today.appendChild(ta);
+      const b = el('button', 'btn-nag'); b.type = 'button'; b.id = 'nag-btn'; b.onclick = nag; today.appendChild(b);
+      today.appendChild(el('p', 'fine', plural(S.nagsLeft, 'nag') + ' left today'));
     }
     if(notice) today.appendChild(el('div', 'msg' + (notice.err ? ' err' : ''), notice.text));
     if(S.nags.length){
       const ul = el('ul', 'nags'); S.nags.forEach(n => { const li = el('li'); li.appendChild(el('span', 't', n.hm)); li.appendChild(document.createTextNode((n.test ? '(test) ' : '') + 'Ann nagged' + (n.note ? ': “' + n.note + '”' : ' 😈'))); ul.appendChild(li); });
       today.appendChild(ul);
     }
-    root.appendChild(today);
+    top.appendChild(today);
 
-    // stats
     const stats = el('div', 'stats');
     [[S.best, 'best streak'], [S.total, 'lessons done'], [S.trip.daysLeft, 'days to the Netherlands']].forEach(([v, l]) => { const s = el('div', 'stat'); s.append(el('b', '', String(v)), el('span', '', l)); stats.appendChild(s); });
-    root.appendChild(stats);
+    top.appendChild(stats); root.appendChild(top);
 
-    // heatmap
-    const h = card('The last 20 weeks'); h.appendChild(heatmap());
-    const lg = el('div', 'legend'); lg.innerHTML = '<span><i style="background:var(--gold)"></i>lesson done</span><span><i style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15)"></i>missed</span><span><i style="background:transparent;outline:2px solid var(--cream)"></i>today</span>';
-    h.appendChild(lg); root.appendChild(h);
+    const cal = card(fmt(S.start, { day: 'numeric', month: 'short' }) + ' → ' + fmt(S.trip.date, { day: 'numeric', month: 'short' }), plural(S.span, 'day')); cal.style.marginTop = '1.1rem';
+    const cw = calendar(); cal.appendChild(cw);
+    const lg = el('div', 'legend'); lg.innerHTML = '<span><i style="background:var(--gold)"></i>done</span><span><i style="background:color-mix(in srgb,var(--nl-red) 38%,transparent)"></i>missed</span><span><i style="background:rgba(255,255,255,.09)"></i>to come</span><span><i style="background:transparent;outline:2px solid var(--cream)"></i>today</span><span><i style="background:var(--nl-blue)"></i>Netherlands</span>';
+    cal.appendChild(lg); root.appendChild(cal);
 
-    // milestones
+    // milestones are streak lengths, ending at "every single day" of the period
+    const marks = [7, 14, 30, 60, 100, 150, 200].filter(n => n < S.span).concat(S.span);
+    const bottom = el('div', 'grid bottom' + (tristan && S.channels ? '' : ' solo'));
     const m = card('Milestones'); const row = el('div', 'miles');
-    MILES.forEach(([n, l]) => { const d = el('div', 'mile' + (S.best >= n ? ' got' : '')); d.append(el('b', '', String(n)), el('span', '', S.best >= n ? l + ' ✓' : l)); row.appendChild(d); });
-    m.appendChild(row); root.appendChild(m);
-
-    // Tristan's notification status
+    marks.forEach(n => row.appendChild(el('div', 'mile' + (S.best >= n ? ' got' : ''), String(n))));
+    m.appendChild(row); bottom.appendChild(m);
     if(tristan && S.channels){
       const n = card('Nag channels');
-      [['📱 Phone notifications', S.channels.push], ['✉️ Email', S.channels.email]].forEach(([l, on]) => { const r = el('div', 'chan'); r.append(el('span', '', l), el('span', 'pill ' + (on ? 'on' : 'off'), on ? 'connected' : 'not set up')); n.appendChild(r); });
+      [['📱 Phone', S.channels.push], ['✉️ Email', S.channels.email]].forEach(([l, on]) => { const r = el('div', 'chan'); r.append(el('span', '', l), el('span', 'pill ' + (on ? 'on' : 'off'), on ? 'connected' : 'not set up')); n.appendChild(r); });
       if(S.channels.push || S.channels.email){ const t = el('button', 'link-btn', 'Send myself a test nag'); t.type = 'button'; t.disabled = busy; t.onclick = testNag; n.appendChild(t); }
-      else n.appendChild(el('p', 'fine', 'Until one is connected, Ann’s nags only show up on this page.'));
-      root.appendChild(n);
+      bottom.appendChild(n);
     }
+    root.appendChild(bottom);
+
     app.replaceChildren(root);
-    const hw = app.querySelector('.heat-wrap'); if(hw) hw.scrollLeft = hw.scrollWidth;   // newest weeks in view on small screens
+    // small screens scroll sideways: keep today in view
+    const w = app.querySelector('.cal-wrap'); if(w && w._today && w.scrollWidth > w.clientWidth) w.scrollLeft = w._today.offsetLeft - w.clientWidth / 2;
     updateNagBtn();
   }
 
-  // nag button: live cooldown countdown
   function updateNagBtn(){
     const b = document.getElementById('nag-btn'); if(!b) return;
-    const w = S.nagWait, can = !busy && w <= 0 && S.nagsLeft > 0;
-    b.disabled = !can;
-    b.textContent = busy ? 'Nagging…' : S.nagsLeft <= 0 ? 'Enough nagging for today' : w > 0 ? 'Nag again in ' + Math.floor(w / 60) + ':' + String(w % 60).padStart(2, '0') : '😈 Nag him';
+    const w = S.nagWait, can = !busy && w <= 0 && S.nagsLeft > 0; b.disabled = !can;
+    b.textContent = busy ? 'Nagging…' : S.nagsLeft <= 0 ? 'No nags left today' : w > 0 ? 'Nag again in ' + Math.floor(w / 60) + ':' + String(w % 60).padStart(2, '0') : '😈 Nag him';
   }
-  clearInterval(tick); tick = setInterval(() => { if(S && S.nagWait > 0){ S.nagWait--; updateNagBtn(); } }, 1000);
-
-  // keep it fresh so Ann sees a tick (and Tristan sees a nag) without refreshing
-  setInterval(() => { if(!document.hidden && !busy) load(); }, 60000);
+  setInterval(() => { if(S && S.nagWait > 0){ S.nagWait--; updateNagBtn(); } }, 1000);
+  setInterval(() => { if(!document.hidden && !busy) load(); }, 60000);   // Ann sees a tick, Tristan sees a nag, without refreshing
   document.addEventListener('visibilitychange', () => { if(!document.hidden && !busy) load(); });
   load();
 })();
