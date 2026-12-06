@@ -153,179 +153,32 @@ function playEggHatch(callback){
 
 
 // ---------- BADGE CLUES ----------
-// The "give me a badge clue" button opens a clue board (its own popup, styled below) with every badge in one of three groups:
-//   still hidden  - a riddle that never names the badge, plus a "stronger clue" the reader can tap (that badge's own hint: text in BADGES)
-//   keep going    - earned, with something left to chase: what to do next, and a progress bar when there is a number to count
-//   finished      - earned and nothing left to chase
-// One entry per badge, keyed by badge id. Add an entry whenever a badge is added (a badge with no entry still gets a generic card).
-//   clue            = the riddle while the badge is hidden
-//   nudge(lv)       = what to chase for the NEXT level once earned. Return null when there is nothing left to chase
-//   progress(lv)    = { have, need, label } for the bar toward the next level. Leave it out when there is nothing to count
+// a nudge for every badge she hasn't earned yet (shown as "?", never the badge name), plus one for the next level of any she has.
+// returns a clue string, or null when there is nothing more to chase. Add a line here whenever a badge is added.
 const BADGE_CLUES = {
-  secrets: {
-    clue: 'Empty a page of every last hiding place.',
-    nudge: lv => lv < Object.keys(PageEggs.PAGES).length ? 'Another page has just as much tucked away.' : null,
-    progress: () => ({ have: PageEggs.foundTotal(), need: PageEggs.grandTotal(), label: 'secrets found across the site' }) },
-  birthday26: {
-    clue: 'Unwrap everything from one very special celebration.',
-    nudge: () => null,
-    progress: () => ({ have: Array.from(getOpenedGifts()).filter(id => id >= 1 && id <= TOTAL_GIFTS).length, need: TOTAL_GIFTS, label: 'gifts opened' }) },
-  signed: {
-    clue: 'Your word, put down properly, with ink.',
-    nudge: () => null },
-  habit: {
-    clue: 'Turn up so often it becomes a routine.',
-    nudge: lv => BDG_STREAK_STEPS[lv] ? 'Make that routine last far longer.' : null,
-    progress: lv => ({ have: bdgBestStreak(), need: BDG_STREAK_STEPS[lv], label: 'days in a row (your best so far)' }) },
-  penpal: {
-    clue: 'Come back whenever the calendar turns over, and keep doing it.',
-    nudge: lv => BDG_LEDGER_STEPS[lv] ? 'Keep coming back as the months pile up.' : null,
-    progress: lv => ({ have: bdgArr(BK.ledger).length, need: BDG_LEDGER_STEPS[lv], label: 'months stamped' }) },
-  stickers: {
-    clue: 'Drop by regularly and a certain board slowly fills.',
-    nudge: lv => bdgCorkSteps()[lv] ? 'There is still room on that board.' : null,
-    progress: lv => ({ have: bdgArr(BK.cork).length, need: bdgCorkSteps()[lv], label: 'weeks of stickers' }) },
-  cartographer: {
-    clue: 'Find every corner of this place.',
-    nudge: lv => CARTO_STEPS[lv] ? 'When something new is built, go and find it.' : null,
-    progress: lv => ({ have: cartoUnlocked(), need: CARTO_STEPS[lv], label: 'pages unlocked' }) },
-  friendiversary: {
-    clue: 'There is one date each year that is worth turning up for.',
-    nudge: () => 'Same date, next year.' },
-  candles: {
-    clue: 'Two particular days, both worth showing up for.',
-    nudge: () => 'Both of those days again, next year.' },
-  frontrow: {
-    clue: 'Be a very good audience for a very particular show.',
-    nudge: () => null },
-  showcase: {
-    clue: 'Replay one big night and tick off everything it dares you to do.',
-    nudge: lv => SHOWCASE_STEPS[lv] ? 'The replay still has goals you have not hit.' : null,
-    progress: lv => ({ have: bdgShowcaseGoals(), need: SHOWCASE_STEPS[lv], label: 'showcase goals' }) },
-  bestle: {
-    clue: 'A new word turns up every Monday. Guess it.',
-    nudge: lv => BESTLE_STEPS[lv] ? (bdgBestleNext(lv) ? 'Still needed: ' + bdgBestleNext(lv) + '.' : 'Keep solving, and solve it in fewer guesses.') : null,
-    progress: lv => ({ have: bdgBestleWins().length, need: (BESTLE_STEPS[lv] || {}).solves, label: 'words solved' }) }
+  secrets:       lv => lv < 1 ? 'Empty a page of every last hiding place.' : (lv < Object.keys(PageEggs.PAGES).length ? 'Another page has just as much tucked away.' : null),
+  birthday26:    lv => lv < 1 ? 'Unwrap everything from one very special celebration.' : null,
+  signed:        lv => lv < 1 ? 'Your word, put down properly, with ink.' : null,
+  habit:         lv => lv < 1 ? 'Turn up so often it becomes a routine.' : (lv < BDG_STREAK_STEPS.length ? 'Make that routine last far longer.' : null),
+  penpal:        lv => lv < 1 ? 'Come back whenever the calendar turns over, and keep doing it.' : (lv < BDG_LEDGER_STEPS.length ? 'Keep coming back as the months pile up.' : null),
+  stickers:      lv => lv < 1 ? 'Drop by regularly and a certain board slowly fills.' : (lv < bdgCorkSteps().length ? 'There is still room on that board.' : null),
+  cartographer:  lv => lv < 1 ? 'Find every corner of this place.' : 'When something new is built, go and find it.',
+  friendiversary:lv => lv < 1 ? 'There is one date each year that is worth turning up for.' : 'Same date, next year.',
+  candles:       lv => lv < 1 ? 'Two particular days, both worth showing up for.' : 'Both of those days again, next year.',
+  sinterklaas:   lv => lv < 1 ? 'Set out your shoe at the right time of year.' : null
 };
-
-function injectClueStyles(){
-  if(document.getElementById('clue-styles')) return;
-  const st = document.createElement('style'); st.id = 'clue-styles';
-  st.textContent = `
-#clue-modal{position:fixed;inset:0;z-index:5200;display:flex;align-items:center;justify-content:center;padding:1rem}
-.cl-back{position:absolute;inset:0;background:rgba(20,8,2,.8)}
-.cl-card{position:relative;width:min(560px,100%);max-height:90vh;overflow-y:auto;overscroll-behavior:contain;background:var(--paper);border:1px solid var(--tan);box-shadow:8px 8px 0 var(--brown);padding:2rem 1.5rem 1.4rem;animation:clIn .3s ease both}
-@keyframes clIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.cl-x{position:absolute;top:.6rem;right:.6rem;width:34px;height:34px;border:0;border-radius:50%;background:var(--deep);color:var(--cream);font-size:1.3rem;line-height:1;cursor:pointer;z-index:2}
-.cl-x:hover{background:var(--brown)}
-.cl-x:focus-visible,.cl-more:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.cl-title{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:1.7rem;color:var(--rose);margin:0 2rem .2rem 0}
-.cl-sum{font-family:'Caveat',cursive;font-size:1.35rem;color:var(--brown);margin:0 0 .6rem}
-.cl-bar,.cl-prog-bar{height:8px;background:var(--warm);border:1px solid var(--tan)}
-.cl-bar i,.cl-prog-bar i{display:block;height:100%;background:var(--sage-dark)}
-.cl-bar{margin-bottom:1.1rem}
-.cl-h{font-family:'Caveat',cursive;font-size:1.45rem;color:var(--rose-dark);margin:1.2rem 0 .4rem;display:flex;align-items:center;gap:.5rem;border-bottom:1px dashed var(--tan)}
-.cl-h b{font-family:'EB Garamond',serif;font-size:.95rem;background:var(--warm);border:1px solid var(--tan);color:var(--deep);padding:0 .5rem}
-.cl-item{display:flex;gap:.9rem;align-items:flex-start;padding:.75rem 0;border-bottom:1px solid var(--warm)}
-.cl-item:last-child{border-bottom:0}
-.cl-ico{flex:0 0 48px;width:48px;height:48px;display:grid;place-items:center}
-.cl-q{width:46px;height:46px;border-radius:50%;border:2px dashed var(--tan);color:var(--tan);font-family:'Playfair Display',serif;font-size:1.6rem;display:grid;place-items:center}
-.cl-g{width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);background:var(--warm);font-size:1.4rem;display:grid;place-items:center}
-.cl-body{flex:1;min-width:0}
-.cl-name{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--deep);line-height:1.25}
-.cl-name small{font-family:'Caveat',cursive;font-weight:400;font-size:1.15rem;color:var(--rose-dark);margin-left:.4rem}
-.cl-text{font-family:'EB Garamond',serif;font-size:1.1rem;font-style:italic;line-height:1.5;color:var(--brown);margin:.15rem 0 0}
-.cl-strong{font-family:'EB Garamond',serif;font-size:1.05rem;line-height:1.5;color:var(--deep);background:var(--warm);border-left:3px solid var(--gold);padding:.35rem .7rem;margin:.5rem 0 0}
-.cl-riddle{font-size:1.15rem;color:var(--deep);margin-top:0}
-.cl-more{font-family:'Caveat',cursive;font-size:1.2rem;color:var(--rose-dark);background:none;border:0;padding:.2rem 0;margin-top:.2rem;cursor:pointer;text-decoration:underline dotted}
-.cl-prog-bar{margin-top:.5rem}
-.cl-prog-txt{font-family:'Caveat',cursive;font-size:1.15rem;color:var(--brown);margin-top:.1rem}
-.cl-done .cl-name{font-size:1rem}
-.cl-done .cl-ico{flex-basis:40px;width:40px;height:40px}
-.cl-sig{display:block;font-family:'Caveat',cursive;font-size:1.5rem;font-weight:700;color:var(--rose);margin-top:1.1rem}
-@media (prefers-reduced-motion:reduce){.cl-card{animation:none}}`;
-  document.head.appendChild(st);
-}
-
 function showBadgeClues(){
-  injectClueStyles();
-  const cap = t => t ? t.charAt(0).toUpperCase() + t.slice(1) + (/[.!?]$/.test(t) ? '' : '.') : '';
-  const info = BADGES.map(bd => {
-    const lv = badgeLevel(bd), c = BADGE_CLUES[bd.id] || {};
-    const nudge = lv < 1 ? null : (c.nudge ? c.nudge(lv) : (bd.next ? bd.next(lv) : null));
-    let prog = null;
-    if(lv >= 1 && nudge && c.progress){ try{ prog = c.progress(lv); }catch(e){ prog = null; } }
-    if(prog && !(prog.need > 0)) prog = null;
-    return { bd, lv, c, nudge, prog };
+  let html = '', n = 0;
+  BADGES.forEach(bd => {
+    const f = BADGE_CLUES[bd.id]; if(!f) return;
+    const lv = badgeLevel(bd), clue = f(lv);
+    if(!clue) return;
+    n++;
+    const mark = lv < 1 ? '?' : bd.glyph + ' <small>next level</small>';
+    html += '<div style="text-align:left;margin:.6rem 0;line-height:1.5"><b style="color:var(--rose,#b86858);margin-right:.4rem">' + mark + '</b><i>' + clue + '</i></div>';
   });
-  const hidden = info.filter(i => i.lv < 1), active = info.filter(i => i.lv >= 1 && i.nudge), finished = info.filter(i => i.lv >= 1 && !i.nudge);
-  const found = info.length - hidden.length;
-
-  const prev = document.activeElement;
-  const old = document.getElementById('clue-modal'); if(old) old.remove();
-  const root = bdgEl('div'); root.id = 'clue-modal';
-  root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-labelledby', 'cl-title');
-  const back = bdgEl('div', 'cl-back'), card = bdgEl('div', 'cl-card');
-  const x = bdgEl('button', 'cl-x', '\u00d7'); x.type = 'button'; x.setAttribute('aria-label', 'Close');
-  const title = bdgEl('h2', 'cl-title', 'Badge clues'); title.id = 'cl-title';
-  const sum = bdgEl('p', 'cl-sum', found + ' of ' + info.length + ' badges found' + (finished.length ? ' \u00b7 ' + finished.length + ' finished' : ''));
-  const bar = bdgEl('div', 'cl-bar'), fill = document.createElement('i'); fill.style.width = Math.round(found / Math.max(info.length, 1) * 100) + '%'; bar.appendChild(fill);
-  card.append(x, title, sum, bar);
-
-  const heading = (t, n) => { const h = bdgEl('div', 'cl-h', t); h.appendChild(bdgEl('b', null, n)); return h; };
-  const medal = (bd, lv, size) => {
-    const ico = bdgEl('div', 'cl-ico');
-    if(bd.ladder) ico.appendChild(skMedal(bd, lv, size)); else ico.appendChild(bdgEl('div', 'cl-g', bd.glyph));
-    return ico;
-  };
-  const nameOf = (bd, lv) => { const n = bdgEl('div', 'cl-name', badgeTitle(bd, lv)); if(bd.ladder) n.appendChild(bdgEl('small', null, 'prestige ' + skRoman(lv) + ' \u00b7 ' + skLook(lv).metal.toLowerCase())); return n; };
-
-  if(hidden.length){
-    card.appendChild(heading('Still hidden', hidden.length));
-    hidden.forEach(({ bd, c }) => {
-      const item = bdgEl('div', 'cl-item'), body = bdgEl('div', 'cl-body');
-      item.appendChild(bdgEl('div', 'cl-ico')).appendChild(bdgEl('div', 'cl-q', '?'));
-      body.append(bdgEl('p', 'cl-text cl-riddle', c.clue || 'Something here is still waiting to be found.'));
-      if(bd.hint){
-        const more = bdgEl('button', 'cl-more', 'give me a stronger clue'); more.type = 'button'; more.setAttribute('aria-expanded', 'false');
-        const strong = bdgEl('p', 'cl-strong', cap(bd.hint)); strong.hidden = true;
-        more.onclick = () => { strong.hidden = !strong.hidden; more.setAttribute('aria-expanded', String(!strong.hidden)); more.textContent = strong.hidden ? 'give me a stronger clue' : 'hide the stronger clue'; };
-        body.append(more, strong);
-      }
-      item.appendChild(body); card.appendChild(item);
-    });
-  }
-  if(active.length){
-    card.appendChild(heading('Keep going', active.length));
-    active.forEach(({ bd, lv, nudge, prog }) => {
-      const item = bdgEl('div', 'cl-item'), body = bdgEl('div', 'cl-body');
-      body.append(nameOf(bd, lv), bdgEl('p', 'cl-text', nudge));
-      if(prog){
-        const have = Math.min(prog.have, prog.need), b = bdgEl('div', 'cl-prog-bar'), f = document.createElement('i');
-        f.style.width = Math.round(have / prog.need * 100) + '%'; b.appendChild(f);
-        body.append(b, bdgEl('div', 'cl-prog-txt', have + ' / ' + prog.need + ' ' + prog.label));
-      }
-      item.append(medal(bd, lv, 46), body); card.appendChild(item);
-    });
-  }
-  if(finished.length){
-    card.appendChild(heading('Finished', finished.length));
-    finished.forEach(({ bd, lv }) => {
-      const item = bdgEl('div', 'cl-item cl-done'), body = bdgEl('div', 'cl-body');
-      body.append(nameOf(bd, lv), bdgEl('p', 'cl-text', bd.ladder ? 'Every level, done.' : 'Earned.'));
-      item.append(medal(bd, lv, 38), body); card.appendChild(item);
-    });
-  }
-  if(!hidden.length && !active.length) card.appendChild(bdgEl('p', 'cl-text', 'Every badge, every level, for now. More will turn up as the site grows.'));
-  card.appendChild(bdgEl('span', 'cl-sig', 'Bestie Tristan'));
-  root.append(back, card); document.body.appendChild(root);
-
-  const prevOverflow = document.body.style.overflow; document.body.style.overflow = 'hidden';
-  const close = () => { document.removeEventListener('keydown', onKey); root.remove(); document.body.style.overflow = prevOverflow; if(prev && prev.focus) prev.focus(); };
-  const onKey = e => { if(e.key === 'Escape') close(); };
-  document.addEventListener('keydown', onKey);
-  x.onclick = close; back.onclick = close;
-  x.focus();
+  if(!n) html = '<p>Every badge, every level, for now. More will turn up as the site grows.</p>';
+  showModal(n ? 'A clue for each badge' : 'Nothing left to chase', html, 'Bestie Tristan');
 }
 
 // ---------- BADGES ----------
@@ -354,53 +207,15 @@ const BK = {
   cork:        'ann_weekly_corkboard_v1',  // [{ week, glyph, ... }]
   special:     'ann_special_visits_v1',    // { met:[years], ann:[years], tristan:[years] } - years she visited on that day
   carto:       'ann_cartographer_v1',      // { level, covered:[page keys] }
+  sint:        'ann_sinterklaas_v1',       // [years] she visited between 5 Dec 00:00 and 7 Dec 20:00 GMT (written by js/nav.js, so any page counts)
   celebrated:  'ann_badges_celebrated_v1', // { badgeId: level that has already been celebrated }
   animVer:     'ann_badges_animver_v1',    // { badgeId: animVersion she has already been shown } (see animVersion on BADGES)
-  bestle:      'ann_bestle_results_v1',    // { weeks:{ weekNumber:{ won, guesses, at } } } - written by bestle.html when a week's word is finished
   annBday:     '08-05',                    // MM-DD  Ann's birthday
   tristanBday: '06-27',                    // MM-DD  Tristan's birthday
 };
 const BDG_STREAK_STEPS = [7, 30, 100];       // days in a row  -> levels 1, 2, 3
 const BDG_LEDGER_STEPS = [6, 12, 24];        // months stamped -> levels 1, 2, 3
 const bdgCorkSteps = () => [10, CORK_STICKERS.length, 52];   // weekly stickers (middle one = the full set)
-
-// ---- Bestle: one word a week, so the numbers are small. Each prestige is a set of targets that must ALL be met:
-//   solves = weekly words solved in total (any number of guesses)
-//   within = { guesses: count } -> that many of those solves took that many guesses OR FEWER (a 3-guess solve also counts for 4)
-// Targets only ever grow, results are never deleted, so a level can never be lost. To add a prestige, append a step here
-// (and a title to the badge's ladder + a line to its info). Roughly: week 1, a month, two months, four months, half a year, nine months.
-const BESTLE_STEPS = [
-  { solves: 1 },
-  { solves: 4 },
-  { solves: 8,  within: { 4: 3 } },
-  { solves: 15, within: { 4: 8,  3: 3 } },
-  { solves: 26, within: { 4: 14, 3: 6 } },
-  { solves: 40, within: { 4: 24, 3: 12 } }
-];
-// every solved week's guess count, from the results bestle.html saves
-function bdgBestleWins(){
-  const d = bdgJSON(BK.bestle, {}), w = d && d.weeks && typeof d.weeks === 'object' ? d.weeks : {};
-  return Object.keys(w).map(k => w[k]).filter(r => r && r.won && r.guesses > 0).map(r => r.guesses);
-}
-const bdgBestleCount = (wins, g) => wins.filter(x => x <= g).length;
-const bdgBestleMet = (step, wins) => wins.length >= step.solves && Object.keys(step.within || {}).every(g => bdgBestleCount(wins, +g) >= step.within[g]);
-function bdgBestleLevel(){
-  const wins = bdgBestleWins();
-  let lv = 0;
-  while(lv < BESTLE_STEPS.length && bdgBestleMet(BESTLE_STEPS[lv], wins)) lv++;
-  return lv;
-}
-// what is still missing for the next prestige, e.g. "3 more solves, and 2 more in 4 guesses or fewer"
-function bdgBestleNext(lv){
-  const step = BESTLE_STEPS[lv]; if(!step) return null;
-  const wins = bdgBestleWins(), parts = [];
-  if(wins.length < step.solves){ const n = step.solves - wins.length; parts.push(n + ' more solve' + (n === 1 ? '' : 's')); }
-  Object.keys(step.within || {}).forEach(g => {
-    const n = step.within[g] - bdgBestleCount(wins, +g);
-    if(n > 0) parts.push(n + ' more in ' + g + ' guesses or fewer');
-  });
-  return parts.length ? (parts.length > 1 ? parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1] : parts[0]) : null;
-}
 
 const bdgEl = (tag, cls, text) => {
   const e = document.createElement(tag);
@@ -536,14 +351,6 @@ const SECRET_TIERS = {
     anim(o, next){
       if(window.LeafLegendReel) return LeafLegendReel.play(o, next, { banner:'ALL FIVE FOUND' });
       lgxGrandFinale(o); setTimeout(next, 6800);
-    }
-  },
-  // the Our Journey page: sixteen moments replayed on a timeline (js/journey_reel.js), then the 3+ Years stamp
-  journey: {
-    info: 'Every secret on the Our Journey page: a nest, a first hello, a very long call, a very slow bus, a tree with a dishrack drainer under it, a made-up business and a train that has not reached its destination. Sixteen moments, found along a timeline that started in 2022.<br><br>There is no last one. That is the whole point.',
-    anim(o, next){
-      if(window.JourneyReel && !matchMedia('(prefers-reduced-motion: reduce)').matches) return JourneyReel.play(o, next);
-      launchConfetti(); launchHeartBurst(); setTimeout(next, 2200);          // journey_reel.js didn't load: a small celebration instead
     }
   },
   // a wall of reasons flips over, flies into a heart, beats three times, then bursts
@@ -890,7 +697,7 @@ const BADGES = [
     } },
 
   // ---- Two Candles: visiting on BOTH birthdays in the same year (one level per year) ----
-  { id:'candles', name:'Two Candles', glyph:'🎂', animVersion:4, celebrateOnVisit:true,
+  { id:'candles', name:'Two Candles', glyph:'🎂', animVersion:2, celebrateOnVisit:true,
     ladder:['Two Candles', 'Double Wish', 'Birthday Tradition', 'Never Missed One', 'Every Candle', 'Lifelong Guest'],
     hint:'some days are worth showing up for',
     level: () => bdgBothBirthdayYears().length,
@@ -898,86 +705,27 @@ const BADGES = [
     info: lv => lv > 1
       ? 'That is ' + lv + ' years you have turned up for both birthdays. I do not take a single one of them for granted.'
       : 'Your birthday and mine, both in the same year, and you came by for each one. Two candles, one very happy me.<br><br>Thank you for showing up for both.',
-    // the rarest one, so the slowest and quietest: the room goes dark, his candle is lit, one dot per day of waiting
-    // trails across to hers, hers is lit, both flare and sparks rise, and a pill per year she has made both days appears
+    // two candles get lit, one after the other
     play(done, lv){
       const o = dimOverlay();
-      // the long version: a year of dots, a candle pair per year she made both days, a note (js/candles_reel.js, with music; Escape or the skip button ends it).
-      // If it didn't load, or she prefers reduced motion, the shorter version below plays instead.
-      if(window.CandlesReel && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-        return CandlesReel.play(o, () => skReveal(o, 'candles', lv, done), { lv, years: bdgBothBirthdayYears(), tristan: BK.tristanBday, ann: BK.annBday });
-      }
-      setTimeout(() => { o.style.background = 'rgba(10,4,2,.9)'; }, 60);   // darker and hushed, unlike the other badges
-      const wrap = bdgEl('div');
-      wrap.style.cssText = 'position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem;pointer-events:none;padding:1rem;transition:opacity .6s';
-      const caption = bdgEl('div');
-      caption.style.cssText = 'min-height:2.4rem;font-family:var(--font-hand);font-size:clamp(1.5rem,5.5vw,2rem);color:var(--cream);text-align:center;opacity:0;transition:opacity .45s';
-      const longDay = md => new Date(2001, parseInt(md.slice(0, 2), 10) - 1, parseInt(md.slice(3), 10)).toLocaleDateString('en-GB', { day:'numeric', month:'long' });
-      const say = t => { caption.style.opacity = 0; setTimeout(() => { caption.textContent = t; caption.style.opacity = 1; }, 380); };
-
-      // the two candles (reusing the .tc- look) with a trail of one dot per day between the two birthdays
-      const dayOf = md => Date.UTC(2001, parseInt(md.slice(0, 2), 10) - 1, parseInt(md.slice(3), 10));
-      const gap = Math.max(2, Math.round(Math.abs(dayOf(BK.annBday) - dayOf(BK.tristanBday)) / 864e5));
       const stage = bdgEl('div', 'tc-stage');
-      stage.style.cssText = 'width:min(560px,94vw);justify-content:space-between;gap:0;padding-top:3.2rem' + (innerWidth >= 800 ? ';transform:scale(1.25);transform-origin:50% 100%;margin-top:2rem' : '');
       stage.appendChild(bdgEl('div', 'tc-glow'));
-      const make = (md, color, who) => {
-        const one = bdgEl('div', 'tc-one'), c = bdgEl('div', 'tc-candle');
-        c.style.setProperty('--cc', color); c.appendChild(bdgEl('div', 'tc-flame'));
-        const d = bdgEl('div', 'tc-date', who + '\n' + bdgDayLabel(md)); d.style.cssText = 'white-space:pre-line;text-align:center;line-height:1.15';
-        one.append(c, d); return one;
-      };
-      const mine = make(BK.tristanBday, '#c97a68', 'mine'), yours = make(BK.annBday, '#e8b95a', 'yours');
-      const trail = bdgEl('div');
-      trail.style.cssText = 'flex:1;display:flex;justify-content:space-between;align-items:center;align-self:flex-end;margin:0 .6rem calc(2.4rem + 38px)';
-      const dots = Array.from({ length: gap }, () => {
-        const d = bdgEl('span');
-        d.style.cssText = 'flex:none;width:3px;height:3px;border-radius:50%;background:var(--gold-light);opacity:.15';
-        trail.appendChild(d); return d;
+      const ones = [[BK.tristanBday, '#c97a68'], [BK.annBday, '#e8b95a']].map(([md, color]) => {
+        const one = bdgEl('div', 'tc-one');
+        const c = bdgEl('div', 'tc-candle');
+        c.style.setProperty('--cc', color);
+        c.appendChild(bdgEl('div', 'tc-flame'));
+        one.append(c, bdgEl('div', 'tc-date', bdgDayLabel(md)));
+        stage.appendChild(one);
+        return one;
       });
-      stage.append(mine, trail, yours);
-
-      // a pill (two little flames + the year) for every year she has made both days
-      const years = bdgBothBirthdayYears().slice().sort((x, y) => x - y);
-      const list = years.length ? years : [new Date().getFullYear()];
-      const row = bdgEl('div');
-      row.style.cssText = 'display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;max-width:min(460px,92vw);min-height:2rem';
-      const pills = list.map((yr, i) => {
-        const p = bdgEl('div');
-        p.style.cssText = 'display:flex;align-items:center;gap:.4rem;padding:.2rem .75rem;border:1px solid var(--gold);border-radius:999px;color:var(--cream);font-family:var(--font-display);font-size:1.05rem;opacity:0' + (i === list.length - 1 ? ';box-shadow:0 0 14px rgba(255,190,80,.45)' : '');
-        for(let k = 0; k < 2; k++){
-          const f = bdgEl('span');
-          f.style.cssText = 'width:7px;height:11px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(ellipse at 50% 72%,#fff3b0,#ffb23e);box-shadow:0 0 6px rgba(255,170,60,.8)';
-          p.appendChild(f);
-        }
-        p.appendChild(bdgEl('span', null, String(yr))); row.appendChild(p); return p;
-      });
-      wrap.append(caption, stage, row); o.appendChild(wrap);
-
-      const at = (ms, fn) => setTimeout(fn, ms);
-      at(900,  () => { mine.classList.add('lit'); say(longDay(BK.tristanBday) + '. You turned up.'); });
-      at(2700, () => say(gap + ' days later\u2026'));
-      dots.forEach((d, i) => at(3000 + i * 42, () => d.animate([{ opacity:.15, transform:'scale(1)' }, { opacity:1, transform:'scale(1.9)' }, { opacity:1, transform:'scale(1)' }], { duration:320, fill:'forwards' })));
-      const lit2 = 3000 + gap * 42 + 200;
-      at(lit2,       () => { yours.classList.add('lit'); stage.classList.add('glow'); say(longDay(BK.annBday) + '. You turned up again.'); });
-      at(lit2 + 1500, () => {                           // both flames flare, sparks rise from them
-        stage.classList.add('flare');
-        wrap.querySelectorAll('.tc-flame').forEach(fl => {
-          const r = fl.getBoundingClientRect();
-          for(let k = 0; k < 14; k++){
-            const sp = bdgEl('span');
-            sp.style.cssText = 'position:absolute;width:4px;height:4px;border-radius:50%;background:#ffd27a;box-shadow:0 0 8px 2px rgba(255,190,80,.8);left:' + (r.left + r.width / 2) + 'px;top:' + (r.top + r.height / 2) + 'px';
-            wrap.appendChild(sp);
-            const dx = (Math.random() - 0.5) * 120, dy = 90 + Math.random() * 170, dur = 1400 + Math.random() * 1400;
-            sp.animate([{ transform:'translate(0,0)', opacity:1 }, { transform:'translate(' + dx + 'px,' + (-dy) + 'px)', opacity:0 }], { duration:dur, delay:k * 60, easing:'ease-out', fill:'forwards' }).onfinish = () => sp.remove();
-          }
-        });
-      });
-      at(lit2 + 2300, () => say(lv > 1 ? 'Both birthdays, ' + lv + ' years now.' : 'Both birthdays. That never happens by accident.'));
-      pills.forEach((p, i) => at(lit2 + 2800 + i * 160, () => p.animate([{ opacity:0, transform:'translateY(10px)' }, { opacity:1, transform:'none' }], { duration:450, fill:'forwards' })));
-      const end = lit2 + 2800 + list.length * 160 + 1800;
-      at(end, () => { wrap.style.opacity = 0; });
-      bdgPrestige(o, 'candles', lv, end + 500, done);
+      o.appendChild(stage);
+      setTimeout(() => ones[0].classList.add('lit'), 700);
+      setTimeout(() => ones[1].classList.add('lit'), 1500);
+      setTimeout(() => stage.classList.add('glow'), 1700);
+      setTimeout(() => stage.classList.add('flare'), 2500);
+      setTimeout(() => stage.classList.add('out'), 3000);
+      bdgPrestige(o, 'candles', lv, 3200, done);
     } },
   // ---- Front Row: sat through the whole showcase replay, no skipping (earned on the showcase page) ----
   { id:'frontrow', name:'Front Row', glyph:'🎟️', animVersion:2, celebrateOnVisit:true,
@@ -1053,94 +801,33 @@ const BADGES = [
       } else bdgPrestige(o, 'showcase', lv, 3500, done);
     } },
 
-  // ---- Bestle: the weekly word game. Solve it (and solve it faster) to prestige. Results come from bestle.html ----
-  { id:'bestle', name:'Bestle Beginner', glyph:'\uD83D\uDD24', celebrateOnVisit:true,
-    ladder:['Bestle Beginner', 'Wordsmith', 'Word Wizard', 'Lexicon Legend', 'Dictionary Defier', 'Celestial Linguist'],
-    hint:'solve the weekly Bestle',
-    level: () => bdgBestleLevel(),
-    next: lv => bdgBestleNext(lv),
-    info: lv => [
-      'Your very first Bestle, solved. One word down, and a whole pile of our in-jokes still waiting for you.',
-      'Four words solved. That is a whole month of Mondays, and you keep turning up to guess.',
-      'Eight words solved, three of them in four guesses or fewer. You are suspiciously good at this.',
-      'Fifteen solved, eight in four guesses or fewer, three in three or fewer. You are reading my mind and I am not sure I like it.',
-      'Twenty-six words. Half a year of Mondays, fourteen of them in four guesses or fewer and six in three or fewer.<br><br>The dictionary is scared of you.',
-      'Forty words solved, twenty-four in four guesses or fewer, twelve in three or fewer.<br><br>There is nothing left to teach you. Celestial, obviously.'
-    ][Math.min(lv, 6) - 1],
-    // a real Wordle board plays out - LISTEN, then BESTLE (scored with the game's own rules) - the winning row bounces,
-    // then a guess-distribution chart of her actual solves slides in beneath it, and the medal rises
-    play(done, lv){
+  // ---- Sinterklaas: opened the site between 5 Dec 00:00 and 7 Dec 20:00 GMT (the window itself is in js/nav.js) ----
+  { id:'sinterklaas', name:'Sinterklaas', glyph:'👞', celebrateOnVisit:true,
+    hint:'be here when Sinterklaas comes by',
+    earned: () => bdgArr(BK.sint).length > 0,
+    info: () => { const y = bdgArr(BK.sint)[0]; return 'You were here for Sinterklaas' + (y ? ' ' + y : '') + '. Your shoe was out, the carrot was waiting for the horse, and he came by.<br><br>Fijne Sinterklaas, bestie Ann. Hopelijk heeft hij iets lekkers achtergelaten ♡'; },
+    // a shoe, a carrot for the horse, pepernoten raining down, then a present appears in the shoe
+    play(done){
       const o = dimOverlay();
-      const stage = bdgEl('div');
-      stage.style.cssText = 'position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.3rem;pointer-events:none;padding:1rem';
-
-      const ANSWER = 'BESTLE', GUESSES = ['LISTEN', 'BESTLE'];
-      const COLOURS = { ok:'var(--sage-dark)', near:'var(--gold)', miss:'var(--brown)' };
-      const scoreGuess = g => {
-        const res = Array(g.length).fill('miss'), left = {};
-        for(let i = 0; i < g.length; i++){ if(g[i] === ANSWER[i]) res[i] = 'ok'; else left[ANSWER[i]] = (left[ANSWER[i]] || 0) + 1; }
-        for(let i = 0; i < g.length; i++){ if(res[i] !== 'ok' && left[g[i]] > 0){ res[i] = 'near'; left[g[i]]--; } }
-        return res;
-      };
-      const board = bdgEl('div');
-      board.style.cssText = 'display:grid;gap:6px';
-      const rows = GUESSES.map(g => {
-        const r = bdgEl('div'); r.style.cssText = 'display:flex;gap:6px;justify-content:center';
-        const tiles = g.split('').map(() => {
-          const t = bdgEl('div');
-          t.style.cssText = 'width:clamp(40px,12vw,62px);aspect-ratio:1;display:grid;place-items:center;border:2px solid var(--tan);background:var(--paper);color:var(--deep);font-family:var(--font-display);font-weight:700;font-size:clamp(1.3rem,5.5vw,2rem)';
-          r.appendChild(t); return t;
-        });
-        board.appendChild(r); return tiles;
-      });
-
-      // her real results as a Wordle-style guess distribution
-      const wins = bdgBestleWins();
-      const dist = [1, 2, 3, 4, 5, 6].map(g => wins.filter(x => x === g).length);
-      const peak = Math.max(1, ...dist);
-      const panel = bdgEl('div');
-      panel.style.cssText = 'width:min(320px,86vw);background:var(--paper);border:1px solid var(--tan);box-shadow:5px 5px 0 var(--brown);padding:.8rem 1rem .9rem;opacity:0';
-      const head = bdgEl('div', null, wins.length + (wins.length === 1 ? ' word solved' : ' words solved'));
-      head.style.cssText = 'font-family:var(--font-display);font-style:italic;font-size:1.3rem;color:var(--deep);text-align:center';
-      const sub = bdgEl('div', null, 'how many guesses each one took');
-      sub.style.cssText = 'font-family:var(--font-hand);font-size:1.15rem;color:var(--brown);text-align:center;margin-bottom:.45rem';
-      panel.append(head, sub);
-      const bars = dist.map((n, i) => {
-        const line = bdgEl('div'); line.style.cssText = 'display:flex;align-items:center;gap:.5rem;margin:.2rem 0';
-        const lab = bdgEl('span', null, String(i + 1)); lab.style.cssText = 'width:1.1ch;font-size:.95rem;color:var(--brown)';
-        const bar = bdgEl('div', null, n ? String(n) : '');
-        bar.style.cssText = 'height:20px;display:flex;align-items:center;justify-content:flex-end;padding:0 .45rem;font-size:.85rem;font-weight:700;color:var(--paper);width:0;background:' + (n ? (i < 3 ? 'var(--gold)' : 'var(--sage-dark)') : 'var(--tan)');
-        line.append(lab, bar); panel.appendChild(line);
-        return { bar, w: n ? Math.max(14, Math.round(n / peak * 100)) + '%' : '7px' };
-      });
-      stage.append(board, panel); o.appendChild(stage);
-
-      const at = (ms, fn) => setTimeout(fn, ms);
-      const FLIP = 150;
-      GUESSES.forEach((g, r) => {
-        const t0 = 300 + r * 1550, res = scoreGuess(g), tiles = rows[r];
-        tiles.forEach((t, i) => at(t0 + i * 60, () => {     // type each letter in with a little pop
-          t.textContent = g[i]; t.style.borderColor = 'var(--brown)';
-          t.animate([{ transform:'scale(1.14)' }, { transform:'scale(1)' }], { duration:110 });
-        }));
-        tiles.forEach((t, i) => at(t0 + 610 + i * 110, () => {   // then flip each tile to its colour
-          const a = t.animate([{ transform:'rotateX(0)' }, { transform:'rotateX(90deg)' }], { duration:FLIP, fill:'forwards' });
-          a.onfinish = () => {
-            t.style.background = COLOURS[res[i]]; t.style.borderColor = COLOURS[res[i]]; t.style.color = 'var(--paper)';
-            t.animate([{ transform:'rotateX(90deg)' }, { transform:'rotateX(0)' }], { duration:FLIP, fill:'forwards' });
-          };
-        }));
-      });
-      at(3450, () => {                                      // the winning row bounces, Wordle style
-        rows[1].forEach((t, i) => setTimeout(() => t.animate([{ transform:'translateY(0)' }, { transform:'translateY(-16px)' }, { transform:'translateY(0)' }], { duration:420, easing:'ease-out' }), i * 80));
-        launchConfetti();
-      });
-      at(3900, () => {                                      // her real numbers
-        panel.animate([{ opacity:0, transform:'translateY(14px)' }, { opacity:1, transform:'none' }], { duration:450, fill:'forwards' });
-        bars.forEach(({ bar, w }, i) => setTimeout(() => bar.animate([{ width:'0' }, { width:w }], { duration:500, easing:'ease-out', fill:'forwards' }), 250 + i * 90));
-      });
-      at(5600, () => stage.animate([{ opacity:1 }, { opacity:0 }], { duration:400, fill:'forwards' }));
-      bdgPrestige(o, 'bestle', lv, 6000, done);
+      const stage = bdgEl('div', 'sn-stage');
+      for(let i = 0; i < 18; i++){
+        const n = bdgEl('span', 'sn-nut', i % 3 ? '🍪' : '🌰');
+        n.style.left = (Math.random() * 96) + '%';
+        n.style.setProperty('--sw', ((Math.random() - 0.5) * 80) + 'px');
+        n.style.setProperty('--t', (2.2 + Math.random() * 1.2) + 's');
+        n.style.setProperty('--d', (1.3 + Math.random() * 1.6) + 's');
+        stage.appendChild(n);
+      }
+      const row = bdgEl('div', 'sn-row');
+      const shoe = bdgEl('div', 'sn-shoe', '👞'), carrot = bdgEl('div', 'sn-carrot', '🥕'), gift = bdgEl('div', 'sn-gift', '🎁');
+      row.append(carrot, shoe, gift);
+      const cap = bdgEl('div', 'sn-cap', 'zet je schoen...');
+      stage.append(row, cap);
+      o.appendChild(stage);
+      setTimeout(() => carrot.classList.add('in'), 900);
+      setTimeout(() => { cap.textContent = 'hij is geweest!'; cap.classList.add('pop'); gift.classList.add('in'); launchConfetti(); }, 2500);
+      setTimeout(() => stage.classList.add('out'), 4000);
+      bdgMedal(o, '👞', 4200, done);
     } },
 
 ];
@@ -1478,56 +1165,106 @@ function initWeeklyCorkboard(){
 }
 
 // ---------- EVERYWHERE TO GO: every page in NAV as a postage stamp ----------
-const CAT_COLOR = { story:'#b86858', media:'#6f9466', fun:'#c8943a', bday26:'#8a6fa8', contract:'#7a5230' };
+const CAT_COLOR = { story:'#cf4a63', media:'#2f9c7a', fun:'#e39a14', bday26:'#8d5fd0', contract:'#a06a38', uni:'#a3283f', xmas26:'#1f8a54' };
+const FEATURED = ['xmas26'];   // EDIT ME: categories shown as a big card above the stamps (the thing that is "on" right now)
+const FEATURED_CTA = { xmas26:'Step into the cabin' };
 const GLYPH = {
   'our_journey.html':'🗺', 'us.html':'♡', 'reasons.html':'💌',
   'passport.html':'✈', 'postcard_gallery.html':'🏞', 'letters_archive.html':'✉',
-  'bestle.html':'🔤', 'christmas_2026.html':'🎄', 'christmas_2026_gifts.html':'🎁', 
-  'tier_list.html':'🏆', 'birthday_2026_showcase.html':'📺', 'birthday_2026.html':'🎈', 'birthday_2026_gifts.html':'🎁',
+  'tier_list.html':'🏆', 'birthday_2026_showcase.html':'🕰️', 'birthday_2026.html':'🎈', 'birthday_2026_gifts.html':'🎁',
   'birthday_2026_quiz.html':'❓', 'birthday_2026_thank_you.html':'💛', 'membership.html':'📜', 'contract.html':'✎'
 };
 function renderSheet(){
-  const sheet = $('sheet'), seen = getSeenPages();
+  const sheet = $('sheet'), seen = getSeenPages(), cats = getNavCategories();
   let n = 0, total = 0, open = 0, hiddenCount = 0;
   sheet.innerHTML = '';
+  const isNew = item => !!(seen && !seen.has(item.key));
+  const tilt = () => (((n++ * 37) % 7) - 3) * 0.7;
 
-  const stamp = (item, color, fallback) => {
-    const live = item && item.unlocked;
+  // one vivid postage stamp
+  const stamp = (item, cat, fallback) => {
+    const live = item && item.unlocked, color = CAT_COLOR[cat && cat.id] || '#c8943a';
     const el = document.createElement(live ? 'a' : 'div');
     el.className = 'pst' + (live ? '' : ' blank');
-    el.style.setProperty('--c', color);
-    el.style.setProperty('--t', (((n++ * 37) % 7) - 3) * 0.6 + 'deg');
-    el.innerHTML = '<div class="pst-in"><span class="pst-glyph"></span><span class="pst-label"></span></div>';
-    el.querySelector('.pst-glyph').textContent = live ? (GLYPH[item.key] || fallback) : '?';
+    el.style.setProperty('--c', color); el.style.setProperty('--t', tilt() + 'deg'); el.style.setProperty('--i', n);
+    if(cat) el.dataset.cat = cat.id;
+    el.innerHTML = '<span class="pst-body"><span class="pst-art"><span class="pst-cat"></span><span class="pst-glyph"></span><span class="pst-val">1st</span></span><span class="pst-label"></span></span>';
+    el.querySelector('.pst-glyph').textContent = live ? (GLYPH[item.key] || fallback || '✦') : '?';
     if(live){
+      el.querySelector('.pst-cat').textContent = cat.label;
       el.querySelector('.pst-label').textContent = item.label;
       el.href = item.href;
-      if(seen && !seen.has(item.key)){
-        const t = document.createElement('span'); t.className = 'tag'; t.textContent = 'new'; el.appendChild(t);
-      }
+      if(isNew(item)){ const t = document.createElement('span'); t.className = 'tag'; t.textContent = 'new'; el.appendChild(t); }
     } else {
-      el.querySelector('.pst-label').remove();
+      el.querySelector('.pst-cat').remove(); el.querySelector('.pst-val').remove(); el.querySelector('.pst-label').remove();
       el.setAttribute('aria-hidden', 'true');
     }
     return el;
   };
-  const row = (label, els) => {
-    const s = document.createElement('section');
-    s.innerHTML = '<div class="row-label"></div><div class="stamps"></div>';
-    s.querySelector('.row-label').textContent = label;
-    els.forEach(e => s.querySelector('.stamps').appendChild(e));
-    sheet.appendChild(s);
+
+  // the big "on right now" card
+  const feature = (item, cat) => {
+    const el = document.createElement('a'); el.className = 'feat'; el.href = item.href; el.dataset.cat = cat.id;
+    el.style.setProperty('--c', CAT_COLOR[cat.id] || '#c8943a');
+    el.innerHTML = '<span class="feat-art"><span class="feat-glyph"></span></span><span class="feat-txt"><span class="feat-kick"></span><span class="feat-name"></span></span><span class="feat-cta"></span>';
+    el.querySelector('.feat-glyph').textContent = cat.glyph || GLYPH[item.key] || '✦';
+    el.querySelector('.feat-kick').textContent = (isNew(item) ? 'new · ' : '') + (cat.blurb || 'out now');
+    el.querySelector('.feat-name').textContent = item.label;
+    el.querySelector('.feat-cta').textContent = (FEATURED_CTA[cat.id] || 'Open it') + ' →';
+    return el;
   };
 
-  getNavCategories().forEach(cat => {
+  const feats = [], list = [], chips = [];
+  cats.forEach(cat => {
     const o = cat.items.filter(i => i.unlocked).length;
     total += cat.items.length; open += o;
     if(!o){ hiddenCount += cat.items.length; return; }   // never reveal a fully locked category
-    const color = CAT_COLOR[cat.id] || '#c8943a';
-    row(cat.label, cat.items.map(i => stamp(i, color, cat.glyph)));
+    chips.push({ id: cat.id, label: cat.label, count: o });
+    cat.items.forEach(i => {
+      if(FEATURED.indexOf(cat.id) >= 0 && i.unlocked) feats.push(feature(i, cat));
+      else list.push(stamp(i, cat, cat.glyph));
+    });
   });
-  if(hiddenCount) row('More to find', Array.from({length: hiddenCount}, () => stamp(null, '#c8943a')));
+
+  if(feats.length){ const f = document.createElement('div'); f.className = 'feats'; feats.forEach(e => f.appendChild(e)); sheet.appendChild(f); }
+
+  // filter chips (only worth having when there is something to filter)
+  if(chips.length > 1){
+    const bar = document.createElement('div'); bar.className = 'chips'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Filter the collection');
+    [{ id:'all', label:'Everything', count: open }].concat(chips).forEach(c => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.dataset.f = c.id; b.setAttribute('aria-pressed', c.id === 'all' ? 'true' : 'false');
+      b.style.setProperty('--c', CAT_COLOR[c.id] || '#fff6e6');
+      b.innerHTML = '<i></i><span></span><small></small>';
+      b.querySelector('span').textContent = c.label; b.querySelector('small').textContent = c.count;
+      bar.appendChild(b);
+    });
+    sheet.appendChild(bar);
+  }
+
+  const grid = document.createElement('div'); grid.className = 'stamps';
+  list.forEach(e => grid.appendChild(e));
+  if(hiddenCount){
+    const m = stamp(null, null); m.classList.add('more');
+    m.querySelector('.pst-glyph').textContent = '+' + hiddenCount;
+    const l = document.createElement('span'); l.className = 'pst-label'; l.textContent = 'more to find'; m.querySelector('.pst-body').appendChild(l);
+    m.dataset.cat = 'all-only'; grid.appendChild(m);
+  }
+  sheet.appendChild(grid);
+
+  const apply = f => {
+    sheet.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
+    sheet.querySelectorAll('.pst, .feat').forEach(e => { e.hidden = !(f === 'all' || e.dataset.cat === f); });
+  };
+  sheet.querySelectorAll('.chip').forEach(b => { b.onclick = () => apply(b.dataset.f); });
+
+  // stamps land one after another when the album scrolls into view
+  if('IntersectionObserver' in window){
+    sheet.classList.add('pre');
+    new IntersectionObserver((es, ob) => { if(es.some(e => e.isIntersecting)){ sheet.classList.add('in'); ob.disconnect(); } }, { threshold: .08 }).observe(sheet);
+  }
+
   $('go-count').textContent = open + ' of ' + total + ' open';
+  const meter = $('go-meter'); if(meter){ meter.style.setProperty('--pct', total ? Math.round(open / total * 100) : 0); meter.classList.toggle('done', total > 0 && open === total); }
 }
 function renderResume(){
   const el = $('resume'), last = getLastPage();
@@ -1543,7 +1280,6 @@ const SETTINGS = [
   { label:'Reset data', danger:true, run(){ if(confirm('Reset ALL progress? This clears everything.')){ localStorage.clear(); location.reload(); } } },
   { label:'Reset secrets', run(){ if(confirm('Reset just the hidden secrets progress? Your gifts/letters stay untouched.')){ localStorage.removeItem('ann_eggs_found'); localStorage.removeItem('ann_page_eggs_v1'); try{ const c = bdgJSON(BK.celebrated, {}); if(!Array.isArray(c)){ delete c.secrets; localStorage.setItem(BK.celebrated, JSON.stringify(c)); } }catch(e){} location.reload(); } } },
   { label:'Migrate', run(){ location.href = '/migrate'; } },
-  { label:'Sync Check', run(){ location.href = '/sync_check'; } },
   { label:'Log out', run(){ location.href = '/cdn-cgi/access/logout'; } },
 ];
 function initSettings(){

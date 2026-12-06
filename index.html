@@ -12,6 +12,8 @@
 <link rel="stylesheet" href="css/besties.css">
 <link rel="stylesheet" href="css/home.css">
 <link rel="stylesheet" href="css/secret_keeper.css">
+<link rel="stylesheet" href="css/home_banners.css">
+<link rel="stylesheet" href="css/home_core.css">
 </head>
 <body>
 <script>try{if(sessionStorage.getItem('besties_intro_seen'))document.documentElement.classList.add('skip-intro')}catch(e){}</script>
@@ -41,20 +43,42 @@
     </div>
   </header>
 
-  <section class="wrap" aria-labelledby="go-title">
-    <div class="sec-head"><h2 class="sec-title" id="go-title">Everywhere to go</h2><span class="sec-count" id="go-count"></span></div>
-    <a class="resume" id="resume" href="#" hidden></a>
-    <div class="sheet" id="sheet"></div>
+  <div class="skip-wrap"><a class="skip-btn" id="skip-btn" href="#content">Skip to everywhere to go <span aria-hidden="true">&#8595;</span></a></div>
+
+  <!-- banners: fixed order = Christmas, University, Wrapped. Each script fills its own slot, so load order doesn't matter. -->
+  <div class="home-banners" id="home-banners">
+    <div id="slot-xmas"></div>
+    <div id="slot-uni"></div>
+    <div id="slot-wrapped"></div>
+  </div>
+
+  <section class="wrap atlas" id="content" tabindex="-1" aria-labelledby="go-title">
+    <div class="atlas-in">
+      <div class="atlas-head">
+        <div class="atlas-title">
+          <p class="eyebrow">the whole collection</p>
+          <h2 class="sec-title" id="go-title">Everywhere <em>to go</em></h2>
+        </div>
+        <div class="atlas-meta">
+          <a class="resume" id="resume" href="#" hidden></a>
+          <div class="meter" id="go-meter" style="--pct:0"><span class="meter-ring" aria-hidden="true"></span><span class="sec-count" id="go-count"></span></div>
+        </div>
+      </div>
+      <div class="atlas-body" id="sheet"></div>
+    </div>
   </section>
 
-  <section class="wrap" aria-labelledby="scrap-title">
-    <div class="sec-head"><h2 class="sec-title" id="scrap-title">The scrapbook</h2></div>
-    <div class="scrap">
-      <div class="col">
-        <div class="keepsake-card"><div class="keepsake-title">The Ledger</div><div class="keepsake-sub">a new postmark, stamped the first time you visit each month</div><div class="ledger-row" id="ledger-row"><span class="ledger-empty" id="ledger-empty">nothing stamped yet - come back to start it</span></div></div>
-        <div class="keepsake-card"><div class="keepsake-title">The Badges</div><div class="keepsake-sub"><span id="secrets-count">0 / 9</span> secrets found - earn badges for what you uncover</div><div class="badge-row" id="badge-row"></div><div class="secret-btns"><button type="button" class="secret-list-btn" onclick="PageEggs.showList()">see the secrets I've found</button><button type="button" class="secret-list-btn" onclick="showBadgeClues()">give me a badge clue</button></div></div>
+  <section class="wrap scrapband" aria-labelledby="scrap-title">
+    <div class="scrapband-in">
+      <div class="scrap-head">
+        <p class="eyebrow">little keepsakes</p>
+        <h2 class="sec-title" id="scrap-title">The <em>scrapbook</em></h2>
       </div>
-      <div class="keepsake-card tall"><div class="keepsake-title">The Corkboard</div><div class="keepsake-sub">one little sticker unlocks each week you drop by</div><div class="corkboard" id="corkboard"><span class="corkboard-empty" id="corkboard-empty">it's bare for now - check back next week ♡</span></div></div>
+      <div class="scrap">
+        <div class="keepsake-card tall cork-card"><div class="keepsake-title">The Corkboard</div><div class="keepsake-sub">one little sticker unlocks each week you drop by</div><div class="corkboard" id="corkboard"><span class="corkboard-empty" id="corkboard-empty">it's bare for now - check back next week ♡</span></div></div>
+        <div class="keepsake-card badges-card"><div class="keepsake-title">The Badges</div><div class="keepsake-sub"><span id="secrets-count">0 / 9</span> secrets found - earn badges for what you uncover</div><div class="badge-row" id="badge-row"></div><div class="secret-btns"><button type="button" class="secret-list-btn" onclick="PageEggs.showList()">see the secrets I've found</button><button type="button" class="secret-list-btn" onclick="showBadgeClues()">give me a badge clue</button></div></div>
+        <div class="keepsake-card ledger-card"><div class="keepsake-title">The Ledger</div><div class="keepsake-sub">a new postmark, stamped the first time you visit each month</div><div class="ledger-row" id="ledger-row"><span class="ledger-empty" id="ledger-empty">nothing stamped yet - come back to start it</span></div></div>
+      </div>
     </div>
   </section>
 </main>
@@ -77,7 +101,10 @@
 <script src="js/leaf_legend_reel.js"></script>
 <script src="js/candles_reel.js"></script>
 <script src="js/home.js"></script>
+<script src="js/home_xmas.js"></script>
+<script src="js/home_uni.js"></script>
 <script src="js/home_wrapped.js"></script>
+<script>(function(){var b=document.getElementById("skip-btn"),t=document.getElementById("content");if(b&&t)b.addEventListener("click",function(){setTimeout(function(){t.focus({preventScroll:true})},50)})})();</script>
   
 </body>
 </html>

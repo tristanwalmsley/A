@@ -1,0 +1,231 @@
+/* ==========================================================================
+   home_core.css - the home page below the banners, redesigned.
+   Loaded AFTER home.css / home_banners.css, so it wins where the two overlap.
+   Theme-aware: every colour comes from the tokens in tokens.css / themes.css, except
+   the per-category stamp colours (CAT_COLOR in js/home.js) and a few fixed "paper" tones.
+
+   Two ideas hold it together:
+   1. Nothing readable ever sits straight on the moving sky. The sky (ambient.js) can be midnight
+      indigo or noon blue, so the two big sections carry their OWN surface: a dark "postal room"
+      for the album, a warm paper desk for the scrapbook. Contrast is guaranteed all day.
+   2. Only the small area that does sit on the sky (the greeting at the top) follows the sky:
+      ambient.js sets <html data-tone="dark|light"> and the --pg-* tokens below switch with it.
+
+   To go back to the old look: remove the <link> to this file in index.html and put back the old markup (see git history).
+   ========================================================================== */
+
+/* ---------- the sky tells the text what colour to be ---------- */
+:root{
+  --pg-ink:var(--deep); --pg-soft:var(--brown); --pg-accent:var(--rose); --pg-shadow:none;
+  --lt:#fff6e6;                      /* light text used on the dark band */
+}
+html[data-tone="dark"]{
+  --pg-ink:#fff6e6; --pg-soft:#eadcc4; --pg-accent:color-mix(in srgb,var(--gold-light) 80%,#fff);
+  --pg-shadow:0 2px 14px rgba(8,4,24,.55);
+}
+[hidden]{display:none!important}
+
+/* ---------- the top of the page (greeting) ---------- */
+.top{max-width:1180px;grid-template-columns:1fr;gap:2.4rem;padding-top:3.2rem}
+@media (min-width:860px){.top{grid-template-columns:auto minmax(0,540px);justify-content:center;gap:5.5rem;padding-top:4.4rem}}
+.top .stamp{width:min(260px,70vw);height:min(312px,84vw)}
+.top .letter{max-width:540px}
+.hello{color:var(--pg-ink);text-shadow:var(--pg-shadow);font-size:clamp(2.8rem,7.4vw,5.4rem);font-weight:700;letter-spacing:-.02em;line-height:1}
+.since{color:var(--pg-accent);text-shadow:var(--pg-shadow);font-size:1.6rem}
+.td-greeting{color:var(--pg-accent);text-shadow:var(--pg-shadow);font-size:1.35rem;text-wrap:balance}
+html[data-tone="dark"] .skip-btn{background:color-mix(in srgb,var(--paper) 94%,transparent)}
+
+/* ==========================================================================
+   SECTION HEADS (shared)
+   ========================================================================== */
+.eyebrow{font-family:var(--font-hand);font-size:1.5rem;font-weight:600;letter-spacing:.04em;line-height:1;margin-bottom:.5rem}
+.atlas .sec-title,.scrapband .sec-title{font-family:var(--font-display);font-style:normal;font-weight:700;font-size:clamp(2.6rem,5.6vw,4.4rem);line-height:.95;letter-spacing:-.025em}
+.atlas .sec-title em,.scrapband .sec-title em{font-style:italic;font-weight:400}
+
+/* ==========================================================================
+   THE ALBUM: "Everywhere to go" - a dark postal room, airmail-striped, with vivid stamps
+   ========================================================================== */
+.atlas.wrap{max-width:none;padding:0;margin:3rem 0 0;color:var(--lt);isolation:isolate;overflow:hidden;
+  background:
+    radial-gradient(ellipse 52% 55% at 10% 0%,color-mix(in srgb,var(--rose) 52%,transparent),transparent 72%),
+    radial-gradient(ellipse 46% 60% at 94% 100%,color-mix(in srgb,var(--gold) 46%,transparent),transparent 72%),
+    radial-gradient(ellipse 38% 46% at 62% 38%,color-mix(in srgb,var(--sage) 26%,transparent),transparent 76%),
+    linear-gradient(180deg,color-mix(in srgb,var(--deep) 84%,#000),var(--deep))}
+/* airmail-envelope stripes along both edges */
+.atlas::before,.atlas::after{content:'';position:absolute;left:0;right:0;height:12px;z-index:3;pointer-events:none;
+  background:repeating-linear-gradient(135deg,var(--rose) 0 16px,var(--paper) 16px 25px,var(--sage) 25px 41px,var(--paper) 41px 50px)}
+.atlas::before{top:0}.atlas::after{bottom:0}
+/* a faint map grid, so the dark is never flat */
+.atlas-in{position:relative;max-width:1240px;margin:0 auto;padding:5rem 1.5rem 5.6rem}
+.atlas-in::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background:
+    radial-gradient(circle at 1px 1px,rgba(255,246,230,.14) 1.2px,transparent 1.6px) 0 0/34px 34px,
+    linear-gradient(115deg,transparent 0 46%,rgba(255,246,230,.05) 46% 46.4%,transparent 46.4%) 0 0/340px 340px}
+.atlas .eyebrow{color:var(--gold-light)}
+.atlas .sec-title{color:var(--lt)}
+.atlas .sec-title em{color:var(--gold-light)}
+.atlas-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1.6rem 2rem;flex-wrap:wrap;margin-bottom:2.2rem}
+.atlas-meta{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap}
+
+.atlas .resume{display:inline-block;text-align:center;line-height:1.15;margin:0;padding:.5rem 1.2rem .55rem;border-radius:99px;font-family:var(--font-hand);font-size:1.2rem;font-weight:600;color:var(--lt);text-decoration:none;border:1.5px solid rgba(255,246,230,.38);background:rgba(255,246,230,.1);backdrop-filter:blur(6px);transition:transform .2s,background .2s,border-color .2s}
+.atlas .resume:hover,.atlas .resume:focus-visible{transform:translateY(-3px);background:rgba(255,246,230,.2);border-color:var(--gold-light);color:#fff;outline:none}
+.atlas .resume b{color:var(--gold-light);font-weight:700}
+
+.meter{display:flex;align-items:center;gap:.8rem}
+.meter-ring{position:relative;width:58px;height:58px;border-radius:50%;flex:none;
+  background:conic-gradient(var(--gold-light) calc(var(--pct) * 1%),rgba(255,246,230,.16) 0);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 8px),#000 calc(100% - 7px));mask:radial-gradient(farthest-side,transparent calc(100% - 8px),#000 calc(100% - 7px))}
+.meter .sec-count{font-family:var(--font-hand);font-size:1.45rem;font-weight:600;color:var(--lt);opacity:1;line-height:1}
+.meter.done .meter-ring{background:conic-gradient(var(--gold-light),#fff3c4,var(--gold-light));filter:drop-shadow(0 0 8px color-mix(in srgb,var(--gold-light) 70%,transparent))}
+
+/* ---------- the big "on right now" card ---------- */
+.feats{display:grid;gap:1.2rem;margin-bottom:2.2rem}
+.feat{--c:#1f8a54;position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1.8rem;padding:1.5rem 2rem 1.5rem 1.6rem;border-radius:24px;color:#fff;text-decoration:none;overflow:hidden;
+  background:
+    radial-gradient(circle at 12% 120%,color-mix(in srgb,var(--c) 40%,#fff) 0,transparent 50%),
+    radial-gradient(circle 2px at 20% 30%,#fff9,transparent),radial-gradient(circle 2px at 62% 22%,#fff8,transparent),radial-gradient(circle 1.5px at 78% 64%,#fff8,transparent),radial-gradient(circle 1.5px at 44% 80%,#fff7,transparent),
+    linear-gradient(110deg,color-mix(in srgb,var(--c) 80%,#000),color-mix(in srgb,var(--c) 46%,#000));
+  border:1.5px solid color-mix(in srgb,var(--c) 55%,#fff);box-shadow:0 22px 50px -14px color-mix(in srgb,var(--c) 70%,#000),inset 0 1px 0 rgba(255,255,255,.28);transition:transform .25s,box-shadow .25s}
+.feat:hover,.feat:focus-visible{transform:translateY(-5px) scale(1.012);box-shadow:0 30px 60px -12px color-mix(in srgb,var(--c) 80%,#000),inset 0 1px 0 rgba(255,255,255,.35);outline:none}
+.feat-art{display:grid;place-items:center;width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.34),rgba(255,255,255,.08) 70%);border:2px solid rgba(255,255,255,.4);box-shadow:inset 0 -8px 18px rgba(0,0,0,.22)}
+.feat-glyph{font-size:3.4rem;line-height:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));animation:featBob 3.6s ease-in-out infinite}
+@keyframes featBob{50%{transform:translateY(-6px) rotate(-5deg)}}
+.feat-txt{display:flex;flex-direction:column;gap:.15rem;min-width:0}
+.feat-kick{font-family:var(--font-hand);font-size:1.5rem;font-weight:600;color:color-mix(in srgb,var(--c) 30%,#fff);line-height:1}
+.feat-name{font-family:var(--font-display);font-weight:700;font-size:clamp(1.9rem,4.4vw,3.2rem);line-height:1.02;letter-spacing:-.02em;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.3)}
+.feat-cta{flex:none;padding:.85rem 1.7rem;border-radius:99px;background:#fff6e6;color:var(--deep);font-family:var(--font-display);font-weight:700;font-size:1.05rem;box-shadow:0 6px 0 color-mix(in srgb,var(--c) 40%,#000),0 14px 28px rgba(0,0,0,.3);transition:transform .2s,box-shadow .2s;white-space:nowrap}
+.feat:hover .feat-cta{transform:translateY(3px);box-shadow:0 3px 0 color-mix(in srgb,var(--c) 40%,#000),0 8px 18px rgba(0,0,0,.3)}
+
+/* ---------- filter chips ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:.6rem .7rem;margin:0 0 2.2rem}
+.chip{--c:#fff6e6;display:inline-flex;align-items:center;gap:.5rem;padding:.3rem 1rem .35rem .8rem;border-radius:99px;cursor:pointer;font-family:var(--font-hand);font-size:1.3rem;font-weight:600;line-height:1.1;color:var(--lt);background:rgba(255,246,230,.07);border:1.5px solid rgba(255,246,230,.28);transition:background .2s,border-color .2s,transform .15s,color .2s}
+.chip i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.chip small{font-family:var(--font-body);font-size:.85rem;opacity:.7;padding-left:.1rem}
+.chip:hover{background:rgba(255,246,230,.16);border-color:rgba(255,246,230,.6);transform:translateY(-2px)}
+.chip:focus-visible{outline:3px solid var(--gold-light);outline-offset:3px}
+.chip[aria-pressed="true"]{background:var(--lt);color:var(--deep);border-color:var(--lt)}
+.chip[aria-pressed="true"] i{box-shadow:0 0 0 2px color-mix(in srgb,var(--deep) 30%,transparent)}
+
+/* ---------- the stamps: one flowing grid, big vivid postage stamps ---------- */
+.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:2.2rem 1.8rem;justify-content:stretch}
+.pst{--c:#cf4a63;--t:0deg;position:relative;display:block;width:100%;aspect-ratio:4/5.15;height:auto;border:0;background:none;box-shadow:none;text-decoration:none;color:var(--deep);
+  transform:rotate(var(--t));transition:transform .28s cubic-bezier(.3,1.5,.5,1),filter .28s;
+  filter:drop-shadow(0 10px 12px rgba(0,0,0,.4))}
+a.pst:hover,a.pst:focus-visible{transform:translateY(-12px) rotate(calc(var(--t) * -1)) scale(1.06);z-index:4;outline:none;
+  filter:drop-shadow(0 22px 26px color-mix(in srgb,var(--c) 55%,#000)) drop-shadow(0 0 22px color-mix(in srgb,var(--c) 55%,transparent))}
+a.pst:focus-visible .pst-body{outline:3px solid var(--gold-light);outline-offset:3px}
+.pst-body{position:absolute;inset:0;display:flex;flex-direction:column;gap:.55rem;padding:13px 13px .7rem;background:var(--paper);
+  --pf:13px;--pr:3.7px;
+  -webkit-mask:
+    radial-gradient(circle at 50% 0,#0000 var(--pr),#000 calc(var(--pr) + .6px)) 0 0/var(--pf) 100% round no-repeat,
+    radial-gradient(circle at 50% 100%,#0000 var(--pr),#000 calc(var(--pr) + .6px)) 0 0/var(--pf) 100% round no-repeat,
+    radial-gradient(circle at 0 50%,#0000 var(--pr),#000 calc(var(--pr) + .6px)) 0 0/100% var(--pf) no-repeat round,
+    radial-gradient(circle at 100% 50%,#0000 var(--pr),#000 calc(var(--pr) + .6px)) 0 0/100% var(--pf) no-repeat round;
+  -webkit-mask-composite:source-in;
+  mask:
+    radial-gradient(circle at 50% 0,#0000 var(--pr),#000 calc(var(--pr) + .6px)) 0 0/var(--pf) 100% round no-repeat,
+    radial-gradient(circle at 50% 100%,#0000 var(--pr),#000 calc(var(--pr) + .6px)) 0 0/var(--pf) 100% round no-repeat,
+    radial-gradient(circle at 0 50%,#0000 var(--pr),#000 calc(var(--pr) + .6px)) 0 0/100% var(--pf) no-repeat round,
+    radial-gradient(circle at 100% 50%,#0000 var(--pr),#000 calc(var(--pr) + .6px)) 0 0/100% var(--pf) no-repeat round;
+  mask-composite:intersect}
+.pst-art{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:
+    repeating-radial-gradient(circle at 50% 46%,rgba(255,255,255,.17) 0 1.5px,transparent 1.5px 11px),
+    radial-gradient(circle at 30% 20%,color-mix(in srgb,var(--c) 55%,#fff),transparent 60%),
+    linear-gradient(165deg,color-mix(in srgb,var(--c) 92%,#fff),color-mix(in srgb,var(--c) 78%,#000));
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),inset 0 0 0 3.5px color-mix(in srgb,var(--c) 55%,#000)}
+.pst-glyph{font-size:clamp(3rem,5.2vw,3.9rem);line-height:1;filter:drop-shadow(0 5px 6px rgba(0,0,0,.35));transition:transform .3s cubic-bezier(.3,1.7,.5,1);color:#fff;text-shadow:0 3px 8px rgba(0,0,0,.35)}
+a.pst:hover .pst-glyph,a.pst:focus-visible .pst-glyph{transform:scale(1.18) rotate(-7deg)}
+.pst-cat{position:absolute;top:.5rem;left:.6rem;right:.6rem;font-family:var(--font-hand);font-size:.92rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;line-height:1;color:rgba(255,255,255,.92);text-shadow:0 1px 2px rgba(0,0,0,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pst-val{position:absolute;bottom:.3rem;right:.55rem;font-family:var(--font-display);font-style:italic;font-weight:700;font-size:1rem;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.pst-label{display:block;text-align:center;font-family:var(--font-display);font-style:italic;font-weight:700;font-size:1.02rem;line-height:1.1;color:var(--deep);padding:0 .15rem;min-height:2.25rem;display:flex;align-items:center;justify-content:center}
+.pst .tag{position:absolute;top:-14px;right:-12px;z-index:5;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--gold-light),var(--gold) 62%,var(--gold-dark));color:var(--deep);font-family:var(--font-hand);font-size:1.15rem;font-weight:700;transform:rotate(12deg);box-shadow:0 3px 0 var(--gold-dark),0 8px 16px rgba(0,0,0,.4);padding:0;animation:tagPulse 2.4s ease-in-out infinite}
+@keyframes tagPulse{50%{transform:rotate(12deg) scale(1.12)}}
+
+/* a ghost stamp: still to find */
+.pst.blank{filter:none;transform:rotate(var(--t));opacity:.9}
+.pst.blank .pst-body{background:none;-webkit-mask:none;mask:none;border:2px dashed rgba(255,246,230,.3);border-radius:4px;padding:0;align-items:center;justify-content:center}
+.pst.blank .pst-art{flex:none;background:none;box-shadow:none;width:auto;overflow:visible}
+.pst.blank .pst-glyph{color:rgba(255,246,230,.4);text-shadow:none;filter:none;font-size:2.4rem}
+.pst.blank .pst-label{min-height:0;color:rgba(255,246,230,.55);font-family:var(--font-hand);font-style:normal;font-weight:600;font-size:1.25rem}
+.pst.more .pst-glyph{font-size:2.6rem;color:var(--gold-light)}
+
+/* entrance: stamps drop in one after another */
+.atlas-body.pre .pst,.atlas-body.pre .feat{opacity:0}
+.atlas-body.pre.in .pst{animation:pstIn .7s cubic-bezier(.3,1.5,.5,1) calc(var(--i,0) * 45ms) backwards;opacity:1}
+.atlas-body.pre.in .feat{animation:pstIn .7s cubic-bezier(.3,1.3,.5,1) backwards;opacity:1}
+@keyframes pstIn{from{opacity:0;transform:translateY(-34px) rotate(calc(var(--t,0deg) * 4)) scale(.82)}}
+
+/* ==========================================================================
+   THE SCRAPBOOK: a warm paper desk (solid surface, readable any time of day)
+   ========================================================================== */
+.scrapband.wrap{max-width:none;padding:0;margin:0;color:var(--deep);position:relative;
+  background:
+    radial-gradient(ellipse 60% 50% at 0 0,color-mix(in srgb,var(--gold) 20%,transparent),transparent 70%),
+    radial-gradient(ellipse 50% 60% at 100% 100%,color-mix(in srgb,var(--rose) 16%,transparent),transparent 70%),
+    repeating-linear-gradient(0deg,transparent 0 31px,color-mix(in srgb,var(--brown) 7%,transparent) 31px 32px),
+    linear-gradient(180deg,var(--cream),color-mix(in srgb,var(--warm) 78%,var(--cream)))}
+.scrapband-in{max-width:1240px;margin:0 auto;padding:4.6rem 1.5rem 5.4rem}
+.scrap-head{margin-bottom:2.4rem}
+.scrapband .eyebrow{color:var(--rose-dark)}
+.scrapband .sec-title{color:var(--deep)}
+.scrapband .sec-title em{color:var(--rose)}
+
+.scrap{display:grid;grid-template-columns:1fr;gap:2rem;margin:0;padding:0}
+@media (min-width:980px){.scrap{grid-template-columns:1.18fr 1fr;grid-template-areas:"cork badges" "ledger ledger";gap:2.2rem}}
+.cork-card{grid-area:cork}.badges-card{grid-area:badges}.ledger-card{grid-area:ledger}
+@media (max-width:979px){.cork-card,.badges-card,.ledger-card{grid-area:auto}}
+
+.scrapband .keepsake-card{background:var(--paper);border:1px solid color-mix(in srgb,var(--tan) 80%,transparent);border-radius:6px;padding:1.7rem 1.9rem 1.9rem;box-shadow:0 1px 0 #fff inset,0 3px 0 var(--warm),0 18px 34px -12px color-mix(in srgb,var(--deep) 38%,transparent);transition:transform .3s,box-shadow .3s}
+.scrapband .keepsake-card::before{display:none}
+.cork-card{transform:rotate(-.6deg)}.badges-card{transform:rotate(.5deg)}.ledger-card{transform:rotate(-.2deg)}
+.scrapband .keepsake-card:hover{transform:rotate(0) translateY(-4px);box-shadow:0 1px 0 #fff inset,0 3px 0 var(--warm),0 26px 40px -12px color-mix(in srgb,var(--deep) 45%,transparent)}
+.scrapband .keepsake-title{font-family:var(--font-display);font-weight:700;font-size:1.7rem;letter-spacing:-.01em;color:var(--deep);margin-bottom:.15rem}
+.scrapband .keepsake-sub{font-family:var(--font-hand);font-style:normal;font-size:1.2rem;color:var(--brown);opacity:.9;margin-bottom:1.2rem}
+
+/* corkboard: real cork in a wooden frame */
+.cork-card.tall{display:flex;flex-direction:column}
+.scrapband .corkboard{flex:1;min-height:340px;height:auto;border:0;border-radius:4px;overflow:hidden;
+  background:
+    radial-gradient(circle at 14% 22%,rgba(60,30,8,.28) 0 1.6px,transparent 2.4px),radial-gradient(circle at 72% 38%,rgba(60,30,8,.24) 0 1.4px,transparent 2.2px),
+    radial-gradient(circle at 38% 78%,rgba(255,236,200,.28) 0 1.8px,transparent 2.6px),radial-gradient(circle at 88% 82%,rgba(60,30,8,.22) 0 1.5px,transparent 2.3px),
+    radial-gradient(circle at 56% 12%,rgba(255,236,200,.22) 0 1.4px,transparent 2.2px),
+    radial-gradient(ellipse 80% 70% at 50% 40%,#d9a877,#c08a58 70%,#a8733f);
+  background-size:46px 46px,57px 57px,39px 39px,63px 63px,51px 51px,100% 100%;
+  box-shadow:inset 0 0 0 9px #6d4423,inset 0 0 0 10px #8c5a31,inset 0 0 0 12px #4a2c14,inset 0 8px 24px rgba(0,0,0,.4)}
+.scrapband .cork-sticker{font-size:2.3rem;opacity:1;
+  filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(3px 6px 5px rgba(0,0,0,.4))}
+.scrapband .cork-sticker.in{opacity:1}
+.scrapband .corkboard-empty{color:#fff6e6;opacity:.85;font-family:var(--font-hand);font-style:normal;font-size:1.4rem;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+
+/* badges: bigger medals on a roomier grid */
+.scrapband .badge-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:1.3rem .6rem;justify-items:center;min-height:0}
+.scrapband .bdg{width:100%;max-width:104px}
+.scrapband .bdg .ro{width:70px;height:70px;font-size:1.9rem}
+.scrapband .bdg-name{font-size:1.2rem}
+.scrapband .secret-btns{margin-top:1.4rem}
+.scrapband .secret-list-btn{color:var(--brown);border-color:var(--tan)}
+
+/* ledger: a wide rail of postmarks */
+.scrapband .ledger-row{gap:.9rem;min-height:70px}
+.scrapband .ledger-stamp{width:68px;height:68px;border-width:2.5px}
+.scrapband .ledger-stamp-month{font-size:.95rem}
+.scrapband .ledger-stamp-year{font-size:.75rem}
+.scrapband .ledger-empty{font-family:var(--font-hand);font-style:normal;font-size:1.25rem;opacity:.7}
+
+/* ---------- small screens ---------- */
+@media (max-width:640px){
+  .atlas-in{padding:3.6rem 1rem 4rem}.scrapband-in{padding:3.4rem 1rem 4rem}
+  .feat{grid-template-columns:auto 1fr;gap:1rem 1.1rem;padding:1.2rem}
+  .feat-art{width:74px;height:74px}.feat-glyph{font-size:2.4rem}
+  .feat-cta{grid-column:1 / -1;text-align:center}
+  .stamps{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.8rem 1.1rem}
+  .atlas-head{align-items:flex-start}
+  .scrapband .keepsake-card{padding:1.4rem 1.2rem 1.5rem}
+  .scrapband .corkboard{min-height:280px}
+}
+@media (prefers-reduced-motion:reduce){
+  .feat-glyph,.pst .tag{animation:none}
+  .atlas-body.pre .pst,.atlas-body.pre .feat{opacity:1;animation:none!important}
+  .cork-card,.badges-card,.ledger-card{transform:none}
+}
