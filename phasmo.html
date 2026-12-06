@@ -325,6 +325,26 @@ body[data-z="3"] #mid{background-image:url("data:image/svg+xml,<svg xmlns='http:
 @media(max-width:820px){.hmf{height:auto;padding-bottom:5rem}.hmf .hm{height:auto}.bt2{position:absolute}}
 .hm .pol2{width:150px;padding:8px 8px 28px;font-size:1.25rem}.hm .ltape{font-size:1.8rem}.idc{padding:.2rem .5rem .45rem;gap:.35rem .6rem}.idc .av{width:62px;height:72px}.idc{grid-template-columns:62px 1fr}.bt2{font-size:2.2rem;padding:0 1.6rem}
 
+/* ---- v2 polish ---- */
+#lobby{font-weight:400}
+.ltape,.lbt button,.pap,.pap h4,.tk,.tk h4,.pol2,.lgc,.cnt,.sticky{font-weight:400!important;font-style:italic}
+.lbt button{font-size:1.15rem;padding:.05rem .8rem}
+.ltape{font-size:2.1rem;letter-spacing:.01em;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.pap{line-height:28px;padding:0 .9rem;font-size:1.5rem}.pap h4{line-height:56px;font-size:2.3rem}.pap p{margin:0}.pap.big{min-height:112px}.pap.big h4{line-height:84px}
+.tk{font-size:1.45rem}.tk h4{font-size:2.4rem;line-height:56px}.tk h5{font-style:normal}
+.lbb{background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.05) 0 1px,transparent 2px) 0 0/7px 7px,radial-gradient(circle at 70% 60%,rgba(0,0,0,.18) 0 1px,transparent 2px) 3px 4px/9px 9px,radial-gradient(ellipse at 50% 20%,#9a6232,#6a4020 85%)}
+/* badge */
+.idc{display:block;width:350px;max-width:100%;padding:0;margin:auto;background:linear-gradient(160deg,#f6f6f4,#d9d9d6);border-radius:16px;overflow:hidden;color:#222;font-family:'Arial Narrow',Arial,sans-serif;box-shadow:2px 4px 12px rgba(0,0,0,.6)}
+.idc .ihd{background:#161616;color:#fff;text-align:center;font:700 .95rem/26px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;font-style:normal}
+.idc .ibd{display:flex;gap:.8rem;padding:.6rem .8rem .3rem}.idc .av{width:68px;height:80px;border:0;flex:none}.idc .inf{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.idc small{display:block;font:600 .62rem Arial,sans-serif;color:#888;letter-spacing:.1em}.idc .lnm{font:700 1.3rem Arial,sans-serif;color:#111;margin-bottom:.2rem;font-style:normal}.idc .lv{font:700 1.3rem Arial,sans-serif;color:#111;font-style:normal}
+.idc .xb{margin:.4rem .8rem 0;height:18px;background:#222;border:0}.idc .xb i{background:#9a9a96}.idc .xb span{font:700 .75rem/18px Arial,sans-serif;color:#fff}
+.idc .lmon{display:flex;justify-content:space-between;padding:.35rem .9rem .55rem;font:700 .95rem Arial,sans-serif;color:#2a7a3a;font-style:normal}
+.hmf .hm .lf{align-items:stretch}
+/* stats lines */
+.pap.stl{background:#f8f7f2;line-height:34px;padding:.4rem 1.2rem}.stl .lit{border-bottom:1px solid #c8d4e8;font-size:1.5rem}.stl .lit:last-child{border-bottom:0}.stl .lit b{font-weight:400;color:#1a5a2a}
+.bt2{font-weight:400;font-style:italic}.bt2.br2{right:1.4rem}
+
 #van{inset:calc(var(--navh) + 24px) 0 0 0!important;z-index:30}.stg{width:min(100vw,calc((100vh - var(--navh) - 24px)*1.7778))!important}
 .lockp{position:fixed;inset:var(--navh) 0 0 0;display:none;align-items:center;justify-content:center;text-align:center;padding:2rem;background:radial-gradient(ellipse at 50% 30%,#241448,#07040f 70%);color:#e8e0ff;font:1.2rem Georgia,serif;z-index:90}.lockp.on{display:flex}.lockp h1{font:italic 700 2.2rem 'Playfair Display',serif;margin:.5rem 0}.lockp a{color:#f6dc7a}
 </style>
@@ -426,14 +446,15 @@ const HSVG='<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><def
 const GHSVG='<svg viewBox="0 0 60 100"><defs><linearGradient id="lgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf1ff"/><stop offset="1" stop-color="#9fb4ff" stop-opacity=".1"/></linearGradient></defs><path d="M30 6c-8 0-13 6-13 14 0 6 3 10 5 13-7 4-12 14-12 28 0 8-4 14-8 20 8-2 12-6 14-10 2 4 6 8 10 8s8-4 10-8c2 4 6 8 14 10-4-6-8-12-8-20 0-14-5-24-12-28 2-3 5-7 5-13 0-8-5-14-13-14z" fill="url(#lgr)"/><ellipse cx="25" cy="21" rx="2.6" ry="4" fill="#0a0414"/><ellipse cx="35" cy="21" rx="2.6" ry="4" fill="#0a0414"/><ellipse cx="30" cy="31" rx="2.6" ry="4.4" fill="#0a0414"/></svg>';
 const AVSVG='<svg viewBox="0 0 40 46"><rect width="40" height="46" fill="#2a2f3a"/><circle cx="20" cy="26" r="9" fill="#f0c9a0"/><path d="M10 24Q20 4 30 24Z" fill="#d12a3a"/><rect x="10" y="22" width="20" height="4" rx="2" fill="#fff"/><circle cx="20" cy="6" r="3.4" fill="#fff"/><circle cx="16.5" cy="27" r="1.1" fill="#222"/><circle cx="23.5" cy="27" r="1.1" fill="#222"/><path d="M16 32Q20 35 24 32" stroke="#a55" fill="none" stroke-width="1.2"/><rect x="6" y="38" width="28" height="12" rx="6" fill="#2f6b6a"/></svg>';
 const KIT=[['m','D.O.T.S Projector',1],['m','EMF Reader',1],['m','Flashlight',1],['m','Ghost Writing Book',1],['m','Spirit Box',1],['m','Thermometer',1],['m','UV Light',1],['m','Video Camera',1],['o','Crucifix',1],['o','Motion Sensor',1],['o','Photo Camera',1],['o','Salt',1],['o','Sanity Medication',2],['o','Smudge Sticks',1],['o','Sound Recorder',1],['o','Sound Sensor',1]];
+const RANK=l=>l>=50?'Legend':l>=40?'Veteran':l>=30?'Expert':l>=20?'Specialist':l>=15?'Senior Investigator':l>=10?'Investigator':l>=5?'Junior Investigator':'Intern',L3=n=>String(n).padStart(3,'0');
 const SCR=['Lobby','Contracts','Ghost Log','Shop','Statistics'];
 const LB={scr:0,vote:false,g:null};
 const lobbyHome=()=>{const s=loadSave(),nm=(localStorage.getItem('bestie_current_user')||'investigator').toUpperCase(),v=LB.vote;
  const kit=['m','o'].map(t=>'<h5>'+(t=='m'?'Main equipment':'Optional equipment')+'</h5>'+KIT.filter(k=>k[0]==t).map(k=>'<div class="lit"><span>'+k[1]+'</span><i class="'+t+'">'+'◆'.repeat(k[2])+'<span style="opacity:.2">'+'◆'.repeat(Math.max(0,3-k[2]))+'</span></i></div>').join('')).join('');
- return '<div class="hmf"><div class="hm"><div class="lf"><div><span class="ltape">Singleplayer</span></div><div class="row"><div class="pol2"><div class="im">'+(v?HSVG:'?')+'</div>'+(v?CT.name:'')+'</div><div class="col"><div class="pap">'+(v?'<h4>'+CT.name+'</h4>'+CT.addr+'<br>'+CT.rooms+' rooms · '+CT.stairs+' staircases. Ready when you are.':'<h4>Choose a contract</h4>Vote on a contract on the board. Press ▶ to flick over to Contracts, then come back and press Start.')+'</div><div class="pap pgr">Difficulty:<span style="float:right">Professional</span></div></div></div>'
- +'<div class="idc"><div class="top">'+(s.lvl>=1?'INVESTIGATOR':'')+'</div><div class="av">'+AVSVG+'</div><div><small>NAME</small><div class="lnm">'+nm+'</div><small>LEVEL</small><div class="lv">'+s.lvl+'</div></div><div class="xb"><i style="width:'+Math.round(s.xp/need(s.lvl)*100)+'%"></i><span>'+s.xp+' / '+need(s.lvl)+'</span></div><div class="lmon"><span>MONEY</span><span>'+fmt(s.money)+'</span></div></div></div>'
- +'<div class="tk"><h4>Truck<span>?</span></h4>'+kit+'</div></div><button class="bt2 bl2" id="lbl">Leave</button><button class="bt2 br2" id="lbs"'+(v?'':' disabled')+'>Start</button></div>'};
-const lobbyContracts=()=>'<div class="cbd"><div class="tp"><span class="ltape">Vote on Contracts</span><span class="cnt">▭ × '+CT.rooms+' &nbsp; ⌂ × '+CT.stairs+'</span></div><div class="cph"><div class="pol2 pick'+(LB.vote?' voted':'')+'" id="lbc"><div class="im">'+HSVG+'</div>'+CT.name+'</div><div class="sticky">More houses will be pinned up here soon.</div></div><div class="pap" style="max-width:420px;margin:.5rem auto">Click the photo to vote for it, then flick back to the Lobby and press Start.</div></div>';
+ return '<div class="hmf"><div class="hm"><div class="lf"><div><span class="ltape">Phasmophobia</span></div><div class="row"><div class="pol2"><div class="im">'+(v?HSVG:'?')+'</div></div><div class="col"><div class="pap big">'+(v?'<h4>'+CT.name+'</h4>':'<h4>Choose a contract</h4><p>Vote on a contract using the contracts board.</p>')+'</div><div class="pap pgr">Difficulty:<span style="float:right">Professional</span></div></div></div>'
+ +'<div class="idc"><div class="ihd">'+RANK(s.lvl)+'</div><div class="ibd"><div class="av">'+AVSVG+'</div><div class="inf"><small>NAME</small><div class="lnm">'+nm+'</div><small>LEVEL</small><div class="lv">'+L3(s.lvl)+'</div></div></div><div class="xb"><i style="width:'+Math.min(100,Math.round(s.xp/need(s.lvl)*100))+'%"></i><span>'+s.xp+' / '+need(s.lvl)+'</span></div><div class="lmon"><span>MONEY</span><span>'+fmt(s.money)+'</span></div></div></div>'
+ +'<div class="tk"><h4>Truck</h4>'+kit+'</div></div><button class="bt2 br2" id="lbs"'+(v?'':' disabled')+'>Start</button></div>'};
+const lobbyContracts=()=>'<div class="cbd"><div class="tp"><span class="ltape">Vote on Contracts</span><span class="cnt" id="lbcnt" style="visibility:'+(LB.vote?'visible':'hidden')+'">▭ × '+CT.rooms+' &nbsp; ⌂ × '+CT.stairs+'</span></div><div class="cph"><div class="pol2 pick'+(LB.vote?' voted':'')+'" id="lbc"><div class="im">'+HSVG+'</div>'+CT.name+'</div></div></div>';
 const lobbyLog=()=>{const lg=loadSave().log,f=GH_L.filter(g=>lg[g[0]]).length,g=LB.g!=null?GH_L[LB.g]:null,e=g&&lg[g[0]];
  const head='<span class="ltape">Ghost Log</span> <span class="cnt" style="font:700 1.6rem Caveat,cursive;color:#fff;margin-left:.6rem">'+f+' / '+GH_L.length+' identified</span>';
  let det='';
@@ -446,12 +467,12 @@ const lobbyStats=()=>{const s=loadSave(),t=s.st,f=GH_L.filter(g=>s.log[g[0]]).le
  return '<span class="ltape">Statistics</span><div class="pap stl">'+rows.map(r=>'<div class="lit"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join('')+'</div>'};
 function showLobby(){const L=$('lobby'),s=loadSave();L.classList.add('on');
  const body=[lobbyHome,lobbyContracts,lobbyLog,lobbyShop,lobbyStats][LB.scr]();
- L.innerHTML='<div class="lbt">'+SCR.map((n,i)=>'<button data-s="'+i+'" class="'+(LB.scr==i?'on':'')+'">'+n+'</button>').join('')+'<span class="sp"></span><span class="hudm">LEVEL '+s.lvl+' · <b>'+fmt(s.money)+'</b></span></div><div class="lbw"><button class="lba lbal" id="lbp" aria-label="previous">‹</button><div class="lbb">'+body+'</div><button class="lba lbar" id="lbn" aria-label="next">›</button></div>';
+ L.innerHTML='<div class="lbt">'+SCR.map((n,i)=>'<button data-s="'+i+'" class="'+(LB.scr==i?'on':'')+'">'+n+'</button>').join('')+'</div><div class="lbw"><button class="lba lbal" id="lbp" aria-label="previous">‹</button><div class="lbb">'+body+'</div><button class="lba lbar" id="lbn" aria-label="next">›</button></div>';
  const go=n=>{LB.scr=(n+SCR.length)%SCR.length;tone(420,0,.06,'square',.03);showLobby()};
  L.querySelectorAll('.lbt button').forEach(b=>b.onclick=()=>go(+b.dataset.s));$('lbp').onclick=()=>go(LB.scr-1);$('lbn').onclick=()=>go(LB.scr+1);
- const c=$('lbc');if(c)c.onclick=()=>{LB.vote=!LB.vote;tone(LB.vote?700:400,0,.1,'triangle',.05);showLobby()};
+ const c=$('lbc');if(c){const cn=$('lbcnt');c.onmouseenter=()=>{cn.style.visibility='visible'};c.onmouseleave=()=>{if(!LB.vote)cn.style.visibility='hidden'}}if(c)c.onclick=()=>{LB.vote=!LB.vote;tone(LB.vote?700:400,0,.1,'triangle',.05);showLobby()};
  L.querySelectorAll('.lgc').forEach(c=>c.onclick=()=>{LB.g=LB.g==+c.dataset.i?null:+c.dataset.i;showLobby();L.querySelector('.lbb').scrollTop=0});
- const ls=$('lbs'),ll=$('lbl');if(ls)ls.onclick=()=>{if(!LB.vote)return;PH.add('started',1);L.classList.remove('on');van(0)};if(ll)ll.onclick=()=>{location.href='index.html'}}
+ const ls=$('lbs');if(ls)ls.onclick=()=>{if(!LB.vote)return;PH.add('started',1);L.classList.remove('on');van(0)}}
 addEventListener('keydown',e=>{const L=$('lobby');if(!L||!L.classList.contains('on'))return;if(e.key==='ArrowRight'){LB.scr=(LB.scr+1)%SCR.length;showLobby()}else if(e.key==='ArrowLeft'){LB.scr=(LB.scr+SCR.length-1)%SCR.length;showLobby()}});
 
 function van(i){const V=$('van');V.className='on';V.classList.remove('strobe');mmode='g';
