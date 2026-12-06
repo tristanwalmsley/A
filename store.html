@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Store · Besties ♡</title>
+<script src="js/bestie_storage.js"></script>
+<link rel="icon" type="image/x-icon" href="media/shared/images/site_icon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Caveat:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/themes.css">
+<script src="js/theme.js"></script>
+<style>
+:root{--nav-menu-bg:#2a1a0e;--nav-menu-fg:var(--warm);--nav-menu-border:rgba(255,255,255,.18);--nav-menu-hover:rgba(255,255,255,.09);--nav-accent:var(--gold);--page-bg:var(--deep);--grain-opacity:.714;--ok:#6fae6a;--bad:#c9605a}
+/* the page owns its palette and backdrop so no seasonal theme can wash it out */
+.sz,.sz-bg{--cream:#faf4e8;--warm:#f0ddb8;--tan:#d4b483;--brown:#7a5230;--deep:#3a2010;--gold:#c8943a;--gold-hover:#e0a840;--gold-light:#e8b95a;--paper:#fffdf5}
+.sz-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0,#3d2614 0,#2a1a0e 55%,#1d1209 100%)}
+.sz{max-width:1360px;margin:0 auto;padding:0 1.5rem 3.5rem;position:relative;z-index:1;color:var(--cream)}
+.muted{color:var(--tan)}
+.sz-head{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap;padding:1.6rem 0 .8rem}
+.sz-head h1{font-family:var(--font-display);font-style:italic;font-weight:400;font-size:clamp(1.8rem,3.6vw,2.6rem)}
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap}
+.tab{font:700 1rem var(--font-display);padding:.55rem 1rem;background:transparent;color:var(--tan);border:1px solid rgba(255,255,255,.18);cursor:pointer}
+.tab[aria-selected=true]{background:var(--gold);color:var(--deep);border-color:var(--gold)}
+.tab .n{display:inline-block;min-width:1.35em;margin-left:.45rem;padding:0 .35em;border-radius:99px;background:var(--bad);color:#fff;font-size:.8rem;line-height:1.35em;text-align:center}
+.tab:focus-visible,.btn:focus-visible,.chip:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--gold-light);outline-offset:2px}
+.cartbtn{margin-left:auto}
+.banner{margin:.4rem 0 1rem;padding:.6rem .9rem;background:color-mix(in srgb,var(--bad) 28%,transparent);border-left:3px solid var(--bad)}
+
+/* shop */
+.shop{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:1.3rem;align-items:start}
+.toolbar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem}
+input,textarea,select{font:inherit;font-size:1rem;padding:.6rem .75rem;background:color-mix(in srgb,var(--paper) 10%,transparent);color:var(--cream);border:1px solid rgba(255,255,255,.2);min-width:0}
+select option{color:#222}
+input::placeholder,textarea::placeholder{color:rgba(250,244,232,.45)}
+.search{flex:1 1 200px;max-width:340px}
+.chip{font:inherit;font-size:.95rem;padding:.4rem .85rem;background:transparent;color:var(--tan);border:1px solid rgba(255,255,255,.2);border-radius:99px;cursor:pointer}
+.chip[aria-pressed=true]{background:color-mix(in srgb,var(--gold) 25%,transparent);border-color:var(--gold);color:var(--gold-light)}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.9rem}
+.item,.custom,.aside,.col,.rq{background:color-mix(in srgb,var(--paper) 7%,transparent);border:1px solid rgba(255,255,255,.12)}
+.item{padding:.9rem;display:flex;flex-direction:column;gap:.35rem;min-height:128px}
+.item b{font-family:var(--font-display);font-size:1.1rem;line-height:1.25}
+.item .cat,.item .last{font-size:.85rem;color:var(--tan)}
+.item .btn{margin-top:auto}
+.item.in{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.custom{padding:.9rem;display:flex;flex-direction:column;gap:.5rem;border-style:dashed;min-height:128px}
+.custom b{font-family:var(--font-display);font-size:1.1rem}
+.btn{font:700 .95rem var(--font-display);padding:.55rem .9rem;border:1px solid var(--gold);background:transparent;color:var(--gold-light);cursor:pointer}
+.btn:hover:not(:disabled){background:color-mix(in srgb,var(--gold) 22%,transparent)}
+.btn.solid{background:var(--gold);color:var(--deep)}.btn.solid:hover:not(:disabled){background:var(--gold-hover)}
+.btn.ok{border-color:var(--ok);color:var(--ok)}.btn.bad{border-color:var(--bad);color:#e59a95}
+.btn:disabled{opacity:.5;cursor:default}
+.aside{padding:1.1rem;position:sticky;top:84px}
+.aside h2,.col h2{font-family:var(--font-display);font-weight:400;font-style:italic;font-size:1.25rem;margin-bottom:.7rem;display:flex;justify-content:space-between;gap:.6rem}
+.crow{padding:.55rem 0;border-top:1px dashed rgba(255,255,255,.14)}
+.crow .t{display:flex;justify-content:space-between;gap:.6rem;align-items:baseline}
+.crow .t span{font-size:.82rem;color:var(--tan)}
+.x{background:none;border:none;color:var(--tan);font-size:1.2rem;line-height:1;cursor:pointer;padding:0 .2rem}
+.crow input{width:100%;margin-top:.4rem;padding:.4rem .6rem;font-size:.92rem}
+.aside .btn.solid{width:100%;margin-top:.9rem;padding:.8rem}
+
+/* requests: one column per stage */
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1rem;align-items:start}
+.col{padding:1rem}
+.col h2 .c{font:400 1rem var(--font-hand);color:var(--tan)}
+.col.act{border-color:var(--gold)}
+.rq{padding:.8rem .85rem;margin-top:.7rem;background:color-mix(in srgb,var(--paper) 6%,transparent)}
+.rq .top{display:flex;justify-content:space-between;gap:.6rem;align-items:baseline}
+.rq b{font-family:var(--font-display);font-size:1.05rem;line-height:1.25}
+.rq .meta{font-size:.82rem;color:var(--tan);white-space:nowrap}
+.rq .note{margin-top:.25rem;font-style:italic;color:var(--warm);font-size:.95rem}
+.thread{margin-top:.5rem}
+.msg{font-size:.92rem;padding:.3rem 0 .3rem .6rem;border-left:2px solid rgba(255,255,255,.2);margin-top:.3rem}
+.msg .who{color:var(--gold-light);margin-right:.35rem}
+.acts{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.65rem}
+.acts .btn{padding:.45rem .8rem}
+.rq textarea{width:100%;margin-top:.6rem;min-height:3.4rem;font-size:.95rem}
+.rq.done .nm{text-decoration:line-through;opacity:.6}
+.tick{display:flex;gap:.5rem;align-items:center;margin-top:.6rem;font-size:.95rem;cursor:pointer}
+.tick input{width:1.1rem;height:1.1rem;padding:0;accent-color:var(--gold)}
+.empty{color:var(--tan);opacity:.6;margin-top:.7rem}
+@media(max-width:1100px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.shop{grid-template-columns:1fr}.aside{position:static;order:-1}}
+@media(max-width:640px){.sz{padding:0 .9rem 3rem}.cols{grid-template-columns:1fr}.items{grid-template-columns:repeat(2,minmax(0,1fr))}.cartbtn{margin-left:0}}
+</style>
+</head>
+<body>
+<nav id="site-nav">
+  <a href="index.html" class="nav-brand">Besties ♡</a>
+  <div class="nav-links"></div>
+</nav>
+<div class="sz-bg" aria-hidden="true"></div>
+<main class="sz" id="main">
+  <header class="sz-head"><h1>Store</h1><div class="tabs" id="tabs" role="tablist"></div><button class="btn solid cartbtn" id="cartbtn" type="button"></button></header>
+  <div id="app"><p class="muted">Loading…</p></div>
+</main>
+
+<script src="js/store_items.js"></script>
+<script src="js/nav.js"></script>
+<script>window.addEventListener('DOMContentLoaded',()=>buildNav('store.html'));</script>
+<script>
+(function(){
+  'use strict';
+  const app = document.getElementById('app'), tabsEl = document.getElementById('tabs'), cartBtn = document.getElementById('cartbtn');
+  const ITEMS = Array.isArray(window.STORE_ITEMS) ? window.STORE_ITEMS : [];
+  const CATS = [...new Set(ITEMS.map(i => i.cat))];
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  let S = null, tab = ['shop','mine','theirs'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'shop', busy = false, error = null;
+  let cart = [], filter = { cat: 'All', q: '' }, drafts = {}, askOpen = {};
+  try{ cart = JSON.parse(localStorage.getItem('store_cart_v1') || '[]').filter(c => c && c.name); }catch(e){}
+  const saveCart = () => { try{ localStorage.setItem('store_cart_v1', JSON.stringify(cart)); }catch(e){} };
+
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; };
+  const btn = (label, cls, fn, disabled) => { const b = el('button', 'btn ' + (cls || ''), label); b.type = 'button'; if(fn) b.onclick = fn; if(disabled) b.disabled = true; return b; };
+  const fmt = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+
+  async function api(path, method, body){
+    const r = await fetch(path, { method: method || 'GET', headers: body ? { 'Content-Type': 'application/json' } : undefined, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' });
+    let data = null; try{ data = await r.json(); }catch(e){}
+    if(!r.ok){ const e = new Error((data && data.error) || 'Something went wrong (' + r.status + ')'); e.status = r.status; throw e; }
+    return data;
+  }
+  const typing = () => { const a = document.activeElement; return a && app.contains(a) && (a.tagName === 'TEXTAREA' || a.tagName === 'INPUT'); };
+  async function load(){
+    try{ S = await api('/api/store'); error = null; if(!typing()) render(); }
+    catch(e){
+      if(S) return;
+      app.replaceChildren(el('p', 'muted', e.status === 401 || e.status === 403 ? 'You need to be signed in through Cloudflare Access for this to load. It can’t work in a local preview.' : e.status === 404 ? 'The store isn’t switched on yet: the updated Worker (with the /api/store route) still needs deploying.' : 'Couldn’t reach the store. Check your connection and refresh.'));
+    }
+  }
+  async function act(fn){ if(busy) return; busy = true; error = null; try{ await fn(); }catch(e){ error = e.message; } busy = false; render(); }
+
+  // ---- shop ----
+  const inCart = (key) => cart.some(c => c.key === key);
+  function toggle(key, name, cat){ const i = cart.findIndex(c => c.key === key); if(i >= 0) cart.splice(i, 1); else cart.push({ key, name, cat, note: '' }); saveCart(); render(); }
+  function shopView(){
+    const wrap = el('div', 'shop'), main = el('div'), tb = el('div', 'toolbar');
+    const q = el('input', 'search'); q.type = 'search'; q.placeholder = 'Search'; q.setAttribute('aria-label', 'Search the shop'); q.value = filter.q;
+    q.oninput = () => { filter.q = q.value; renderGrid(); };
+    tb.appendChild(q);
+    ['All', ...CATS].forEach(c => { const b = el('button', 'chip', c); b.type = 'button'; b.setAttribute('aria-pressed', filter.cat === c); b.onclick = () => { filter.cat = c; render(); }; tb.appendChild(b); });
+    main.appendChild(tb);
+    const grid = el('div', 'items'); main.appendChild(grid);
+    function renderGrid(){
+      grid.replaceChildren();
+      const cu = el('div', 'custom'); cu.appendChild(el('b', '', 'Custom item'));
+      const nm = el('input'); nm.placeholder = 'What do you want?'; nm.maxLength = 80; nm.setAttribute('aria-label', 'Custom item name');
+      const ct = el('select'); ct.setAttribute('aria-label', 'Custom item category'); [...CATS, 'Other'].forEach(c => { const o = el('option', '', c); o.value = c; ct.appendChild(o); }); ct.value = 'Other';
+      const add = () => { const v = nm.value.trim(); if(!v) return; cart.push({ key: 'custom-' + Date.now() + Math.random().toString(36).slice(2, 6), name: v, cat: ct.value, note: '' }); saveCart(); render(); };
+      nm.onkeydown = (e) => { if(e.key === 'Enter'){ e.preventDefault(); add(); } };
+      cu.append(nm, ct, btn('Add to cart', '', add)); grid.appendChild(cu);
+      const needle = filter.q.trim().toLowerCase();
+      ITEMS.filter(i => (filter.cat === 'All' || i.cat === filter.cat) && (!needle || (i.name + ' ' + i.cat).toLowerCase().includes(needle))).forEach(i => {
+        const on = inCart(i.id), c = el('div', 'item' + (on ? ' in' : ''));
+        c.appendChild(el('b', '', i.name)); c.appendChild(el('span', 'cat', i.cat)); if(i.last) c.appendChild(el('span', 'last', 'Last: ' + i.last));
+        c.appendChild(btn(on ? '✓ In cart' : 'Add', on ? 'solid' : '', () => toggle(i.id, i.name, i.cat))); grid.appendChild(c);
+      });
+    }
+    renderGrid(); wrap.appendChild(main);
+
+    const aside = el('aside', 'aside'); const h = el('h2', '', 'Cart'); h.appendChild(el('span', 'c muted', String(cart.length))); aside.appendChild(h);
+    if(!cart.length) aside.appendChild(el('p', 'empty', '–'));
+    cart.forEach((c, i) => {
+      const r = el('div', 'crow'), t = el('div', 't'); t.appendChild(el('div', '', c.name)); const x = el('button', 'x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Remove ' + c.name); x.onclick = () => { cart.splice(i, 1); saveCart(); render(); }; t.appendChild(x); r.appendChild(t);
+      const n = el('input'); n.placeholder = 'Note (optional)'; n.maxLength = 120; n.value = c.note || ''; n.setAttribute('aria-label', 'Note for ' + c.name); n.oninput = () => { c.note = n.value; saveCart(); }; r.appendChild(n); aside.appendChild(r);
+    });
+    aside.appendChild(btn(busy ? 'Sending…' : 'Send ' + (cart.length || '') + (cart.length === 1 ? ' request' : ' requests'), 'solid', () => act(async () => {
+      S = await api('/api/store/request', 'POST', { items: cart.map(c => ({ name: c.name, cat: c.cat, note: c.note })) }); cart = []; saveCart(); tab = 'mine'; location.hash = 'mine';
+    }), busy || !cart.length));
+    wrap.appendChild(aside); return wrap;
+  }
+
+  // ---- requests ----
+  function reqCard(r, kind){
+    const other = cap(S.other), c = el('div', 'rq' + (r.status === 'declined' || (r.bought) ? ' done' : ''));
+    const top = el('div', 'top'); top.appendChild(el('b', 'nm', r.name)); top.appendChild(el('span', 'meta', r.cat + ' · ' + fmt(r.upd))); c.appendChild(top);
+    if(r.note) c.appendChild(el('div', 'note', r.note));
+    if(r.thread.length){ const th = el('div', 'thread'); r.thread.forEach(m => { const d = el('div', 'msg'); d.appendChild(el('span', 'who', m.by === S.me ? 'You' : other)); d.appendChild(document.createTextNode(m.text)); th.appendChild(d); }); c.appendChild(th); }
+    const post = (path, extra) => act(async () => { S = await api(path, 'POST', Object.assign({ id: r.id }, extra)); });
+    const area = (ph) => { const t = el('textarea'); t.placeholder = ph; t.maxLength = 300; t.value = drafts[r.id] || ''; t.setAttribute('aria-label', ph); t.oninput = () => { drafts[r.id] = t.value; }; return t; };
+    if(kind === 'theirs' && r.status === 'pending'){
+      const a = el('div', 'acts'); a.append(btn('Accept', 'ok', () => post('/api/store/respond', { action: 'accept' })), btn('Decline', 'bad', () => post('/api/store/respond', { action: 'decline' })), btn('Ask', '', () => { askOpen[r.id] = !askOpen[r.id]; render(); }));
+      c.appendChild(a);
+      if(askOpen[r.id]){ c.appendChild(area('Your question')); const a2 = el('div', 'acts'); a2.append(btn('Send', 'solid', () => post('/api/store/respond', { action: 'ask', note: drafts[r.id] || '' }).then(() => { delete drafts[r.id]; delete askOpen[r.id]; render(); })), btn('Cancel', '', () => { delete askOpen[r.id]; render(); })); c.appendChild(a2); }
+    }
+    if(kind === 'mine' && r.status === 'asked'){
+      c.appendChild(area('Your reply')); const a = el('div', 'acts'); a.appendChild(btn('Send reply', 'solid', () => post('/api/store/reply', { note: drafts[r.id] || '' }).then(() => { delete drafts[r.id]; render(); }))); c.appendChild(a);
+    }
+    if(kind === 'theirs' && r.status === 'accepted'){
+      const l = el('label', 'tick'), cb = el('input'); cb.type = 'checkbox'; cb.checked = !!r.bought; cb.onchange = () => post('/api/store/bought', { bought: cb.checked });
+      l.append(cb, document.createTextNode('Bought')); const lock = el('span', '', '🔒'); lock.title = 'Only you can see this'; l.appendChild(lock); c.appendChild(l);
+    }
+    return c;
+  }
+  function requestsView(kind){
+    const other = cap(S.other), list = S.requests.filter(r => kind === 'mine' ? r.mine : !r.mine);
+    const cols = kind === 'mine'
+      ? [['Needs your reply', r => r.status === 'asked', true], ['Waiting on ' + other, r => r.status === 'pending'], ['Accepted', r => r.status === 'accepted'], ['Declined', r => r.status === 'declined']]
+      : [['To answer', r => r.status === 'pending', true], ['Waiting on ' + other, r => r.status === 'asked'], ['Accepted', r => r.status === 'accepted'], ['Declined', r => r.status === 'declined']];
+    const wrap = el('div', 'cols');
+    cols.forEach(([title, f, action]) => {
+      let rows = list.filter(f); const col = el('section', 'col' + (action && rows.length ? ' act' : ''));
+      if(title === 'Accepted' && kind === 'theirs') rows.sort((a, b) => (a.bought - b.bought) || a.cat.localeCompare(b.cat) || a.name.localeCompare(b.name));
+      const h = el('h2', '', title); h.appendChild(el('span', 'c', String(rows.length))); col.appendChild(h);
+      if(!rows.length) col.appendChild(el('div', 'empty', '–')); rows.forEach(r => col.appendChild(reqCard(r, kind)));
+      wrap.appendChild(col);
+    });
+    return wrap;
+  }
+
+  function render(){
+    if(!S) return;
+    const mineAct = S.requests.filter(r => r.mine && r.status === 'asked').length, theirsAct = S.requests.filter(r => !r.mine && r.status === 'pending').length;
+    tabsEl.replaceChildren(...[['shop', 'Shop', 0], ['mine', 'My requests', mineAct], ['theirs', cap(S.other) + '’s requests', theirsAct]].map(([k, l, n]) => {
+      const b = el('button', 'tab', l); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', tab === k); if(n) b.appendChild(el('span', 'n', String(n)));
+      b.onclick = () => { tab = k; location.hash = k; render(); }; return b;
+    }));
+    cartBtn.textContent = '🛒 ' + cart.length; cartBtn.onclick = () => { tab = 'shop'; location.hash = 'shop'; render(); };
+    const out = document.createDocumentFragment();
+    if(error) out.appendChild(el('div', 'banner', error));
+    out.appendChild(tab === 'shop' ? shopView() : requestsView(tab));
+    app.replaceChildren(out);
+  }
+  window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if(['shop','mine','theirs'].includes(h) && h !== tab){ tab = h; render(); } });
+  setInterval(() => { if(!document.hidden && !busy) load(); }, 60000);   // see the other person's answers without refreshing
+  document.addEventListener('visibilitychange', () => { if(!document.hidden && !busy) load(); });
+  load();
+})();
+</script>
+</body>
+</html>
