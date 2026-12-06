@@ -19,7 +19,7 @@ export const CFG = {
   REMIND_HOURS: [18, 20, 22],     // automatic reminders if not done yet (UK hours). [] turns them off
   NAG_COOLDOWN_S: 300,            // Ann can nag at most once every 5 minutes...
   NAG_MAX_PER_DAY: 10,            // ...and 10 times a day
-  TRIP: '2027-08-01',             // EDIT ME: the Netherlands trip (countdown on the page)
+  TRIP: '2027-08-04',             // EDIT ME: the Netherlands trip (countdown on the page)
   SITE: 'https://besties.tristanwalmsley49.workers.dev',
 };
 
@@ -129,7 +129,7 @@ export async function handleDutch(request, env, user, url) {
     await env.BESTIES_KV.put('dutch:days', JSON.stringify(days));
     if (body.done && live) {   // tell Ann (push only, so her inbox isn't spammed daily). Never before launch.
       const s = stats(days, today);
-      await sendPush(env, 'ann', { title: '🇳🇱 Tristan did his Dutch!', message: `Lesson done ✅  Streak: ${s.current} day${s.current === 1 ? '' : 's'} 🔥`, tags: ['white_check_mark'] });
+      await sendPush(env, 'ann', { title: 'Tristan did his Dutch!', message: `Lesson done!  Streak: ${s.current} day${s.current === 1 ? '' : 's'} 🔥`, tags: ['white_check_mark'] });
     }
     return json(await state(env, who, preview));
   }
@@ -147,8 +147,8 @@ export async function handleDutch(request, env, user, url) {
     nags.push({ at: new Date().toISOString(), note, ...(preview ? { test: true } : {}) });
     await env.BESTIES_KV.put('dutch:nags:' + now.day, JSON.stringify(nags), { expirationTtl: 259200 });
     const [nl, en] = pick(nags.length - 1), msg = `${nl}\n(${en})` + (note ? `\n\nAnn says: "${note}"` : '');
-    const sent = { push: await sendPush(env, 'tristan', { title: preview ? '🇳🇱 Ann is nagging you (preview)' : '🇳🇱 Ann is nagging you', message: msg, priority: nags.length >= 3 ? 5 : 4, tags: ['rotating_light', 'owl'] }),
-                   email: await sendEmail(env, 'tristan', { subject: `🇳🇱 ${nl}`, message: msg }) };
+    const sent = { push: await sendPush(env, 'tristan', { title: preview ? 'Ann is nagging you (preview)' : 'Ann is nagging you', message: msg, priority: nags.length >= 3 ? 5 : 4, tags: ['rotating_light', 'owl'] }),
+                   email: await sendEmail(env, 'tristan', { subject: `${nl}`, message: msg }) };
     return json({ ...(await state(env, who, preview)), sent });
   }
 
@@ -162,8 +162,8 @@ export async function handleDutch(request, env, user, url) {
   if (p === '/api/dutch/test' && post) {   // Tristan only: check the phone/email are wired up
     if (user !== 'tristan') return json({ error: 'forbidden' }, 403);
     const msg = 'Test nag: if you can read this, the Dutch accountability system works.\n(Ann will be thrilled.)';
-    return json({ sent: { push: await sendPush(env, 'tristan', { title: '🇳🇱 Test nag', message: msg, tags: ['test_tube'] }),
-                          email: await sendEmail(env, 'tristan', { subject: '🇳🇱 Test nag from Besties Technologies', message: msg }) } });
+    return json({ sent: { push: await sendPush(env, 'tristan', { title: 'Test nag', message: msg, tags: ['test_tube'] }),
+                          email: await sendEmail(env, 'tristan', { subject: 'Test nag from Besties Technologies', message: msg }) } });
   }
   return json({ error: 'not found' }, 404);
 }
@@ -182,7 +182,7 @@ export async function runReminders(env, at = new Date()) {
     : last ? 'Laatste kans vandaag!\n(Last chance today!)'
     : n === 0 ? 'Hallo Tristan! Tijd voor je Nederlandse les.\n(Hello Tristan! Time for your Dutch lesson.)' : 'Je Nederlandse les wacht nog steeds...\n(Your Dutch lesson is still waiting...)';
   await env.BESTIES_KV.put('dutch:rem:' + now.day, JSON.stringify([...sentHours, now.hour]), { expirationTtl: 259200 });
-  const push = await sendPush(env, 'tristan', { title: '🇳🇱 Dutch time', message, priority: last ? 5 : 3, tags: ['flag-nl'] });
-  const email = last ? await sendEmail(env, 'tristan', { subject: '🇳🇱 Don’t lose your Dutch streak', message }) : false;
+  const push = await sendPush(env, 'tristan', { title: 'Dutch time', message, priority: last ? 5 : 3, tags: ['flag-nl'] });
+  const email = last ? await sendEmail(env, 'tristan', { subject: 'Don’t lose your Dutch streak', message }) : false;
   return { push, email };
 }
