@@ -83,6 +83,9 @@ textarea::placeholder{color:rgba(250,244,232,.45)}
 .chan{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-top:1px dashed rgba(255,255,255,.14)}
 .chan:first-of-type{border-top:none}
 .pill{font-family:var(--font-hand);font-size:1.05rem}.pill.on{color:var(--ok)}.pill.off{color:#ffb35c}
+.preview{background:color-mix(in srgb,var(--nl-blue) 40%,transparent);border:1px solid var(--nl-blue);padding:.8rem 1rem;margin-top:1rem;font-size:.98rem}
+.preview a,.preview button{color:var(--gold-light)}
+.wrapped{text-align:center;padding:2.2rem 1rem}.wrapped .gift{font-size:3rem}
 .sig{display:block;text-align:right;font-family:var(--font-hand);font-size:1.3rem;color:var(--tan);margin-top:2rem}
 .pop{position:fixed;pointer-events:none;z-index:50;font-size:1.6rem;animation:pop 1.3s ease-out forwards}
 @keyframes pop{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
@@ -116,13 +119,15 @@ textarea::placeholder{color:rgba(250,244,232,.45)}
   const PRAISE = ['Goed gedaan!','Top!','Prima!','Geweldig!','Lekker bezig!'];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let S = null, notice = null, busy = false, tick = null;
+  const AS = new URLSearchParams(location.search).get('as') === 'ann' ? 'as=ann' : '';   // Tristan-only preview of Ann's side; the SERVER checks who is asking
+  const withAs = (path) => AS ? path + (path.includes('?') ? '&' : '?') + AS : path;
 
   const el = (tag, cls, text) => { const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; };
   const card = (title) => { const c = el('section', 'card'); if(title) c.appendChild(el('h2', '', title)); return c; };
   const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
 
   async function api(path, method, body){
-    const r = await fetch(path, { method: method || 'GET', headers: body ? { 'Content-Type': 'application/json' } : undefined, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' });
+    const r = await fetch(withAs(path), { method: method || 'GET', headers: body ? { 'Content-Type': 'application/json' } : undefined, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' });
     let data = null; try { data = await r.json(); } catch(e) {}
     if(!r.ok){ const e = new Error((data && data.error) || 'Something went wrong (' + r.status + ')'); e.status = r.status; throw e; }
     return data;
@@ -181,8 +186,15 @@ textarea::placeholder{color:rgba(250,244,232,.45)}
 
   function render(){
     if(!S) return;
+    if(S.notLive){ const w = card(); w.classList.add('wrapped'); w.appendChild(el('div', 'gift', '🎁')); w.appendChild(el('h2', '', 'Something is being wrapped…')); w.appendChild(el('p', 'muted', 'This page isn’t open yet. Check back soon ♡')); app.replaceChildren(w); return; }
     const me = S.me, tristan = me === 'tristan', root = document.createDocumentFragment();
 
+    if(S.preview){
+      const pv = el('div', 'preview'); pv.appendChild(document.createTextNode('👀 Previewing Ann’s side. Only you can see this. Her nag button sends the nag to your own phone and email, marked as a preview. '));
+      const x = el('a', '', 'Exit preview'); x.href = 'dutch.html'; pv.appendChild(x); pv.appendChild(document.createTextNode(' · '));
+      const c = el('button', 'link-btn', 'Clear test nags'); c.type = 'button'; c.style.margin = '0'; c.onclick = async () => { try{ S = await api('/api/dutch/cleartests', 'POST', {}); notice = null; }catch(e){ notice = { err: true, text: e.message }; } render(); };
+      pv.appendChild(c); root.appendChild(pv);
+    }
     // streak hero
     const hero = card(); hero.classList.add('hero');
     const fl = el('div', 'flame' + (S.current ? '' : ' out'), '🔥'); fl.setAttribute('aria-hidden', 'true');
@@ -216,7 +228,7 @@ textarea::placeholder{color:rgba(250,244,232,.45)}
     }
     if(notice) today.appendChild(el('div', 'msg' + (notice.err ? ' err' : ''), notice.text));
     if(S.nags.length){
-      const ul = el('ul', 'nags'); S.nags.forEach(n => { const li = el('li'); li.appendChild(el('span', 't', n.hm)); li.appendChild(document.createTextNode('Ann nagged' + (n.note ? ': “' + n.note + '”' : ' 😈'))); ul.appendChild(li); });
+      const ul = el('ul', 'nags'); S.nags.forEach(n => { const li = el('li'); li.appendChild(el('span', 't', n.hm)); li.appendChild(document.createTextNode((n.test ? '(test) ' : '') + 'Ann nagged' + (n.note ? ': “' + n.note + '”' : ' 😈'))); ul.appendChild(li); });
       today.appendChild(ul);
     }
     root.appendChild(today);

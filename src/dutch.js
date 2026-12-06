@@ -10,6 +10,9 @@
 //   NTFY_TOPIC_TRISTAN  phone pushes via the free ntfy app (treat the topic name like a password)
 //   NTFY_TOPIC_ANN      optional: pings Ann's phone when Tristan checks in
 //   RESEND_API_KEY      email via resend.com (RESEND_FROM optional)
+//   DUTCH_LIVE          set to 'yes' on launch day. Until then Ann just sees "something's being wrapped" and is never notified.
+//
+// Preview: Tristan can open dutch.html?as=ann to see and use Ann's side. Decided here, on the server, and only for Tristan.
 
 export const CFG = {
   TZ: 'Europe/London',            // the day rolls over at midnight UK time
@@ -92,57 +95,68 @@ const loadDays = (env) => getJson(env, 'dutch:days', {});
 const loadNags = (env, day) => getJson(env, 'dutch:nags:' + day, []);
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 
-async function state(env, user) {
+async function state(env, who, preview) {
   const now = parts(new Date()), days = await loadDays(env), nags = await loadNags(env, now.day), st = stats(days, now.day);
-  const last = nags.length ? Date.parse(nags[nags.length - 1].at) : 0;
+  const last = nags.length ? Date.parse(nags[nags.length - 1].at) : 0, real = nags.filter((n) => !n.test).length;
   const wait = Math.max(0, Math.ceil((last + CFG.NAG_COOLDOWN_S * 1000 - Date.now()) / 1000));
   return {
-    me: user, today: now.day, now: now.hm, ...st,
+    me: who, preview: !!preview, today: now.day, now: now.hm, ...st,
     doneAt: days[now.day] ? ukHM(days[now.day]) : null,
     days: Object.keys(days).sort().slice(-400),
-    nags: nags.map((n) => ({ hm: ukHM(n.at), note: n.note || '' })),
-    nagWait: wait, nagsLeft: Math.max(0, CFG.NAG_MAX_PER_DAY - nags.length),
+    nags: nags.map((n) => ({ hm: ukHM(n.at), note: n.note || '', test: !!n.test })),
+    nagWait: wait, nagsLeft: Math.max(0, CFG.NAG_MAX_PER_DAY - real),
     trip: { date: CFG.TRIP, daysLeft: Math.max(0, daysBetween(now.day, CFG.TRIP)) },
-    channels: user === 'tristan' ? channelsFor(env, 'tristan') : undefined,   // never shown to Ann
+    channels: who === 'tristan' ? channelsFor(env, 'tristan') : undefined,   // never shown to Ann
   };
 }
 
 export async function handleDutch(request, env, user, url) {
   const p = url.pathname, post = request.method === 'POST';
-  if (p === '/api/dutch' && request.method === 'GET') return json(await state(env, user));
+  // ?as=ann works ONLY when the verified user is Tristan. Ann can never use it to act as Tristan.
+  const preview = user === 'tristan' && url.searchParams.get('as') === 'ann', who = preview ? 'ann' : user;
+  const live = env.DUTCH_LIVE === 'yes';
+  if (who === 'ann' && !live && !preview) return request.method === 'GET' ? json({ me: 'ann', notLive: true }) : json({ error: 'not live yet' }, 403);
+  if (p === '/api/dutch' && request.method === 'GET') return json(await state(env, who, preview));
 
   if (p === '/api/dutch/checkin' && post) {   // Tristan only. Today only: no back-filling, that's the point.
-    if (user !== 'tristan') return json({ error: 'only Tristan can tick this off' }, 403);
+    if (who !== 'tristan') return json({ error: 'only Tristan can tick this off' }, 403);
     let body = null; try { body = JSON.parse(await request.text()); } catch (e) {}
     if (!body || typeof body.done !== 'boolean') return json({ error: 'bad request' }, 400);
     const today = parts(new Date()).day, days = await loadDays(env), was = !!days[today];
     if (body.done && !was) days[today] = new Date().toISOString();
     else if (!body.done && was) delete days[today];
-    else return json(await state(env, user));
+    else return json(await state(env, who, preview));
     await env.BESTIES_KV.put('dutch:days', JSON.stringify(days));
-    if (body.done) {   // tell Ann (push only, so her inbox isn't spammed daily)
+    if (body.done && live) {   // tell Ann (push only, so her inbox isn't spammed daily). Never before launch.
       const s = stats(days, today);
       await sendPush(env, 'ann', { title: '🇳🇱 Tristan did his Dutch!', message: `Lesson done ✅  Streak: ${s.current} day${s.current === 1 ? '' : 's'} 🔥`, tags: ['white_check_mark'] });
     }
-    return json(await state(env, user));
+    return json(await state(env, who, preview));
   }
 
   if (p === '/api/dutch/nag' && post) {   // Ann only. Only while he hasn't done today's lesson.
-    if (user !== 'ann') return json({ error: 'only Ann can nag' }, 403);
+    if (who !== 'ann') return json({ error: 'only Ann can nag' }, 403);
     let body = null; try { body = JSON.parse(await request.text()); } catch (e) {}
     const note = String((body && body.note) || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 120);
     const now = parts(new Date()), days = await loadDays(env);
     if (days[now.day]) return json({ error: 'He already did it today!' }, 409);
     const nags = await loadNags(env, now.day);
-    if (nags.length >= CFG.NAG_MAX_PER_DAY) return json({ error: 'That is plenty of nagging for one day.' }, 429);
+    if (nags.filter((n) => !n.test).length >= CFG.NAG_MAX_PER_DAY) return json({ error: 'That is plenty of nagging for one day.' }, 429);
     const last = nags.length ? Date.parse(nags[nags.length - 1].at) : 0;
     if (Date.now() - last < CFG.NAG_COOLDOWN_S * 1000) return json({ error: 'Let him breathe for a minute, then nag again.' }, 429);
-    nags.push({ at: new Date().toISOString(), note });
+    nags.push({ at: new Date().toISOString(), note, ...(preview ? { test: true } : {}) });
     await env.BESTIES_KV.put('dutch:nags:' + now.day, JSON.stringify(nags), { expirationTtl: 259200 });
     const [nl, en] = pick(nags.length - 1), msg = `${nl}\n(${en})` + (note ? `\n\nAnn says: "${note}"` : '');
-    const sent = { push: await sendPush(env, 'tristan', { title: '🇳🇱 Ann is nagging you', message: msg, priority: nags.length >= 3 ? 5 : 4, tags: ['rotating_light', 'owl'] }),
+    const sent = { push: await sendPush(env, 'tristan', { title: preview ? '🇳🇱 Ann is nagging you (preview)' : '🇳🇱 Ann is nagging you', message: msg, priority: nags.length >= 3 ? 5 : 4, tags: ['rotating_light', 'owl'] }),
                    email: await sendEmail(env, 'tristan', { subject: `🇳🇱 ${nl}`, message: msg }) };
-    return json({ ...(await state(env, user)), sent });
+    return json({ ...(await state(env, who, preview)), sent });
+  }
+
+  if (p === '/api/dutch/cleartests' && post) {   // Tristan only: remove the test nags made while previewing
+    if (user !== 'tristan') return json({ error: 'forbidden' }, 403);
+    const day = parts(new Date()).day, nags = (await loadNags(env, day)).filter((n) => !n.test);
+    await env.BESTIES_KV.put('dutch:nags:' + day, JSON.stringify(nags), { expirationTtl: 259200 });
+    return json(await state(env, who, preview));
   }
 
   if (p === '/api/dutch/test' && post) {   // Tristan only: check the phone/email are wired up
