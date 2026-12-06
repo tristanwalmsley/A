@@ -28,6 +28,25 @@ await t('empty / oversized / unnamed carts rejected; long text trimmed', async (
 });
 await t('only the two of them can use it', async () => { assert.equal((await api(env(), 'stranger', '/api/store')).status, 403); });
 
+console.log('quantity and orders');
+await t('items in one cart share an order (batch); a later cart is a different order', async () => {
+  const e = env(); const r1 = await send(e, 'tristan', 'A', 'B'); const r2 = await send(e, 'tristan', 'C');
+  const b = (r, name) => byName(r, name).batch; assert.equal(b(r1, 'A'), b(r1, 'B')); assert.notEqual(b(r2, 'C'), b(r2, 'A'));
+});
+await t('quantity defaults to 1, is clamped to 1..99, and junk becomes 1', async () => {
+  const e = env(); const r = await api(e, 'tristan', '/api/store/request', 'POST', { items: [{ name: 'a', qty: 3 }, { name: 'b' }, { name: 'c', qty: 500 }, { name: 'd', qty: -4 }, { name: 'e', qty: 'x' }, { name: 'f', qty: 2.9 }] });
+  assert.deepEqual(['a', 'b', 'c', 'd', 'e', 'f'].map((n) => byName(r, n).qty), [3, 1, 99, 1, 1, 2]);
+});
+await t('accept-all: recipient accepts only the still-pending items of that order, nothing else', async () => {
+  const e = env(); const r1 = await send(e, 'tristan', 'A', 'B', 'C'), batch = byName(r1, 'A').batch; await send(e, 'tristan', 'Other order');
+  const idB = byName(r1, 'B').id; await api(e, 'ann', '/api/store/respond', 'POST', { id: idB, action: 'decline' });
+  const idC = byName(r1, 'C').id; await api(e, 'ann', '/api/store/respond', 'POST', { id: idC, action: 'ask', note: 'q?' });
+  assert.equal((await api(e, 'tristan', '/api/store/accept-all', 'POST', { batch })).data.requests.filter((x) => x.status === 'accepted').length, 0);   // requester can't
+  const r = await api(e, 'ann', '/api/store/accept-all', 'POST', { batch });
+  assert.deepEqual(['A', 'B', 'C', 'Other order'].map((n) => byName(r, n).status), ['accepted', 'declined', 'asked', 'pending']);
+  assert.equal((await api(e, 'ann', '/api/store/accept-all', 'POST', { batch: '../x' })).status, 400);
+});
+
 console.log('accept / decline / ask loop');
 await t('recipient accepts; cannot answer twice; requester cannot answer their own request', async () => {
   const e = env(); const id = (await send(e, 'tristan', 'A')).data.requests[0].id;
