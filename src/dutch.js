@@ -1,4 +1,4 @@
-// Dutch streak: Tristan checks in once a day; Ann can see it and nag him (push + email). Imported by src/index.js.
+// Dutch streak: Tristan checks in once a day; Ann can see it and nag him (push + email to TRISTAN only; nothing is ever sent to Ann). Imported by src/index.js.
 // Identity is decided by index.js from Cloudflare Access, so Tristan-only / Ann-only checks here are server-side.
 //
 // KV keys (separate keys so Tristan's check-ins, Ann's nags and the cron never overwrite each other):
@@ -8,9 +8,7 @@
 //
 // Optional secrets (the page works without them, it just can't notify):
 //   NTFY_TOPIC_TRISTAN  phone pushes via the free ntfy app (treat the topic name like a password)
-//   NTFY_TOPIC_ANN      optional: pings Ann's phone when Tristan checks in
 //   RESEND_API_KEY      email via resend.com (RESEND_FROM optional)
-//   DUTCH_LIVE          set to 'yes' on launch day. Until then Ann just sees "something's being wrapped" and is never notified.
 //
 // Preview: Tristan can open dutch.html?as=ann to see and use Ann's side. Decided here, on the server, and only for Tristan.
 
@@ -19,7 +17,8 @@ export const CFG = {
   REMIND_HOURS: [18, 20, 22],     // automatic reminders if not done yet (UK hours). [] turns them off
   NAG_COOLDOWN_S: 300,            // Ann can nag at most once every 5 minutes...
   NAG_MAX_PER_DAY: 10,            // ...and 10 times a day
-  TRIP: '2027-08-04',             // EDIT ME: the Netherlands trip (countdown on the page)
+  START: '2026-12-07',            // first day of the calendar
+  TRIP: '2027-08-04',             // the Netherlands (last day of the calendar + countdown)
   SITE: 'https://besties.tristanwalmsley49.workers.dev',
 };
 
@@ -105,6 +104,7 @@ async function state(env, who, preview) {
     days: Object.keys(days).sort().slice(-400),
     nags: nags.map((n) => ({ hm: ukHM(n.at), note: n.note || '', test: !!n.test })),
     nagWait: wait, nagsLeft: Math.max(0, CFG.NAG_MAX_PER_DAY - real),
+    start: CFG.START, span: daysBetween(CFG.START, CFG.TRIP) + 1,
     trip: { date: CFG.TRIP, daysLeft: Math.max(0, daysBetween(now.day, CFG.TRIP)) },
     channels: who === 'tristan' ? channelsFor(env, 'tristan') : undefined,   // never shown to Ann
   };
@@ -114,8 +114,6 @@ export async function handleDutch(request, env, user, url) {
   const p = url.pathname, post = request.method === 'POST';
   // ?as=ann works ONLY when the verified user is Tristan. Ann can never use it to act as Tristan.
   const preview = user === 'tristan' && url.searchParams.get('as') === 'ann', who = preview ? 'ann' : user;
-  const live = env.DUTCH_LIVE === 'yes';
-  if (who === 'ann' && !live && !preview) return request.method === 'GET' ? json({ me: 'ann', notLive: true }) : json({ error: 'not live yet' }, 403);
   if (p === '/api/dutch' && request.method === 'GET') return json(await state(env, who, preview));
 
   if (p === '/api/dutch/checkin' && post) {   // Tristan only. Today only: no back-filling, that's the point.
@@ -127,10 +125,6 @@ export async function handleDutch(request, env, user, url) {
     else if (!body.done && was) delete days[today];
     else return json(await state(env, who, preview));
     await env.BESTIES_KV.put('dutch:days', JSON.stringify(days));
-    if (body.done && live) {   // tell Ann (push only, so her inbox isn't spammed daily). Never before launch.
-      const s = stats(days, today);
-      await sendPush(env, 'ann', { title: 'Tristan did his Dutch!', message: `Lesson done!  Streak: ${s.current} day${s.current === 1 ? '' : 's'} 🔥`, tags: ['white_check_mark'] });
-    }
     return json(await state(env, who, preview));
   }
 
@@ -147,8 +141,8 @@ export async function handleDutch(request, env, user, url) {
     nags.push({ at: new Date().toISOString(), note, ...(preview ? { test: true } : {}) });
     await env.BESTIES_KV.put('dutch:nags:' + now.day, JSON.stringify(nags), { expirationTtl: 259200 });
     const [nl, en] = pick(nags.length - 1), msg = `${nl}\n(${en})` + (note ? `\n\nAnn says: "${note}"` : '');
-    const sent = { push: await sendPush(env, 'tristan', { title: preview ? 'Ann is nagging you (preview)' : 'Ann is nagging you', message: msg, priority: nags.length >= 3 ? 5 : 4, tags: ['rotating_light', 'owl'] }),
-                   email: await sendEmail(env, 'tristan', { subject: `${nl}`, message: msg }) };
+    const sent = { push: await sendPush(env, 'tristan', { title: preview ? '🇳🇱 Ann is nagging you (preview)' : '🇳🇱 Ann is nagging you', message: msg, priority: nags.length >= 3 ? 5 : 4, tags: ['rotating_light', 'owl'] }),
+                   email: await sendEmail(env, 'tristan', { subject: `🇳🇱 ${nl}`, message: msg }) };
     return json({ ...(await state(env, who, preview)), sent });
   }
 
@@ -162,8 +156,8 @@ export async function handleDutch(request, env, user, url) {
   if (p === '/api/dutch/test' && post) {   // Tristan only: check the phone/email are wired up
     if (user !== 'tristan') return json({ error: 'forbidden' }, 403);
     const msg = 'Test nag: if you can read this, the Dutch accountability system works.\n(Ann will be thrilled.)';
-    return json({ sent: { push: await sendPush(env, 'tristan', { title: 'Test nag', message: msg, tags: ['test_tube'] }),
-                          email: await sendEmail(env, 'tristan', { subject: 'Test nag from Besties Technologies', message: msg }) } });
+    return json({ sent: { push: await sendPush(env, 'tristan', { title: '🇳🇱 Test nag', message: msg, tags: ['test_tube'] }),
+                          email: await sendEmail(env, 'tristan', { subject: '🇳🇱 Test nag from Besties Technologies', message: msg }) } });
   }
   return json({ error: 'not found' }, 404);
 }
@@ -182,7 +176,7 @@ export async function runReminders(env, at = new Date()) {
     : last ? 'Laatste kans vandaag!\n(Last chance today!)'
     : n === 0 ? 'Hallo Tristan! Tijd voor je Nederlandse les.\n(Hello Tristan! Time for your Dutch lesson.)' : 'Je Nederlandse les wacht nog steeds...\n(Your Dutch lesson is still waiting...)';
   await env.BESTIES_KV.put('dutch:rem:' + now.day, JSON.stringify([...sentHours, now.hour]), { expirationTtl: 259200 });
-  const push = await sendPush(env, 'tristan', { title: 'Dutch time', message, priority: last ? 5 : 3, tags: ['flag-nl'] });
-  const email = last ? await sendEmail(env, 'tristan', { subject: 'Don’t lose your Dutch streak', message }) : false;
+  const push = await sendPush(env, 'tristan', { title: '🇳🇱 Dutch time', message, priority: last ? 5 : 3, tags: ['flag-nl'] });
+  const email = last ? await sendEmail(env, 'tristan', { subject: '🇳🇱 Don’t lose your Dutch streak', message }) : false;
   return { push, email };
 }

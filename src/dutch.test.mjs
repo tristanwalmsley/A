@@ -5,7 +5,7 @@ import { stats, addDays, handleDutch, runReminders, CFG } from './dutch.js';
 let n = 0; const t = async (name, fn) => { await fn(); n++; console.log('  ok', name); };
 const kv = () => { const m = new Map(); return { get: async (k) => m.get(k) ?? null, put: async (k, v) => { m.set(k, v); }, m }; };
 const calls = []; globalThis.fetch = async (url, init) => { calls.push({ url, body: JSON.parse(init.body) }); return { ok: true }; };
-const env = (extra = {}) => ({ BESTIES_KV: kv(), TRISTAN_EMAIL: 't@x.com', ANN_EMAIL: 'a@x.com', DUTCH_LIVE: 'yes', ...extra });
+const env = (extra = {}) => ({ BESTIES_KV: kv(), TRISTAN_EMAIL: 't@x.com', ANN_EMAIL: 'a@x.com', ...extra });
 const api = (e, user, path, method = 'GET', body) => handleDutch(new Request('https://x' + path, { method, body: body === undefined ? undefined : JSON.stringify(body) }), e, user, new URL('https://x' + path)).then(async (r) => ({ status: r.status, data: await r.json() }));
 const today = new Intl.DateTimeFormat('en-CA', { timeZone: CFG.TZ }).format(new Date());
 const mk = (...ds) => Object.fromEntries(ds.map((d) => [d, 'x']));
@@ -18,6 +18,12 @@ await t('missing a whole day resets to 0', () => assert.equal(stats(mk('2026-12-
 await t('best streak is remembered after a reset', () => { const s = stats(mk('2026-11-01', '2026-11-02', '2026-11-03', '2026-12-06'), '2026-12-06'); assert.equal(s.best, 3); assert.equal(s.current, 1); });
 await t('month/year boundaries and leap day', () => { assert.equal(addDays('2026-12-31', 1), '2027-01-01'); assert.equal(addDays('2028-02-28', 1), '2028-02-29'); assert.equal(stats(mk('2026-12-31', '2027-01-01'), '2027-01-01').current, 2); });
 
+console.log('calendar span');
+await t('calendar runs 7 Dec 2026 to 4 Aug 2027 = 241 days; trip countdown is correct', async () => {
+  const r = (await api(env(), 'tristan', '/api/dutch')).data; assert.equal(r.start, '2026-12-07'); assert.equal(r.trip.date, '2027-08-04'); assert.equal(r.span, 241);
+  assert.equal(r.trip.daysLeft, Math.max(0, Math.round((Date.parse('2027-08-04') - Date.parse(r.today)) / 864e5)));
+});
+
 console.log('check-in');
 await t('Ann cannot check in for Tristan', async () => { const e = env(); assert.equal((await api(e, 'ann', '/api/dutch/checkin', 'POST', { done: true })).status, 403); assert.equal(e.BESTIES_KV.m.size, 0); });
 await t('Tristan checks in; idempotent; can undo', async () => {
@@ -27,10 +33,9 @@ await t('Tristan checks in; idempotent; can undo', async () => {
   r = await api(e, 'tristan', '/api/dutch/checkin', 'POST', { done: false }); assert.equal(r.data.doneToday, false); assert.equal(r.data.total, 0);
 });
 await t('bad body rejected', async () => assert.equal((await api(env(), 'tristan', '/api/dutch/checkin', 'POST', { done: 'yes' })).status, 400));
-await t('Ann gets a push on completion, Tristan does not', async () => {
-  calls.length = 0; const e = env({ NTFY_TOPIC_ANN: 'annT', NTFY_TOPIC_TRISTAN: 'triT' });
-  await api(e, 'tristan', '/api/dutch/checkin', 'POST', { done: true });
-  assert.equal(calls.length, 1); assert.equal(calls[0].body.topic, 'annT');
+await t('ticking sends NOTHING to anyone (Ann is never notified, even if a topic existed)', async () => {
+  calls.length = 0; const e = env({ NTFY_TOPIC_ANN: 'annT', NTFY_TOPIC_TRISTAN: 'triT', RESEND_API_KEY: 'k' });
+  await api(e, 'tristan', '/api/dutch/checkin', 'POST', { done: true }); assert.equal(calls.length, 0);
 });
 
 console.log('nagging');
@@ -50,13 +55,8 @@ await t('works with no secrets configured (reports nothing sent, no crash)', asy
 await t('channel status is hidden from Ann', async () => { const e = env({ NTFY_TOPIC_TRISTAN: 'x' }); assert.equal((await api(e, 'ann', '/api/dutch')).data.channels, undefined); assert.equal((await api(e, 'tristan', '/api/dutch')).data.channels.push, true); });
 await t('network failure never throws', async () => { const f = globalThis.fetch; globalThis.fetch = async () => { throw new Error('down'); }; const r = await api(env({ NTFY_TOPIC_TRISTAN: 'x', RESEND_API_KEY: 'k' }), 'ann', '/api/dutch/nag', 'POST', {}); globalThis.fetch = f; assert.equal(r.status, 200); assert.deepEqual(r.data.sent, { push: false, email: false }); });
 
-console.log('preview (?as=ann) and not-live gate');
-await t('before launch Ann only sees "not live", and gets no data or actions', async () => {
-  const e = env({ DUTCH_LIVE: undefined }); const g = await api(e, 'ann', '/api/dutch'); assert.deepEqual(g.data, { me: 'ann', notLive: true });
-  assert.equal((await api(e, 'ann', '/api/dutch/nag', 'POST', {})).status, 403);
-});
-await t('before launch, Tristan ticking sends Ann nothing', async () => { calls.length = 0; const e = env({ DUTCH_LIVE: undefined, NTFY_TOPIC_ANN: 'annT' }); await api(e, 'tristan', '/api/dutch/checkin', 'POST', { done: true }); assert.equal(calls.length, 0); });
-await t('Tristan can preview Ann\'s side before launch', async () => { const r = await api(env({ DUTCH_LIVE: undefined }), 'tristan', '/api/dutch?as=ann'); assert.equal(r.data.me, 'ann'); assert.equal(r.data.preview, true); assert.equal(r.data.channels, undefined); });
+console.log('preview (?as=ann) and nobody-but-Tristan-is-notified');
+await t('Tristan can preview Ann\'s side', async () => { const r = await api(env(), 'tristan', '/api/dutch?as=ann'); assert.equal(r.data.me, 'ann'); assert.equal(r.data.preview, true); assert.equal(r.data.channels, undefined); });
 await t('SECURITY: Ann cannot use ?as=tristan (or ?as=ann) to act as Tristan', async () => {
   const e = env(); const r = await api(e, 'ann', '/api/dutch/checkin?as=tristan', 'POST', { done: true }); assert.equal(r.status, 403); assert.equal(e.BESTIES_KV.m.size, 0);
   assert.equal((await api(e, 'ann', '/api/dutch?as=tristan')).data.me, 'ann'); assert.equal((await api(e, 'ann', '/api/dutch?as=ann')).data.preview, false);
@@ -67,7 +67,7 @@ await t('in preview Tristan cannot tick as Ann, but can nag as Ann', async () =>
 });
 await t('without ?as=ann Tristan still cannot nag himself', async () => assert.equal((await api(env(), 'tristan', '/api/dutch/nag', 'POST', {})).status, 403));
 await t('preview nags go to Tristan\'s own phone, labelled preview, and do not use up the daily cap', async () => {
-  calls.length = 0; const e = env({ NTFY_TOPIC_TRISTAN: 'triT', NTFY_TOPIC_ANN: 'annT' }); const key = 'dutch:nags:' + today;
+  calls.length = 0; const e = env({ NTFY_TOPIC_TRISTAN: 'triT' }); const key = 'dutch:nags:' + today;
   await e.BESTIES_KV.put(key, JSON.stringify(Array.from({ length: CFG.NAG_MAX_PER_DAY }, () => ({ at: '2000-01-01T00:00:00Z', test: true }))));
   const r = await api(e, 'tristan', '/api/dutch/nag?as=ann', 'POST', {}); assert.equal(r.status, 200); assert.equal(calls.length, 1);
   assert.equal(calls[0].body.topic, 'triT'); assert.match(calls[0].body.title, /preview/); assert.equal(r.data.nagsLeft, CFG.NAG_MAX_PER_DAY);
