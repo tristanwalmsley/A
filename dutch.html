@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dutch Streak 🇳🇱 · Besties ♡</title>
+<script src="js/bestie_storage.js"></script>
+<link rel="icon" type="image/x-icon" href="media/shared/images/site_icon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Caveat:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/themes.css">
+<script src="js/theme.js"></script>
+<style>
+:root{--nav-menu-bg:#2a1a0e;--nav-menu-fg:var(--warm);--nav-menu-border:rgba(255,255,255,.18);--nav-menu-hover:rgba(255,255,255,.09);--nav-accent:var(--gold);--page-bg:var(--deep);--grain-opacity:.714;
+  --nl-red:#ae1c28;--nl-blue:#21468b;--ok:#6fae6a}
+.dz{max-width:720px;margin:0 auto;padding:0 1.2rem 5rem;position:relative;z-index:1;color:var(--cream)}
+.dz-flag{height:6px;background:linear-gradient(90deg,var(--nl-red) 0 33.3%,#fff 33.3% 66.6%,var(--nl-blue) 66.6%);margin-bottom:0}
+.dz-head{text-align:center;padding:2.6rem 0 1.2rem}
+.dz-head h1{font-family:var(--font-display);font-style:italic;font-weight:400;font-size:clamp(1.9rem,5vw,2.9rem);color:var(--cream)}
+.dz-head p{font-family:var(--font-hand);font-size:1.2rem;color:var(--tan);margin-top:.3rem}
+.card{background:color-mix(in srgb,var(--paper) 7%,transparent);border:1px solid rgba(255,255,255,.12);padding:1.3rem 1.4rem;margin-top:1.1rem}
+.card h2{font-family:var(--font-display);font-weight:400;font-style:italic;font-size:1.25rem;color:var(--cream);margin-bottom:.7rem}
+.muted{color:var(--tan);font-size:.98rem}
+
+/* streak hero */
+.hero{text-align:center;padding:1.8rem 1rem 1.5rem}
+.flame{font-size:3.2rem;line-height:1;display:inline-block;filter:drop-shadow(0 0 18px rgba(255,150,40,.6));animation:flick 1.8s ease-in-out infinite}
+.flame.out{filter:grayscale(1) opacity(.45);animation:none}
+@keyframes flick{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.08) rotate(2deg)}}
+.big{font-family:var(--font-display);font-weight:700;font-size:clamp(4rem,16vw,6.5rem);line-height:1;color:var(--gold-light);margin:.2rem 0 .1rem}
+.big small{display:block;font:italic 400 1.15rem var(--font-display);color:var(--tan);letter-spacing:.04em;margin-top:.4rem}
+.status{margin-top:.8rem;font-family:var(--font-hand);font-size:1.35rem}
+.status.ok{color:var(--ok)}.status.risk{color:#ffb35c}
+
+/* today / actions */
+.btn-do{display:block;width:100%;font-family:var(--font-display);font-weight:700;font-size:1.3rem;padding:1.1rem 1rem;background:var(--gold);color:var(--deep);border:none;cursor:pointer;box-shadow:5px 5px 0 var(--brown);transition:transform .15s,box-shadow .15s}
+.btn-do:hover:not(:disabled){background:var(--gold-hover);transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--brown)}
+.btn-do:focus-visible,.btn-nag:focus-visible,.link-btn:focus-visible,textarea:focus-visible{outline:3px solid var(--gold-light);outline-offset:3px}
+.btn-do:disabled,.btn-nag:disabled{opacity:.6;cursor:default}
+.done-box{text-align:center;padding:.4rem 0}
+.done-box .tick{font-size:2.4rem;color:var(--ok)}
+.done-box b{display:block;font-family:var(--font-display);font-size:1.35rem;color:var(--cream);margin:.2rem 0}
+.link-btn{background:none;border:none;color:var(--tan);text-decoration:underline;cursor:pointer;font:inherit;font-size:.9rem;margin-top:.6rem}
+.btn-nag{display:block;width:100%;font-family:var(--font-display);font-weight:700;font-size:1.2rem;padding:1rem;background:var(--nl-red);color:#fff;border:none;cursor:pointer;box-shadow:5px 5px 0 #5c0e15;margin-top:.7rem;transition:transform .15s,box-shadow .15s}
+.btn-nag:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:7px 7px 0 #5c0e15}
+textarea{width:100%;font:inherit;font-size:1rem;padding:.7rem .8rem;background:color-mix(in srgb,var(--paper) 10%,transparent);color:var(--cream);border:1px solid rgba(255,255,255,.2);resize:vertical;min-height:3.2rem}
+textarea::placeholder{color:rgba(250,244,232,.45)}
+.fine{font-size:.88rem;color:var(--tan);margin-top:.55rem}
+.msg{margin-top:.8rem;padding:.6rem .8rem;background:color-mix(in srgb,var(--gold) 16%,transparent);border-left:3px solid var(--gold);font-size:1rem}
+.msg.err{background:color-mix(in srgb,var(--nl-red) 25%,transparent);border-color:var(--nl-red)}
+.nags{list-style:none;margin-top:.9rem}
+.nags li{padding:.45rem 0;border-top:1px dashed rgba(255,255,255,.14);font-size:1rem}
+.nags .t{font-family:var(--font-hand);color:var(--gold-light);margin-right:.4rem}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.1rem}
+.stat{background:color-mix(in srgb,var(--paper) 7%,transparent);border:1px solid rgba(255,255,255,.12);padding:1rem .5rem;text-align:center}
+.stat b{display:block;font-family:var(--font-display);font-size:1.9rem;color:var(--gold-light)}
+.stat span{font-size:.9rem;color:var(--tan)}
+
+/* heatmap */
+.heat-wrap{overflow-x:auto;padding-bottom:.3rem}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:4px;width:max-content;margin:0 auto}
+.cell{width:clamp(11px,3vw,19px);height:clamp(11px,3vw,19px);background:rgba(255,255,255,.08);border-radius:3px}
+.cell.done{background:var(--gold)}
+.cell.miss{background:rgba(255,255,255,.05)}
+.cell.today{outline:2px solid var(--cream);outline-offset:1px}
+.cell.fut{visibility:hidden}
+.legend{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:.8rem;font-size:.85rem;color:var(--tan)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:.3rem;vertical-align:-1px}
+
+/* milestones */
+.miles{display:flex;flex-wrap:wrap;gap:.6rem}
+.mile{flex:1 1 64px;text-align:center;padding:.7rem .3rem;border:1px dashed rgba(255,255,255,.2);opacity:.45}
+.mile b{display:block;font-family:var(--font-display);font-size:1.4rem}
+.mile span{font-size:.8rem;color:var(--tan)}
+.mile.got{opacity:1;border:1px solid var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent)}
+.mile.got b{color:var(--gold-light)}
+
+.chan{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-top:1px dashed rgba(255,255,255,.14)}
+.chan:first-of-type{border-top:none}
+.pill{font-family:var(--font-hand);font-size:1.05rem}.pill.on{color:var(--ok)}.pill.off{color:#ffb35c}
+.sig{display:block;text-align:right;font-family:var(--font-hand);font-size:1.3rem;color:var(--tan);margin-top:2rem}
+.pop{position:fixed;pointer-events:none;z-index:50;font-size:1.6rem;animation:pop 1.3s ease-out forwards}
+@keyframes pop{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+@media(prefers-reduced-motion:reduce){.flame{animation:none}.pop{display:none}}
+@media(max-width:480px){.stat b{font-size:1.5rem}.card{padding:1.1rem 1rem}}
+</style>
+</head>
+<body>
+<nav id="site-nav">
+  <a href="index.html" class="nav-brand">Besties ♡</a>
+  <div class="nav-links"></div>
+</nav>
+<div class="dz-flag" aria-hidden="true"></div>
+<main class="dz" id="main">
+  <header class="dz-head">
+    <h1>Tristan's Dutch Streak</h1>
+    <p>Hallo. Hoe gaat het? &nbsp;·&nbsp; one lesson a day, with Ann watching</p>
+  </header>
+  <div id="app"><div class="card muted" style="text-align:center">Loading the streak…</div></div>
+  <span class="sig">Bestie Tristan xo</span>
+</main>
+
+<script src="js/nav.js"></script>
+<script>window.addEventListener('DOMContentLoaded',()=>buildNav('dutch.html'));</script>
+<script>
+(function(){
+  'use strict';
+  const app = document.getElementById('app');
+  const MILES = [[3,'a start'],[7,'one week'],[14,'two weeks'],[30,'one month'],[60,'two months'],[100,'100 days'],[200,'200 days']];
+  const PRAISE = ['Goed gedaan!','Top!','Prima!','Geweldig!','Lekker bezig!'];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let S = null, notice = null, busy = false, tick = null;
+
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; };
+  const card = (title) => { const c = el('section', 'card'); if(title) c.appendChild(el('h2', '', title)); return c; };
+  const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+
+  async function api(path, method, body){
+    const r = await fetch(path, { method: method || 'GET', headers: body ? { 'Content-Type': 'application/json' } : undefined, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' });
+    let data = null; try { data = await r.json(); } catch(e) {}
+    if(!r.ok) throw new Error((data && data.error) || 'Something went wrong (' + r.status + ')');
+    return data;
+  }
+  async function load(){ try{ S = await api('/api/dutch'); render(); }catch(e){ if(S) return; const c = card(); c.appendChild(el('p', 'muted', 'Couldn’t reach the streak right now. Make sure you’re logged in, then refresh.')); app.replaceChildren(c); } }
+
+  function confetti(){
+    if(reduce) return;
+    const em = ['🇳🇱','🔥','🧡','🌷','✨'];
+    for(let i = 0; i < 18; i++){
+      const p = el('span', 'pop', em[i % em.length]); const a = Math.random() * Math.PI * 2, d = 90 + Math.random() * 190;
+      p.style.left = '50%'; p.style.top = '40%'; p.style.setProperty('--dx', Math.cos(a) * d + 'px'); p.style.setProperty('--dy', Math.sin(a) * d - 60 + 'px'); p.style.setProperty('--r', (Math.random() * 360 - 180) + 'deg');
+      document.body.appendChild(p); setTimeout(() => p.remove(), 1400);
+    }
+  }
+
+  async function checkin(done){
+    if(busy) return; busy = true; notice = null; render();
+    try{ const was = S.doneToday; S = await api('/api/dutch/checkin', 'POST', { done }); if(done && !was) confetti(); }
+    catch(e){ notice = { err: true, text: e.message }; }
+    busy = false; render();
+  }
+  async function nag(){
+    if(busy) return; busy = true; notice = null; render();
+    const note = (document.getElementById('nag-note') || {}).value || '';
+    try{
+      const r = await api('/api/dutch/nag', 'POST', { note }); S = r;
+      const s = r.sent || {}, where = [s.push && 'his phone', s.email && 'his inbox'].filter(Boolean).join(' and ');
+      notice = { text: where ? 'Nag delivered to ' + where + ' 😈' : 'Nag logged, but no phone or email notifications are connected yet, so he only sees it on this page.' };
+    }catch(e){ notice = { err: true, text: e.message }; try{ S = await api('/api/dutch'); }catch(_){} }
+    busy = false; render();
+  }
+  async function testNag(){
+    if(busy) return; busy = true; notice = null; render();
+    try{ const r = await api('/api/dutch/test', 'POST', {}); const s = r.sent || {}; notice = { text: (s.push || s.email) ? 'Test sent to ' + [s.push && 'your phone', s.email && 'your inbox'].filter(Boolean).join(' and ') + '.' : 'Nothing went out. Notifications aren’t set up yet.', err: !(s.push || s.email) }; }
+    catch(e){ notice = { err: true, text: e.message }; }
+    busy = false; render();
+  }
+
+  function heatmap(){
+    const WEEKS = 20, done = new Set(S.days), first = S.first || S.days[0] || S.today;
+    const d0 = new Date(S.today + 'T12:00:00Z'), dow = (d0.getUTCDay() + 6) % 7;   // Monday = 0
+    const start = new Date(d0); start.setUTCDate(start.getUTCDate() - dow - (WEEKS - 1) * 7);
+    const grid = el('div', 'heat'); grid.setAttribute('role', 'img'); grid.setAttribute('aria-label', 'Calendar of the last ' + WEEKS + ' weeks. Gold squares are days with a Dutch lesson done.');
+    for(let i = 0; i < WEEKS * 7; i++){
+      const d = new Date(start); d.setUTCDate(start.getUTCDate() + i); const key = d.toISOString().slice(0, 10), c = el('i', 'cell');
+      if(key > S.today) c.classList.add('fut');
+      else if(done.has(key)) c.classList.add('done');
+      else if(key >= first) c.classList.add('miss');
+      if(key === S.today) c.classList.add('today');
+      c.title = d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }) + (done.has(key) ? ' ✓' : '');
+      grid.appendChild(c);
+    }
+    const w = el('div', 'heat-wrap'); w.appendChild(grid); return w;
+  }
+
+  function render(){
+    if(!S) return;
+    const me = S.me, tristan = me === 'tristan', root = document.createDocumentFragment();
+
+    // streak hero
+    const hero = card(); hero.classList.add('hero');
+    const fl = el('div', 'flame' + (S.current ? '' : ' out'), '🔥'); fl.setAttribute('aria-hidden', 'true');
+    const big = el('div', 'big', String(S.current)); big.appendChild(el('small', '', S.current === 1 ? 'day streak' : 'day streak'));
+    const st = el('div', 'status ' + (S.doneToday ? 'ok' : S.atRisk ? 'risk' : ''), S.doneToday ? 'Safe for today ✓' : S.atRisk ? (tristan ? 'Do today’s lesson to keep it alive!' : 'Tristan hasn’t done his lesson yet today…') : (tristan ? 'No streak right now. Start a new one today!' : 'No streak right now.'));
+    hero.append(fl, big, st); root.appendChild(hero);
+
+    // today
+    const today = card('Today');
+    if(tristan){
+      if(S.doneToday){
+        const b = el('div', 'done-box'); b.appendChild(el('div', 'tick', '✓'));
+        b.appendChild(el('b', '', PRAISE[new Date(S.today).getDate() % PRAISE.length] + ' Lesson done at ' + S.doneAt));
+        b.appendChild(el('div', 'muted', 'Ann can see it. See you tomorrow.'));
+        const u = el('button', 'link-btn', 'Ticked it by mistake? Undo'); u.type = 'button'; u.disabled = busy; u.onclick = () => { if(confirm('Undo today’s tick?')) checkin(false); };
+        b.appendChild(u); today.appendChild(b);
+      } else {
+        const b = el('button', 'btn-do', busy ? 'Saving…' : 'I did my Dutch lesson today ✓'); b.type = 'button'; b.disabled = busy; b.onclick = () => checkin(true);
+        today.appendChild(b); today.appendChild(el('p', 'fine', 'Honour system, but Ann sees the time you tick it. Do the actual lesson first.'));
+      }
+    } else {
+      if(S.doneToday){
+        const b = el('div', 'done-box'); b.appendChild(el('div', 'tick', '✓')); b.appendChild(el('b', '', 'Tristan did his Dutch at ' + S.doneAt)); b.appendChild(el('div', 'muted', 'No nagging needed today. Reward: a very smug “goed gedaan”.')); today.appendChild(b);
+      } else {
+        today.appendChild(el('p', '', 'Nothing yet today. It’s ' + S.now + ' in the UK.'));
+        const ta = el('textarea'); ta.id = 'nag-note'; ta.maxLength = 120; ta.placeholder = 'Add a personal message (optional)'; ta.setAttribute('aria-label', 'Optional message to include in the nag'); ta.value = (document.getElementById('nag-note') || {}).value || '';
+        today.appendChild(ta);
+        const b = el('button', 'btn-nag'); b.type = 'button'; b.id = 'nag-btn'; b.onclick = nag; today.appendChild(b);
+        today.appendChild(el('p', 'fine', 'Sends a loud notification to his phone and an email. ' + (S.nagsLeft > 0 ? plural(S.nagsLeft, 'nag') + ' left today.' : 'That’s your lot for today.')));
+      }
+    }
+    if(notice) today.appendChild(el('div', 'msg' + (notice.err ? ' err' : ''), notice.text));
+    if(S.nags.length){
+      const ul = el('ul', 'nags'); S.nags.forEach(n => { const li = el('li'); li.appendChild(el('span', 't', n.hm)); li.appendChild(document.createTextNode('Ann nagged' + (n.note ? ': “' + n.note + '”' : ' 😈'))); ul.appendChild(li); });
+      today.appendChild(ul);
+    }
+    root.appendChild(today);
+
+    // stats
+    const stats = el('div', 'stats');
+    [[S.best, 'best streak'], [S.total, 'lessons done'], [S.trip.daysLeft, 'days to the Netherlands']].forEach(([v, l]) => { const s = el('div', 'stat'); s.append(el('b', '', String(v)), el('span', '', l)); stats.appendChild(s); });
+    root.appendChild(stats);
+
+    // heatmap
+    const h = card('The last 20 weeks'); h.appendChild(heatmap());
+    const lg = el('div', 'legend'); lg.innerHTML = '<span><i style="background:var(--gold)"></i>lesson done</span><span><i style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15)"></i>missed</span><span><i style="background:transparent;outline:2px solid var(--cream)"></i>today</span>';
+    h.appendChild(lg); root.appendChild(h);
+
+    // milestones
+    const m = card('Milestones'); const row = el('div', 'miles');
+    MILES.forEach(([n, l]) => { const d = el('div', 'mile' + (S.best >= n ? ' got' : '')); d.append(el('b', '', String(n)), el('span', '', S.best >= n ? l + ' ✓' : l)); row.appendChild(d); });
+    m.appendChild(row); root.appendChild(m);
+
+    // Tristan's notification status
+    if(tristan && S.channels){
+      const n = card('Nag channels');
+      [['📱 Phone notifications', S.channels.push], ['✉️ Email', S.channels.email]].forEach(([l, on]) => { const r = el('div', 'chan'); r.append(el('span', '', l), el('span', 'pill ' + (on ? 'on' : 'off'), on ? 'connected' : 'not set up')); n.appendChild(r); });
+      if(S.channels.push || S.channels.email){ const t = el('button', 'link-btn', 'Send myself a test nag'); t.type = 'button'; t.disabled = busy; t.onclick = testNag; n.appendChild(t); }
+      else n.appendChild(el('p', 'fine', 'Until one is connected, Ann’s nags only show up on this page.'));
+      root.appendChild(n);
+    }
+    app.replaceChildren(root);
+    const hw = app.querySelector('.heat-wrap'); if(hw) hw.scrollLeft = hw.scrollWidth;   // newest weeks in view on small screens
+    updateNagBtn();
+  }
+
+  // nag button: live cooldown countdown
+  function updateNagBtn(){
+    const b = document.getElementById('nag-btn'); if(!b) return;
+    const w = S.nagWait, can = !busy && w <= 0 && S.nagsLeft > 0;
+    b.disabled = !can;
+    b.textContent = busy ? 'Nagging…' : S.nagsLeft <= 0 ? 'Enough nagging for today' : w > 0 ? 'Nag again in ' + Math.floor(w / 60) + ':' + String(w % 60).padStart(2, '0') : '😈 Nag him';
+  }
+  clearInterval(tick); tick = setInterval(() => { if(S && S.nagWait > 0){ S.nagWait--; updateNagBtn(); } }, 1000);
+
+  // keep it fresh so Ann sees a tick (and Tristan sees a nag) without refreshing
+  setInterval(() => { if(!document.hidden && !busy) load(); }, 60000);
+  document.addEventListener('visibilitychange', () => { if(!document.hidden && !busy) load(); });
+  load();
+})();
+</script>
+</body>
+</html>
