@@ -49,8 +49,17 @@ const NAV = [
       { href: 'our_journey.html', label: 'Our Journey' },
       { href: 'us.html',          label: 'Us' },
       { href: 'reasons.html',     label: 'Reasons ♡' },
+    ],
+  },
+  {
+    id: 'utility',
+    label: 'Utility',
+    glyph: '⚒️',
+    blurb: 'special interactive pages',
+    items: [
       { href: 'dutch.html',       label: 'Dutch Learning' },
       { href: 'store.html',       label: 'Supermarket' },
+      { href: 'shrine.html',      label: 'Shrine' },
     ],
   },
   {
