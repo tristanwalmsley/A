@@ -89,6 +89,7 @@ export default {
     const users = { [env.TRISTAN_EMAIL.toLowerCase()]: 'tristan', [env.ANN_EMAIL.toLowerCase()]: 'ann' };
     const user = email && users[email];
     if (!user) return json({ error: 'unauthorized' }, 401);
+    if (url.pathname.startsWith('/api/store')) return handleStore(request, env, user, url);
     if (url.pathname.startsWith('/api/dutch')) return handleDutch(request, env, user, url);
 
 
