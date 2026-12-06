@@ -49,6 +49,7 @@ const NAV = [
       { href: 'our_journey.html', label: 'Our Journey' },
       { href: 'us.html',          label: 'Us' },
       { href: 'reasons.html',     label: 'Reasons ♡' },
+      { href: 'dutch.html',       label: 'Dutch Learning' },
     ],
   },
   {
@@ -71,8 +72,8 @@ const NAV = [
     blurb: 'lots of silliness',
     items: [
       { href: 'tier_list.html', label: 'Tier Lists' },
-      { href: 'bestle.html', label: 'Bestle' },
-      { href: 'pairs.html', label: 'Pairs' },
+      { href: 'bestle.html',    label: 'Bestle' },
+      { href: 'pairs.html',     label: 'Pairs' },
       { href: 'snowglobe.html', label: 'Snow Globe' },
     ],
   },
@@ -92,7 +93,7 @@ const NAV = [
     glyph: '🕛',
     blurb: 'yearly recaps',
     items: [
-      { href: 'year_in_review.html', label: '2026 Wrapped' },
+      { href: 'year_in_review.html',  label: '2026 Wrapped' },
       { href: 'year_in_review2.html', label: '2027 Wrapped' },
     ],
   },
@@ -102,7 +103,7 @@ const NAV = [
     glyph: '🎄',
     blurb: 'the winter drop',
     items: [
-      { href: 'christmas_2026.html', label: 'Christmas 2026' },
+      { href: 'christmas_2026.html',       label: 'Christmas 2026' },
       { href: 'christmas_2026_gifts.html', label: 'Gifts' },
     ],
   },
