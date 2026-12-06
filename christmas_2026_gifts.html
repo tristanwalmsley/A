@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Besties ♡</title>
-<link rel="icon" type="image/x-icon" href="media/shared/images/site_icon.ico">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400;1,700&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
 :root{--gold:#f6dc7a;--red:#c0313a;--pine:#1f6b4a;--paper:#fffdf5;--ink:#3a2010}
@@ -446,6 +445,7 @@ function arrive(){st='idle';v=0;train.classList.remove('run');hiss(.3);tunnelAud
 function finish(){const i=cur;opened.add(i);try{localStorage.setItem('xmx2_open',JSON.stringify([...opened]))}catch(e){}
  $('ov').classList.remove('on');$('van').className='';$('van').innerHTML='';$('pm').classList.remove('on');$('pm').innerHTML='';document.documentElement.classList.remove('haunt');mmode=zoneS(i);
  chime();burst(innerWidth*.55,innerHeight*.5,90);hud();zT=1.15;
+ if(i==19)setTimeout(()=>say('👻 Unlocked: Phasmophobia. Find it under Fun in the menu.',8000),2500);
  if(i==N-1){st='end';setTimeout(finale,1200);return}
  st='wait';setTimeout(()=>{if(st=='wait'&&cur==i)goTo(i+1)},2000)}
 /* ================= main loop ================= */
