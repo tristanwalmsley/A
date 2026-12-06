@@ -14,6 +14,8 @@
 <style>
 :root{--nav-menu-bg:#2a1a0e;--nav-menu-fg:var(--warm);--nav-menu-border:rgba(255,255,255,.18);--nav-menu-hover:rgba(255,255,255,.09);--nav-accent:var(--gold);--page-bg:var(--deep);--grain-opacity:.714;
   --nl-red:#ae1c28;--nl-blue:#21468b;--ok:#6fae6a}
+.dz,.dz-bg{--cream:#faf4e8;--warm:#f0ddb8;--tan:#d4b483;--brown:#7a5230;--deep:#3a2010;--gold:#c8943a;--gold-hover:#e0a840;--gold-light:#e8b95a;--paper:#fffdf5}
+.dz-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0,#3d2614 0,#2a1a0e 55%,#1d1209 100%)}
 .dz{max-width:720px;margin:0 auto;padding:0 1.2rem 5rem;position:relative;z-index:1;color:var(--cream)}
 .dz-flag{height:6px;background:linear-gradient(90deg,var(--nl-red) 0 33.3%,#fff 33.3% 66.6%,var(--nl-blue) 66.6%);margin-bottom:0}
 .dz-head{text-align:center;padding:2.6rem 0 1.2rem}
@@ -93,6 +95,7 @@ textarea::placeholder{color:rgba(250,244,232,.45)}
   <a href="index.html" class="nav-brand">Besties ♡</a>
   <div class="nav-links"></div>
 </nav>
+<div class="dz-bg" aria-hidden="true"></div>
 <div class="dz-flag" aria-hidden="true"></div>
 <main class="dz" id="main">
   <header class="dz-head">
@@ -121,10 +124,10 @@ textarea::placeholder{color:rgba(250,244,232,.45)}
   async function api(path, method, body){
     const r = await fetch(path, { method: method || 'GET', headers: body ? { 'Content-Type': 'application/json' } : undefined, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' });
     let data = null; try { data = await r.json(); } catch(e) {}
-    if(!r.ok) throw new Error((data && data.error) || 'Something went wrong (' + r.status + ')');
+    if(!r.ok){ const e = new Error((data && data.error) || 'Something went wrong (' + r.status + ')'); e.status = r.status; throw e; }
     return data;
   }
-  async function load(){ try{ S = await api('/api/dutch'); render(); }catch(e){ if(S) return; const c = card(); c.appendChild(el('p', 'muted', 'Couldn’t reach the streak right now. Make sure you’re logged in, then refresh.')); app.replaceChildren(c); } }
+  async function load(){ try{ S = await api('/api/dutch'); render(); }catch(e){ if(S) return; const why = e.status === 401 || e.status === 403 ? 'You need to be signed in through Cloudflare Access for this to load. It can’t work in a local preview.' : e.status === 404 ? 'The streak service isn’t switched on yet: the updated Worker (with the /api/dutch route) still needs deploying.' : 'Couldn’t reach the streak right now. Check your connection and refresh.'; const c = card(); c.appendChild(el('p', 'muted', why)); app.replaceChildren(c); } }
 
   function confetti(){
     if(reduce) return;
