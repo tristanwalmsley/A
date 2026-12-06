@@ -26,64 +26,38 @@ html[data-tone="dark"]{
 [hidden]{display:none!important}
 
 /* ==========================================================================
-   THE TOP: one big airmail POSTCARD.
-   Left = the message (the letter, on ruled lines). Right = the address side: the photo as a perforated
-   stamp, the postmark and its wavy cancellation lines, then who it is for. The card has its own paper,
-   so it reads the same at noon and at midnight.
-   (.top-text is made transparent with display:contents so its children join the card's grid.)
+   THE TOP: a big, confident hello that sits straight on the sky.
+   Huge name, the photo in an arch, the letter as a note under it. Because it sits on the moving sky,
+   its colours follow html[data-tone] (set by ambient.js): light text at night, dark text by day.
+   (.top-text is made transparent with display:contents so its children join the grid.)
    ========================================================================== */
-.top{--card-pad:clamp(1.4rem,3.4vw,3rem);position:relative;max-width:1140px;width:calc(100% - 2rem);margin:3.4rem auto 0;padding:var(--card-pad);
-  display:grid;grid-template-columns:minmax(0,1.18fr) 2px minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:clamp(1.4rem,3.4vw,3.2rem);row-gap:0;align-items:start;justify-items:stretch;
-  background:
-    radial-gradient(ellipse 70% 60% at 0 0,color-mix(in srgb,var(--gold) 14%,transparent),transparent 70%),
-    linear-gradient(180deg,var(--paper),color-mix(in srgb,var(--warm) 38%,var(--paper)));
-  border:14px solid transparent;border-image:repeating-linear-gradient(135deg,var(--rose) 0 18px,var(--paper) 18px 28px,var(--sage) 28px 46px,var(--paper) 46px 56px) 14;
-  background-clip:padding-box;box-shadow:0 30px 60px -18px color-mix(in srgb,var(--deep) 55%,transparent),0 3px 0 color-mix(in srgb,var(--tan) 60%,transparent)}
+.top{position:relative;max-width:1240px;width:100%;margin:0 auto;padding:clamp(2.4rem,6vw,5.2rem) clamp(1.2rem,4vw,2.5rem) clamp(1rem,3vw,2rem);
+  display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-rows:auto auto auto 1fr;column-gap:clamp(2rem,6vw,6rem);row-gap:0;align-items:start;justify-items:start}
 .top-text{display:contents}
-.top::before{content:'';grid-column:2;grid-row:1 / -1;align-self:stretch;margin:.4rem 0;background:repeating-linear-gradient(180deg,color-mix(in srgb,var(--brown) 40%,transparent) 0 8px,transparent 8px 15px)}
 
-/* the message, on ruled lines */
-.top .letter{grid-column:1;grid-row:1 / -1;max-width:none;width:auto;margin:0;padding:0;background:none;border:0;box-shadow:none;text-align:left;
-  --ln:2.3rem;background-image:repeating-linear-gradient(180deg,transparent 0 calc(var(--ln) - 1.5px),color-mix(in srgb,var(--tan) 75%,transparent) calc(var(--ln) - 1.5px) var(--ln));background-position:0 .2rem}
-.top .letter::before{display:none}
-.top .letter .td-cap{display:none}
-.top .letter p{font-family:var(--font-hand);font-size:1.62rem;line-height:var(--ln);margin:0 0 var(--ln);color:var(--deep)}
-.top .letter p:first-child{font-size:2rem;font-weight:700;color:var(--rose)}
-.top .letter-sig{font-size:2.5rem;line-height:var(--ln);margin-top:.2rem}
-.top .letter-corner{position:absolute;right:0;bottom:0;border-color:var(--rose);outline-color:color-mix(in srgb,var(--rose) 50%,transparent);background:color-mix(in srgb,var(--paper) 70%,transparent)}
+.hello{grid-column:1;grid-row:1;margin:0;font-family:var(--font-display);font-weight:700;font-size:clamp(3.5rem,9.4vw,8.6rem);line-height:.9;letter-spacing:-.04em;color:var(--pg-ink);text-shadow:var(--pg-shadow);text-align:left;opacity:0;animation:fadeUp .8s ease .5s forwards}
+.hello .amp{display:block}
+.since{grid-column:1;grid-row:2;margin:1.5rem 0 0;font-size:clamp(1.7rem,2.7vw,2.3rem);line-height:1.1;color:var(--pg-accent);text-shadow:var(--pg-shadow);text-align:left}
+.td-greeting{grid-column:1;grid-row:3;margin:.5rem 0 0;font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.2;color:var(--pg-accent);text-shadow:var(--pg-shadow);text-align:left;text-wrap:balance}
+.top .letter{grid-column:1;grid-row:4;margin:2.4rem 0 0;max-width:500px;width:100%;text-align:left}
 
-/* the stamp (the photo) */
-.top .stamp-wrap{grid-column:3;grid-row:1;justify-self:end;margin:0 .4rem 0 0;position:relative}
-.top .stamp{width:min(250px,56vw);height:min(300px,67vw);border:0;padding:13px;background:var(--paper);overflow:visible;box-shadow:none;transform:none;
-  --pf:14px;--pr:4px;
-  -webkit-mask:radial-gradient(circle at 50% 0,#0000 var(--pr),#000 calc(var(--pr) + .6px)) 0 0/var(--pf) 100% round no-repeat,radial-gradient(circle at 50% 100%,#0000 var(--pr),#000 calc(var(--pr) + .6px)) 0 0/var(--pf) 100% round no-repeat,radial-gradient(circle at 0 50%,#0000 var(--pr),#000 calc(var(--pr) + .6px)) 0 0/100% var(--pf) no-repeat round,radial-gradient(circle at 100% 50%,#0000 var(--pr),#000 calc(var(--pr) + .6px)) 0 0/100% var(--pf) no-repeat round;
-  -webkit-mask-composite:source-in;
-  mask:radial-gradient(circle at 50% 0,#0000 var(--pr),#000 calc(var(--pr) + .6px)) 0 0/var(--pf) 100% round no-repeat,radial-gradient(circle at 50% 100%,#0000 var(--pr),#000 calc(var(--pr) + .6px)) 0 0/var(--pf) 100% round no-repeat,radial-gradient(circle at 0 50%,#0000 var(--pr),#000 calc(var(--pr) + .6px)) 0 0/100% var(--pf) no-repeat round,radial-gradient(circle at 100% 50%,#0000 var(--pr),#000 calc(var(--pr) + .6px)) 0 0/100% var(--pf) no-repeat round;
-  mask-composite:intersect}
+/* the photo, in an arch, with an offset outline behind it */
+.top .stamp-wrap{grid-column:2;grid-row:1 / -1;align-self:center;justify-self:center;margin:0;position:relative;isolation:isolate}
+.top .stamp{width:min(390px,78vw);height:auto;aspect-ratio:4 / 5.3;padding:0;border:11px solid var(--paper);border-radius:999px 999px 16px 16px;overflow:hidden;background:var(--paper);box-shadow:0 36px 64px -24px rgba(0,0,0,.6);transform:none}
+.top .stamp:hover{transform:none}
 .top .stamp::before{display:none}
-.top .stamp-img{border-radius:2px}
-.top .stamp-wrap::before{content:'';position:absolute;inset:6px 4px -4px;z-index:-1;background:rgba(0,0,0,.001);box-shadow:0 18px 30px -6px color-mix(in srgb,var(--deep) 55%,transparent)}
-/* postmark overlapping the stamp's corner, with wavy cancellation lines trailing off it */
-.top .postmark{top:auto;bottom:-26px;left:-70px;right:auto;width:104px;height:104px;border-width:3px;border-color:color-mix(in srgb,var(--rose-dark) 80%,transparent);z-index:3;transform:rotate(-14deg)}
-.top .postmark-text{font-size:.78rem;color:var(--rose-dark)}
-.top .stamp-wrap::after{content:'';position:absolute;z-index:2;left:-190px;bottom:-4px;width:230px;height:70px;pointer-events:none;opacity:.7;transform:rotate(-8deg);
-  background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 230 70' fill='none' stroke='%237d1a20' stroke-width='3' stroke-linecap='round'><path d='M2 12Q22 0 42 12T82 12T122 12T162 12T202 12T228 12'/><path d='M2 30Q22 18 42 30T82 30T122 30T162 30T202 30T228 30'/><path d='M2 48Q22 36 42 48T82 48T122 48T162 48T202 48T228 48'/></svg>") center/100% 100% no-repeat}
+.top .stamp-img{object-position:center 35%}
+.top .stamp-wrap::before{content:'';position:absolute;z-index:-1;inset:0;transform:translate(20px,20px);border:2px solid var(--pg-accent);border-radius:999px 999px 16px 16px;opacity:.85}
+.top .postmark{top:auto;bottom:46px;left:-48px;right:auto;width:102px;height:102px;border-width:3px;border-color:var(--rose-dark);background:color-mix(in srgb,var(--paper) 92%,transparent);z-index:3;transform:rotate(-16deg)}
+.top .postmark-text{font-size:.76rem;color:var(--rose-dark)}
 
-/* the address: who it is for */
-.hello{grid-column:3;grid-row:2;margin:2.4rem 0 0;padding-bottom:.45rem;border-bottom:2px solid color-mix(in srgb,var(--deep) 30%,transparent);font-family:var(--font-display);font-weight:700;font-size:clamp(2.3rem,4.3vw,3.7rem);line-height:1.02;letter-spacing:-.02em;color:var(--deep);text-shadow:none;text-align:left}
-.since{grid-column:3;grid-row:3;margin:.3rem 0 0;padding-bottom:.35rem;border-bottom:2px solid color-mix(in srgb,var(--deep) 30%,transparent);font-size:1.7rem;color:var(--rose);text-shadow:none;text-align:left}
-.td-greeting{grid-column:3;grid-row:4;margin:.3rem 0 0;padding-bottom:.35rem;border-bottom:2px solid color-mix(in srgb,var(--deep) 30%,transparent);font-size:1.45rem;color:var(--rose-dark);text-shadow:none;text-align:left;text-wrap:balance;align-self:start}
-
-@media (max-width:859px){
-  .top{grid-template-columns:1fr;grid-template-rows:none;row-gap:0;margin-top:2.2rem}
-  .top::before{display:none}
-  .top .stamp-wrap{grid-column:1;grid-row:auto;justify-self:center;margin:.2rem 0 0;order:1}
-  .hello{grid-column:1;grid-row:auto;order:2;margin-top:2.2rem;text-align:center}
-  .since{grid-column:1;grid-row:auto;order:3;text-align:center}
-  .td-greeting{grid-column:1;grid-row:auto;order:4;text-align:center;margin-bottom:1.6rem}
-  .top .letter{grid-column:1;grid-row:auto;order:5;padding-bottom:3.4rem}
-  .top .postmark{left:-24px;bottom:-30px;width:88px;height:88px}
-  .top .stamp-wrap::after{left:-140px;width:170px;height:52px}
+@media (max-width:899px){
+  .top{grid-template-columns:1fr;grid-template-rows:none;row-gap:0;padding-top:2.4rem}
+  .hello,.since,.td-greeting,.top .letter,.top .stamp-wrap{grid-column:1}
+  .hello{grid-row:1}.since{grid-row:2;margin-top:1rem}.td-greeting{grid-row:3}
+  .top .stamp-wrap{grid-row:4;margin:2.6rem auto 0;justify-self:center}
+  .top .letter{grid-row:5;margin-top:2.6rem;max-width:none}
+  .top .postmark{left:-18px;bottom:40px;width:88px;height:88px}
 }
 
 /* the skip button: sits clear of the banners, arrow beside the words (no bobbing into them) */
@@ -95,8 +69,7 @@ html[data-tone="dark"]{
 /* ==========================================================================
    SECTION HEADS (shared)
    ========================================================================== */
-.atlas .sec-title,.scrapband .sec-title{font-family:var(--font-display);font-style:normal;font-weight:700;font-size:clamp(2.6rem,5.6vw,4.4rem);line-height:.95;letter-spacing:-.025em}
-.atlas .sec-title em,.scrapband .sec-title em{font-style:italic;font-weight:400}
+.atlas .sec-title,.scrapband .sec-title{font-family:var(--font-display);font-style:normal;font-weight:700;font-size:clamp(2.6rem,5.6vw,4.4rem);line-height:.95;letter-spacing:-.03em}
 
 /* ==========================================================================
    THE ALBUM: "Everywhere to go" - a dark postal room, airmail-striped, with vivid stamps
@@ -118,7 +91,6 @@ html[data-tone="dark"]{
     radial-gradient(circle at 1px 1px,rgba(255,246,230,.14) 1.2px,transparent 1.6px) 0 0/34px 34px,
     linear-gradient(115deg,transparent 0 46%,rgba(255,246,230,.05) 46% 46.4%,transparent 46.4%) 0 0/340px 340px}
 .atlas .sec-title{color:var(--lt)}
-.atlas .sec-title em{color:var(--gold-light)}
 .atlas-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1.6rem 2rem;flex-wrap:wrap;margin-bottom:2.2rem}
 .atlas-meta{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap}
 
@@ -126,21 +98,14 @@ html[data-tone="dark"]{
 .atlas .resume:hover,.atlas .resume:focus-visible{transform:translateY(-3px);background:rgba(255,246,230,.2);border-color:var(--gold-light);color:#fff;outline:none}
 .atlas .resume b{color:var(--gold-light);font-weight:700}
 
-.meter{display:flex;align-items:center;gap:.8rem}
-.meter-ring{position:relative;width:58px;height:58px;border-radius:50%;flex:none;
-  background:conic-gradient(var(--gold-light) calc(var(--pct) * 1%),rgba(255,246,230,.16) 0);
-  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 8px),#000 calc(100% - 7px));mask:radial-gradient(farthest-side,transparent calc(100% - 8px),#000 calc(100% - 7px))}
-.meter .sec-count{font-family:var(--font-hand);font-size:1.45rem;font-weight:600;color:var(--lt);opacity:1;line-height:1}
-.meter.done .meter-ring{background:conic-gradient(var(--gold-light),#fff3c4,var(--gold-light));filter:drop-shadow(0 0 8px color-mix(in srgb,var(--gold-light) 70%,transparent))}
+.atlas .sec-count{font-family:var(--font-display);font-weight:700;font-size:clamp(1.6rem,2.6vw,2.2rem);letter-spacing:-.02em;color:var(--lt);opacity:1;line-height:1}
 
 /* ---------- the album: one row per category ---------- */
 .alb{display:grid;grid-template-columns:1fr;gap:1.3rem;padding:2.2rem 0;border-top:2px dotted rgba(255,246,230,.2)}
 .alb:first-child{border-top:0;padding-top:.4rem}
 @media (min-width:900px){.alb{grid-template-columns:210px minmax(0,1fr);gap:1rem 2.2rem}}
 .alb-name{align-self:start;margin:0;padding:.15rem 0 .15rem 1rem;border-left:7px solid var(--c);border-radius:2px;display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;
-  font-family:var(--font-display);font-style:italic;font-weight:700;font-size:clamp(1.55rem,2.4vw,2.05rem);line-height:1.08;letter-spacing:-.01em;color:var(--lt)}
-.alb-live{display:inline-block;padding:.1rem .8rem .15rem;border-radius:99px;background:var(--gold-light);color:var(--deep);font-family:var(--font-hand);font-style:normal;font-weight:700;font-size:1.15rem;letter-spacing:.02em;line-height:1.2;box-shadow:0 0 0 0 color-mix(in srgb,var(--gold-light) 70%,transparent);animation:liveGlow 2.4s ease-out infinite}
-@keyframes liveGlow{70%{box-shadow:0 0 0 12px transparent}100%{box-shadow:0 0 0 0 transparent}}
+  font-family:var(--font-display);font-style:normal;font-weight:700;font-size:clamp(1.5rem,2.3vw,1.95rem);line-height:1.08;letter-spacing:-.02em;color:var(--lt)}
 .stamps{display:grid;grid-template-columns:repeat(auto-fill,172px);gap:2.2rem 1.6rem;justify-content:start}
 @media (max-width:640px){.stamps{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.8rem 1.1rem}}
 .pst{--c:#cf4a63;--t:0deg;position:relative;display:block;width:100%;aspect-ratio:4/5.15;height:auto;border:0;background:none;box-shadow:none;text-decoration:none;color:var(--deep);
@@ -171,7 +136,6 @@ a.pst:focus-visible .pst-body{outline:3px solid var(--gold-light);outline-offset
   box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),inset 0 0 0 3.5px color-mix(in srgb,var(--c) 55%,#000)}
 .pst-glyph{font-size:clamp(3rem,5.2vw,3.9rem);line-height:1;filter:drop-shadow(0 5px 6px rgba(0,0,0,.35));transition:transform .3s cubic-bezier(.3,1.7,.5,1);color:#fff;text-shadow:0 3px 8px rgba(0,0,0,.35)}
 a.pst:hover .pst-glyph,a.pst:focus-visible .pst-glyph{transform:scale(1.18) rotate(-7deg)}
-.pst-val{position:absolute;bottom:.3rem;right:.55rem;font-family:var(--font-display);font-style:italic;font-weight:700;font-size:1rem;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)}
 .pst-label{display:block;text-align:center;font-family:var(--font-display);font-style:italic;font-weight:700;font-size:1.02rem;line-height:1.1;color:var(--deep);padding:0 .15rem;min-height:2.25rem;display:flex;align-items:center;justify-content:center}
 .pst .tag{position:absolute;top:-14px;right:-12px;z-index:5;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--gold-light),var(--gold) 62%,var(--gold-dark));color:var(--deep);font-family:var(--font-hand);font-size:1.15rem;font-weight:700;transform:rotate(12deg);box-shadow:0 3px 0 var(--gold-dark),0 8px 16px rgba(0,0,0,.4);padding:0;animation:tagPulse 2.4s ease-in-out infinite}
 @keyframes tagPulse{50%{transform:rotate(12deg) scale(1.12)}}
@@ -202,7 +166,6 @@ a.pst:hover .pst-glyph,a.pst:focus-visible .pst-glyph{transform:scale(1.18) rota
 .scrapband-in{max-width:1240px;margin:0 auto;padding:4.6rem 1.5rem 5.4rem}
 .scrap-head{margin-bottom:2.4rem}
 .scrapband .sec-title{color:var(--deep)}
-.scrapband .sec-title em{color:var(--rose)}
 
 .scrap{display:grid;grid-template-columns:1fr;gap:2rem;margin:0;padding:0}
 @media (min-width:980px){.scrap{grid-template-columns:1.18fr 1fr;grid-template-areas:"cork badges" "ledger ledger";gap:2.2rem}}
@@ -261,7 +224,7 @@ a.pst:hover .pst-glyph,a.pst:focus-visible .pst-glyph{transform:scale(1.18) rota
   .scrapband .corkboard{min-height:280px}
 }
 @media (prefers-reduced-motion:reduce){
-  .pst .tag,.alb-live{animation:none}
+  .pst .tag{animation:none}
   .atlas-body.pre .pst{opacity:1;animation:none!important}
   .cork-card,.badges-card,.ledger-card{transform:none}
 }

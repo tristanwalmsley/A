@@ -1168,7 +1168,6 @@ function initWeeklyCorkboard(){
 const CAT_COLOR = { story:'#cf4a63', media:'#2f9c7a', fun:'#e39a14', bday26:'#8d5fd0', contract:'#a06a38', uni:'#a3283f', xmas26:'#1f8a54', wrapped:'#d6a021' };
 const CAT_PALETTE = ['#cf4a63','#2f9c7a','#e39a14','#8d5fd0','#3b82c4','#d9643a','#a3283f','#1f8a54'];   // any category that is not listed above gets a stable colour from here
 const catColor = id => CAT_COLOR[id] || CAT_PALETTE[Array.from(String(id)).reduce((t, c) => t + c.charCodeAt(0), 0) % CAT_PALETTE.length];
-const LIVE = ['xmas26'];   // EDIT ME: categories that get an "on now" tag (whatever is happening right now)
 const GLYPH = {
   'our_journey.html':'🗺', 'us.html':'♡', 'reasons.html':'💌',
   'passport.html':'✈', 'postcard_gallery.html':'🏞', 'letters_archive.html':'✉',
@@ -1187,14 +1186,14 @@ function renderSheet(){
     const el = document.createElement(live ? 'a' : 'div');
     el.className = 'pst' + (live ? '' : ' blank');
     el.style.setProperty('--c', color || '#c8943a'); el.style.setProperty('--t', (((n * 37) % 7) - 3) * 0.7 + 'deg'); el.style.setProperty('--i', n++);
-    el.innerHTML = '<span class="pst-body"><span class="pst-art"><span class="pst-glyph"></span><span class="pst-val">1st</span></span><span class="pst-label"></span></span>';
+    el.innerHTML = '<span class="pst-body"><span class="pst-art"><span class="pst-glyph"></span></span><span class="pst-label"></span></span>';
     el.querySelector('.pst-glyph').textContent = live ? (GLYPH[item.key] || cat.glyph || '✦') : '?';
     if(live){
       el.querySelector('.pst-label').textContent = item.label;
       el.href = item.href;
       if(isNew(item)){ const t = document.createElement('span'); t.className = 'tag'; t.textContent = 'new'; el.appendChild(t); }
     } else {
-      el.querySelector('.pst-val').remove(); el.querySelector('.pst-label').remove();
+      el.querySelector('.pst-label').remove();
       el.setAttribute('aria-hidden', 'true');
     }
     return el;
@@ -1216,9 +1215,8 @@ function renderSheet(){
     const o = cat.items.filter(i => i.unlocked).length;
     total += cat.items.length; open += o;
     if(!o){ hiddenCount += cat.items.length; return; }   // never reveal a fully locked category
-    const color = catColor(cat.id), isLive = LIVE.indexOf(cat.id) >= 0;
-    const r = row(cat.label, color, cat.items.map(i => stamp(i, cat, color)), isLive ? 'live' : '');
-    if(isLive){ const t = document.createElement('span'); t.className = 'alb-live'; t.textContent = 'on now'; r.querySelector('.alb-name').appendChild(t); }
+    const color = catColor(cat.id);
+    row(cat.label, color, cat.items.map(i => stamp(i, cat, color)));
   });
   if(hiddenCount){
     const m = stamp(null, null, '#c8943a'); m.classList.add('more');
@@ -1233,8 +1231,7 @@ function renderSheet(){
     new IntersectionObserver((es, ob) => { if(es.some(e => e.isIntersecting)){ sheet.classList.add('in'); ob.disconnect(); } }, { threshold: .05 }).observe(sheet);
   }
 
-  $('go-count').textContent = open + ' of ' + total + ' open';
-  const meter = $('go-meter'); if(meter){ meter.style.setProperty('--pct', total ? Math.round(open / total * 100) : 0); meter.classList.toggle('done', total > 0 && open === total); }
+  $('go-count').textContent = open + '/' + total;
 }
 function renderResume(){
   const el = $('resume'), last = getLastPage();
