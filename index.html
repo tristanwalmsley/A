@@ -40,13 +40,10 @@
     <div class="band" id="strip" aria-label="Photos of us"><div class="band-track" id="strip-track"></div></div>
   </header>
 
-  <div class="skip-wrap"><a class="skip-btn" id="skip-btn" href="#content">Skip to navigation <span aria-hidden="true">&#8595;</span></a></div>
-
-  <!-- banners: fixed order = Christmas, University, Wrapped. Each script fills its own slot, so load order doesn't matter. -->
+  <!-- banners: only Christmas for this drop. The University and Wrapped banners (home_uni.js / home_wrapped.js) are switched off for now:
+       to bring them back, add <div id="slot-uni"></div> / <div id="slot-wrapped"></div> below and re-add their <script> tags at the bottom. -->
   <div class="home-banners" id="home-banners">
     <div id="slot-xmas"></div>
-    <div id="slot-uni"></div>
-    <div id="slot-wrapped"></div>
   </div>
 
   <section class="wrap atlas" id="content" tabindex="-1" aria-labelledby="go-title">
@@ -98,9 +95,5 @@
 <script src="js/us_photos.js"></script>
 <script src="js/home.js"></script>
 <script src="js/home_xmas.js"></script>
-<script src="js/home_uni.js"></script>
-<script src="js/home_wrapped.js"></script>
-<script>(function(){var b=document.getElementById("skip-btn"),t=document.getElementById("content");if(b&&t)b.addEventListener("click",function(){setTimeout(function(){t.focus({preventScroll:true})},50)})})();</script>
-  
 </body>
 </html>

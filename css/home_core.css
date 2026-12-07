@@ -25,12 +25,6 @@ html[data-tone="dark"]{
 }
 [hidden]{display:none!important}
 
-/* the skip button: sits clear of the banners, arrow beside the words (no bobbing into them) */
-.skip-wrap{margin:2.4rem 0 2.6rem}
-.skip-btn{padding:.6rem 1.7rem .65rem;gap:.7rem;font-size:1.35rem;background:var(--paper);color:var(--deep);border:2px solid var(--deep);box-shadow:0 4px 0 var(--deep);transition:transform .15s,box-shadow .15s}
-.skip-btn:hover{transform:translateY(3px);box-shadow:0 1px 0 var(--deep)}
-.skip-btn span{animation:none;display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--deep);color:var(--paper);font-size:1rem;line-height:1}
-
 /* ==========================================================================
    SECTION HEADS (shared)
    ========================================================================== */
@@ -39,7 +33,7 @@ html[data-tone="dark"]{
 /* ==========================================================================
    THE ALBUM: "Everywhere to go" - a dark postal room, airmail-striped, with vivid stamps
    ========================================================================== */
-.atlas.wrap{max-width:none;padding:0;margin:3rem 0 0;color:var(--lt);isolation:isolate;overflow:hidden;
+.atlas.wrap{max-width:none;padding:0;margin:0;color:var(--lt);isolation:isolate;overflow:hidden;
   background:
     radial-gradient(ellipse 52% 55% at 10% 0%,color-mix(in srgb,var(--rose) 52%,transparent),transparent 72%),
     radial-gradient(ellipse 46% 60% at 94% 100%,color-mix(in srgb,var(--gold) 46%,transparent),transparent 72%),
@@ -49,6 +43,8 @@ html[data-tone="dark"]{
 .atlas::before,.atlas::after{content:'';position:absolute;left:0;right:0;height:12px;z-index:3;pointer-events:none;
   background:repeating-linear-gradient(135deg,var(--rose) 0 16px,var(--paper) 16px 25px,var(--sage) 25px 41px,var(--paper) 41px 50px)}
 .atlas::before{top:0}.atlas::after{bottom:0}
+/* the Christmas banner already ends in a candy-stripe edge: don't double it up */
+.home-banners:has(.xb-full) + .atlas::before{display:none}
 /* a faint map grid, so the dark is never flat */
 .atlas-in{position:relative;max-width:1300px;margin:0 auto;padding:5rem 1.5rem 5.6rem}
 .atlas-in::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;
