@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { handleStore } from './store.js';
 
 let n = 0; const t = async (name, fn) => { await fn(); n++; console.log('  ok', name); };
-const kv = () => { const m = new Map(); return { get: async (k) => m.get(k) ?? null, put: async (k, v) => { m.set(k, v); }, m }; };
+const kv = () => { const m = new Map(); return { get: async (k) => m.get(k) ?? null, put: async (k, v) => { m.set(k, v); }, delete: async (k) => { m.delete(k); }, m }; };
 const api = (e, me, path, method = 'GET', body) => handleStore(new Request('https://x' + path, { method, body: body === undefined ? undefined : JSON.stringify(body) }), e, me, new URL('https://x' + path)).then(async (r) => ({ status: r.status, data: await r.json() }));
 const env = () => ({ BESTIES_KV: kv() });
 const send = (e, me, ...names) => api(e, me, '/api/store/request', 'POST', { items: names.map((name) => ({ name, cat: 'Biscuits', note: 'n' })) });
@@ -74,6 +74,61 @@ await t('bad ids and bad actions are refused', async () => {
   assert.equal((await api(e, 'ann', '/api/store/respond', 'POST', { id: '../../x', action: 'accept' })).status, 404);
   assert.equal((await api(e, 'ann', '/api/store/respond', 'POST', { id: '2020-01.deadbeef', action: 'accept' })).status, 404);
   assert.equal((await api(e, 'ann', '/api/store/respond', 'POST', { id, action: 'nuke' })).status, 400);
+});
+
+console.log('withdraw (taking an order back)');
+await t('requester can withdraw a pending item: it disappears for BOTH people', async () => {
+  const e = env(); const r = await send(e, 'tristan', 'A', 'B'); const id = byName(r, 'A').id;
+  const w = await api(e, 'tristan', '/api/store/withdraw', 'POST', { id }); assert.equal(w.data.requests.length, 1); assert.equal(byName(w, 'B').name, 'B');
+  assert.equal((await api(e, 'ann', '/api/store')).data.requests.length, 1);
+});
+await t('an item Ann asked about can be withdrawn too', async () => {
+  const e = env(); const id = (await send(e, 'tristan', 'A')).data.requests[0].id; await api(e, 'ann', '/api/store/respond', 'POST', { id, action: 'ask', note: 'q?' });
+  assert.equal((await api(e, 'tristan', '/api/store/withdraw', 'POST', { id })).data.requests.length, 0);
+});
+await t('decided items cannot be taken back; the recipient cannot withdraw the other person\'s request', async () => {
+  const e = env(); const r = await send(e, 'tristan', 'A', 'B'), a = byName(r, 'A').id, bb = byName(r, 'B').id;
+  assert.equal((await api(e, 'ann', '/api/store/withdraw', 'POST', { id: a })).status, 403);
+  await api(e, 'ann', '/api/store/respond', 'POST', { id: a, action: 'accept' }); await api(e, 'ann', '/api/store/respond', 'POST', { id: bb, action: 'decline' });
+  assert.equal((await api(e, 'tristan', '/api/store/withdraw', 'POST', { id: a })).status, 409); assert.equal((await api(e, 'tristan', '/api/store/withdraw', 'POST', { id: bb })).status, 409);
+  assert.equal((await api(e, 'ann', '/api/store')).data.requests.length, 2);
+});
+await t('withdrawing a whole order removes only its still-open items; decided ones and other orders stay', async () => {
+  const e = env(); const r1 = await send(e, 'tristan', 'A', 'B', 'C'), batch = byName(r1, 'A').batch; await send(e, 'tristan', 'Other');
+  await api(e, 'ann', '/api/store/respond', 'POST', { id: byName(r1, 'A').id, action: 'accept' });
+  assert.equal((await api(e, 'ann', '/api/store/withdraw', 'POST', { batch })).data.requests.length, 4);   // recipient can't: nothing changes
+  const r = await api(e, 'tristan', '/api/store/withdraw', 'POST', { batch }); assert.deepEqual(r.data.requests.map((x) => x.name).sort(), ['A', 'Other']);
+  assert.equal((await api(e, 'tristan', '/api/store/withdraw', 'POST', { batch: '../x' })).status, 400);
+});
+
+console.log('sandbox');
+await t('sandbox is a separate copy: nothing leaks to or from the real orders', async () => {
+  const e = env(); await send(e, 'ann', 'RealAnn');
+  assert.equal((await api(e, 'tristan', '/api/store?sandbox=tristan')).data.requests.length, 0);          // starts empty
+  const r = await api(e, 'tristan', '/api/store/request?sandbox=tristan', 'POST', { items: [{ name: 'Test item' }] }); assert.equal(r.data.sandbox, true);
+  assert.deepEqual((await api(e, 'tristan', '/api/store')).data.requests.map((x) => x.name), ['RealAnn']);   // real view untouched
+  assert.deepEqual((await api(e, 'ann', '/api/store')).data.requests.map((x) => x.name), ['RealAnn']);      // Ann never sees the sandbox
+});
+await t('Tristan can play both people in the sandbox: he sends, "Ann" answers, he replies, "Ann" accepts and ticks bought', async () => {
+  const e = env(), q = (who) => '?sandbox=' + who; const r = await api(e, 'tristan', '/api/store/request' + q('tristan'), 'POST', { items: [{ name: 'Tea' }] }); const id = r.data.requests[0].id;
+  let x = await api(e, 'tristan', '/api/store' + q('ann')); assert.equal(x.data.me, 'ann'); assert.equal(x.data.requests[0].turn, 'me');
+  await api(e, 'tristan', '/api/store/respond' + q('ann'), 'POST', { id, action: 'ask', note: 'which?' });
+  x = await api(e, 'tristan', '/api/store/reply' + q('tristan'), 'POST', { id, note: 'yorkshire' }); assert.equal(x.data.requests[0].status, 'pending');
+  await api(e, 'tristan', '/api/store/respond' + q('ann'), 'POST', { id, action: 'accept' });
+  x = await api(e, 'tristan', '/api/store/bought' + q('ann'), 'POST', { id, bought: true }); assert.equal(x.data.requests[0].bought, true);
+  assert.ok(!('bought' in (await api(e, 'tristan', '/api/store' + q('tristan'))).data.requests[0]));         // still private in the sandbox
+});
+await t('SECURITY: Ann cannot use the sandbox parameter (it is ignored, she gets her real data)', async () => {
+  const e = env(); await send(e, 'tristan', 'Real'); const r = await api(e, 'ann', '/api/store?sandbox=ann');
+  assert.equal(r.data.sandbox, false); assert.equal(r.data.requests.length, 1);
+  assert.equal((await api(e, 'ann', '/api/store/sandbox-reset?sandbox=ann', 'POST', {})).status, 403);
+  assert.equal(e.BESTIES_KV.m.size > 0, true);
+});
+await t('reset wipes only the sandbox; reset outside the sandbox is refused', async () => {
+  const e = env(); await send(e, 'tristan', 'Real'); await api(e, 'tristan', '/api/store/request?sandbox=tristan', 'POST', { items: [{ name: 'T1' }, { name: 'T2' }] });
+  assert.equal((await api(e, 'tristan', '/api/store/sandbox-reset', 'POST', {})).status, 403);
+  const r = await api(e, 'tristan', '/api/store/sandbox-reset?sandbox=tristan', 'POST', {}); assert.equal(r.data.requests.length, 0);
+  assert.deepEqual((await api(e, 'tristan', '/api/store')).data.requests.map((x) => x.name), ['Real']);
 });
 
 console.log('bought is private');
