@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="css/secret_keeper.css">
 <link rel="stylesheet" href="css/home_banners.css">
 <link rel="stylesheet" href="css/home_core.css">
+<link rel="stylesheet" href="css/home_hero.css">
 </head>
 <body>
 <script>try{if(sessionStorage.getItem('besties_intro_seen'))document.documentElement.classList.add('skip-intro')}catch(e){}</script>
@@ -23,24 +24,20 @@
 
 <main>
   <header class="top">
-    <div class="stamp-wrap">
-      <div class="stamp"><img src="images/stamp_picture.png" alt="a little stamp" class="stamp-img"></div>
+    <div class="hero-stamp" id="hero-stamp" aria-label="A postage stamp. Drag the photo of us onto it.">
+      <div class="hs-body"><span class="hs-heart" aria-hidden="true">♡</span><img class="hs-photo" id="hs-photo" src="images/stamp_picture.png" alt=""></div>
       <div class="postmark" id="postmark"><div class="pm-flash"></div><div class="postmark-text">From<br>the UK<br>with love</div><div class="pm-count" id="pm-count"></div></div>
     </div>
     <div class="top-text">
-      <h1 class="hello">Tristan <span class="amp">&amp; Ann</span></h1>
-      <p class="since"><span id="brand">besties</span><span id="since-days"></span> ♡</p>
-      
+      <h1 class="hello"><span class="n1">Tristan</span> <span class="amp">&amp;</span> <span class="n2">Ann</span></h1>
       <p id="where"></p>
-      
-      <div class="letter">
-        <p>Hello, Bestie Ann.</p>
-        <p>Welcome home. This is our little corner of the internet - everything we've made lives here, and it keeps growing.</p>
-        <p>Wander around. Some doors open with a click, some open with a little time, and a few things are hidden if you poke around enough.</p>
-        <span class="letter-sig">Bestie Tristan</span>
-        <div class="letter-corner"><span>First<br>class<br>bestie</span></div>
+      <div class="hero-desc">
+        <p>Welcome home Bestie. This is our little corner of the internet; with everything we’ve made living here and forever growing.</p>
+        <p>Wander around. Some doors open to you, some with a little time, and some things are hidden until you poke around enough...</p>
       </div>
+      <p class="since"><span id="brand">besties</span><span id="since-days"></span> ♡</p>
     </div>
+    <div class="band" id="strip" aria-label="Photos of us"><div class="band-track" id="strip-track"></div></div>
   </header>
 
   <div class="skip-wrap"><a class="skip-btn" id="skip-btn" href="#content">Skip to navigation <span aria-hidden="true">&#8595;</span></a></div>
@@ -98,6 +95,7 @@
 <script src="js/journey_reel.js"></script>
 <script src="js/leaf_legend_reel.js"></script>
 <script src="js/candles_reel.js"></script>
+<script src="js/us_photos.js"></script>
 <script src="js/home.js"></script>
 <script src="js/home_xmas.js"></script>
 <script src="js/home_uni.js"></script>

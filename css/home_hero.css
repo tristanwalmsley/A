@@ -1,0 +1,85 @@
+/* ==========================================================================
+   home_hero.css - the top of the home page.
+   A dark, softly glowing band: title, a short description, "besties for N days", a stamp in the top-right
+   corner, then a full-width row of slanted photo panels that bleeds off both edges.
+   One of the panels (images/stamp_picture.png) can be dragged onto the stamp - the old "mail it" egg.
+   The other photos come from js/us_photos.js.
+   The band has its own dark surface, so it reads the same at any time of day.
+   ========================================================================== */
+
+[hidden]{display:none!important}
+.td-greeting,#where{display:none!important}
+
+.top{--lt:#fff6e6;position:relative;isolation:isolate;max-width:none;width:100%;margin:0;display:block;text-align:center;color:var(--lt);
+  padding:clamp(3.4rem,6.5vw,5.6rem) 0 0;
+  background:
+    radial-gradient(circle 2px at 11% 24%,#fff9,transparent),radial-gradient(circle 2px at 29% 60%,#fff8,transparent),radial-gradient(circle 1.5px at 47% 14%,#fff8,transparent),radial-gradient(circle 2px at 68% 70%,#fff8,transparent),radial-gradient(circle 1.5px at 83% 30%,#fff9,transparent),radial-gradient(circle 1.5px at 93% 78%,#fff7,transparent),
+    radial-gradient(ellipse 46% 80% at 94% 8%,color-mix(in srgb,var(--gold) 42%,transparent),transparent 72%),
+    radial-gradient(ellipse 44% 70% at 2% 90%,color-mix(in srgb,var(--rose) 36%,transparent),transparent 72%),
+    linear-gradient(180deg,color-mix(in srgb,var(--deep) 82%,#000),var(--deep))}
+.top-text{display:flex;flex-direction:column;align-items:center;padding:0 clamp(1.2rem,4vw,2.5rem)}
+
+.hello{margin:0;font-family:var(--font-display);font-weight:700;font-size:clamp(3rem,8.6vw,7.6rem);line-height:.95;letter-spacing:-.035em;color:var(--lt);text-align:center;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.hello .amp{font-style:italic;font-weight:400;color:var(--gold-light)}
+.hero-desc{max-width:42rem;margin:clamp(1.3rem,2.6vw,2rem) 0 0;text-align:center;opacity:0;animation:fadeUp .8s ease .9s forwards}
+.hero-desc p{margin:0 0 .85rem;font-family:var(--font-body);font-size:clamp(1.1rem,1.65vw,1.32rem);line-height:1.6;color:var(--lt);opacity:.92}
+.hero-desc p:last-child{margin-bottom:0}
+.since{margin:clamp(1.3rem,2.8vw,2.1rem) 0 0;font-size:clamp(1.9rem,3.4vw,2.8rem);line-height:1.1;color:var(--gold-light);text-align:center;opacity:0;animation:fadeUp .8s ease 1.15s forwards}
+.since-n{font-family:var(--font-display);font-weight:700;font-size:1.08em;letter-spacing:-.02em;color:var(--lt)}
+
+/* ---------- the stamp, top right ---------- */
+.hero-stamp{position:absolute;z-index:6;top:clamp(.9rem,2.4vw,2rem);right:clamp(.8rem,3.4vw,3rem);width:clamp(76px,8.6vw,124px);aspect-ratio:4 / 5;
+  filter:drop-shadow(0 10px 14px rgba(0,0,0,.35));transition:transform .3s cubic-bezier(.3,1.5,.5,1),filter .3s}
+.hs-body{position:absolute;inset:0;background:#fffaf1;--pf:11px;--pr:3px;
+  -webkit-mask:radial-gradient(circle at 50% 0,#0000 var(--pr),#000 calc(var(--pr) + .6px)) 0 0/var(--pf) 100% round no-repeat,radial-gradient(circle at 50% 100%,#0000 var(--pr),#000 calc(var(--pr) + .6px)) 0 0/var(--pf) 100% round no-repeat,radial-gradient(circle at 0 50%,#0000 var(--pr),#000 calc(var(--pr) + .6px)) 0 0/100% var(--pf) no-repeat round,radial-gradient(circle at 100% 50%,#0000 var(--pr),#000 calc(var(--pr) + .6px)) 0 0/100% var(--pf) no-repeat round;
+  -webkit-mask-composite:source-in;
+  mask:radial-gradient(circle at 50% 0,#0000 var(--pr),#000 calc(var(--pr) + .6px)) 0 0/var(--pf) 100% round no-repeat,radial-gradient(circle at 50% 100%,#0000 var(--pr),#000 calc(var(--pr) + .6px)) 0 0/var(--pf) 100% round no-repeat,radial-gradient(circle at 0 50%,#0000 var(--pr),#000 calc(var(--pr) + .6px)) 0 0/100% var(--pf) no-repeat round,radial-gradient(circle at 100% 50%,#0000 var(--pr),#000 calc(var(--pr) + .6px)) 0 0/100% var(--pf) no-repeat round;
+  mask-composite:intersect}
+/* empty stamp: a rose frame with a heart */
+.hs-body::before{content:'';position:absolute;inset:8%;background:
+    repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.16) 0 1.2px,transparent 1.2px 9px),
+    linear-gradient(165deg,color-mix(in srgb,var(--rose) 90%,#fff),var(--rose-dark));
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),inset 0 0 0 3.5px color-mix(in srgb,var(--rose-dark) 70%,#000);transition:opacity .4s}
+.hs-heart{position:absolute;inset:8%;display:grid;place-items:center;font-size:clamp(1.9rem,3.6vw,3.1rem);color:#fff;text-shadow:0 3px 8px rgba(0,0,0,.35);transition:opacity .35s}
+.hs-photo{position:absolute;inset:8%;width:84%;height:84%;object-fit:cover;object-position:center 32%;opacity:0;transition:opacity .5s .1s;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6);display:block}
+.hero-stamp.posted .hs-photo{opacity:1}
+.hero-stamp.posted .hs-heart{opacity:0}
+/* once posted, the postmark's wavy cancellation lines run across the stamp */
+.hero-stamp::after{content:'';position:absolute;z-index:2;left:-62%;bottom:-4%;width:150%;height:40%;pointer-events:none;opacity:0;transform:rotate(-9deg);transition:opacity .5s .3s;
+  background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 230 70' preserveAspectRatio='none' fill='none' stroke='%237d1a20' stroke-width='3' stroke-linecap='round'><path d='M2 12Q22 0 42 12T82 12T122 12T162 12T202 12T228 12'/><path d='M2 30Q22 18 42 30T82 30T122 30T162 30T202 30T228 30'/><path d='M2 48Q22 36 42 48T82 48T122 48T162 48T202 48T228 48'/></svg>") center/100% 100% no-repeat}
+.hero-stamp.posted::after{opacity:.55}
+.hero-stamp .postmark{top:auto;right:auto;left:-36%;bottom:-14%;width:86%;height:auto;aspect-ratio:1;border-width:3px;border-color:var(--rose-dark);background:color-mix(in srgb,#fffaf1 90%,transparent);z-index:4;transform:rotate(-14deg)}
+.hero-stamp .postmark-text{font-size:clamp(.5rem,.8vw,.72rem);color:var(--rose-dark)}
+.hero-stamp.drag-hint{transform:scale(1.16) rotate(3deg);filter:drop-shadow(0 0 22px color-mix(in srgb,var(--gold-light) 90%,transparent)) drop-shadow(0 12px 16px rgba(0,0,0,.4))}
+.hero-stamp.thump{animation:stampThump .7s cubic-bezier(.3,1.5,.5,1)}
+@keyframes stampThump{0%{transform:scale(.82) rotate(-6deg)}45%{transform:scale(1.2) rotate(4deg)}100%{transform:none}}
+
+/* ---------- the band of slanted photo panels ---------- */
+.band{--h:clamp(220px,26vw,400px);--s:calc(var(--h) * .24);--g:7px;width:100%;margin-top:clamp(2rem,4.4vw,3.6rem);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.band::-webkit-scrollbar{display:none}
+.band-track{display:flex;width:max-content;min-width:100%;height:var(--h)}
+.pnl{position:relative;flex:1 1 0;min-width:clamp(180px,16vw,420px);height:var(--h);margin:0 0 0 calc(var(--s) * -1 + var(--g));overflow:hidden;background:color-mix(in srgb,var(--deep) 70%,#000);
+  clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);transition:filter .35s,flex-grow .45s cubic-bezier(.3,1.2,.5,1);animation:pnlIn .8s cubic-bezier(.3,1.3,.5,1) calc(var(--i,0) * 110ms + .7s) backwards}
+.pnl.first{margin-left:0;clip-path:polygon(0 0,100% 0,calc(100% - var(--s)) 100%,0 100%)}
+.pnl.last{clip-path:polygon(var(--s) 0,100% 0,100% 100%,0 100%)}
+@keyframes pnlIn{from{opacity:0;transform:translateY(40px)}}
+.pnl img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 30%;transform:scale(1.04);transition:transform .6s cubic-bezier(.3,1.2,.5,1);-webkit-user-drag:none;user-select:none}
+.pnl:hover{filter:brightness(1.09) saturate(1.06);flex-grow:1.18}
+.pnl:hover img{transform:scale(1.1)}
+.pnl.blank{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 92%,#fff),color-mix(in srgb,var(--c) 70%,#000))}
+.pnl-heart{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(2.6rem,4vw,4rem);color:rgba(255,255,255,.22)}
+/* the draggable one */
+.pnl.egg{cursor:grab;touch-action:none}
+.pnl.egg:active{cursor:grabbing}
+.pnl.egg.lifted{filter:brightness(.55)}
+.pol-ghost{position:fixed;z-index:9999;margin:0;padding:8px 8px 8px;background:#fffaf1;pointer-events:none;cursor:grabbing;transform:rotate(-5deg) scale(1.08);
+  box-shadow:0 34px 44px -14px rgba(0,0,0,.65),0 4px 8px rgba(0,0,0,.3)}
+.pol-ghost img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+
+@media (max-width:640px){
+  .top{padding-top:6.8rem}
+  .hero-stamp{width:70px;top:.8rem;right:.9rem}
+  .band{--h:230px}
+  .pnl{min-width:60vw}
+}
+@media (prefers-reduced-motion:reduce){.pnl,.hero-desc,.since{animation:none;opacity:1}.pnl{transition:none}}

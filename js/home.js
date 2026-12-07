@@ -79,13 +79,13 @@ const EGGS = {
   name: { title:"Someone said your name", sig:"Bestie Tristan",
     text:"You typed your own name into a website I built for you. I love that for you.<br><br>Somewhere out there, the world is a slightly better place because you're in it." },
   signature: { title:"Double-checking my signature?", sig:"Bestie Tristan",
-    text:"You double-clicked my name at the bottom of the letter... Making sure it's really me.<br><br>It's really me. It'll always be me you lovely, wonderful person." },
+    text:"You double-clicked my name at the top of the page... Making sure it's really me.<br><br>It's really me. It'll always be me you lovely, wonderful person." },
   tristan: { title:"Hi, it's me", sig:"Bestie Tristan",
     text:"You typed my name, Bold move. I respect it.<br><br>For the record: I built every last bit of this - the stamps, the postmark, all these silly hidden things - because you're worth the extra hours." },
   idle: { title:"Special delivery, mid-air", sig:"Bestie Tristan",
     text:"You caught the little envelope before it drifted off screen. I like to imagine it's been circling this page since I started working on this MONTHS ago, just waiting for someone quick enough to come by.<br><br>That's very on brand for you, by the way - quick, and a little bit magic." },
   mail: { title:"Special delivery", sig:"Bestie Tristan",
-    text:"You peeled the stamp off and stuck it right onto the postmark, like you were sending this whole thing back to me.<br><br>Whatever you were trying to say - I already know, and I feel the same, probbers." },
+    text:"You picked up our photo and stuck it right onto the stamp, like you were posting this whole thing back to me.<br><br>Whatever you were trying to say - I already know, and I feel the same, probbers." },
   chase: { title:"You caught it", sig:"Bestie Tristan",
     text:"That little heart didn't want to be caught - it's shy, same as I can be sometimes. But you cornered it anyway, patiently, until it had nowhere left to go but toward you.<br><br>That's a pretty good description of our bestieship." }
 };
@@ -983,7 +983,8 @@ window.addEventListener('keydown', e => {
 });
 
 // double-click the signature
-document.querySelector('.letter-sig').addEventListener('dblclick', () => unlockEgg('signature', centerOf(document.querySelector('.letter-sig'))));
+const sigEl = document.querySelector('.hello .n1');   // double-click "Tristan" in the title
+if(sigEl) sigEl.addEventListener('dblclick', () => unlockEgg('signature', centerOf(sigEl)));
 
 // click "besties" under the name 7x
 let brandClicks = 0;
@@ -1004,38 +1005,94 @@ function spawnDrifter(){
 setTimeout(spawnDrifter, 10000);
 setInterval(spawnDrifter, 50000);
 
-// drag the stamp onto the postmark ("mail it")
+// ---------- the photo strip under the title, and the "mail it" egg ----------
+// One photo in the strip (the original stamp picture) can be picked up and dropped onto the stamp in the top-right corner.
+// Dropping it posts it: the stamp changes (photo + postmark) for the rest of the session, and the egg unlocks.
+// The other photos come from js/us_photos.js.
 (function(){
-  const stamp = document.querySelector('.stamp');
-  const postmark = $('postmark');
-  if(!stamp || !postmark) return;
-  let dragging = false, startX = 0, startY = 0;
-  const dist = () => {
-    const p = postmark.getBoundingClientRect(), s = stamp.getBoundingClientRect();
-    return Math.hypot((p.left+p.width/2)-(s.left+s.width/2), (p.top+p.height/2)-(s.top+s.height/2));
+  const track = $('strip-track'), stampEl = $('hero-stamp'), postmark = $('postmark'), stampPhoto = $('hs-photo');
+  if(!track || !stampEl) return;
+  const EGG_SRC = 'images/stamp_picture.png', SESSION_KEY = 'home_stamp_posted';
+  const photos = (window.US_PHOTOS || []).slice(0, 14);
+  const MIN = 4;   // fewer photos than this and the band is padded with coloured blank panels
+  const BLANKS = ['#1f6b3d', '#c4531a', '#14506b', '#7a1f6e'];
+  const items = photos.map(p => ({ src:p.src, alt:p.alt || 'Tristan and Ann' }));
+  const total = Math.max(MIN, items.length + 1);
+  const eggAt = Math.min(1, total - 1);   // the draggable photo is the second panel
+  const list = [];
+  for(let i = 0, k = 0; i < total; i++){
+    if(i === eggAt) list.push({ src:EGG_SRC, alt:'Tristan and Ann at the Stardew Valley concert', egg:true });
+    else list.push(items[k++] || { blank:true });
+  }
+  list.forEach((p, i) => {
+    const el = document.createElement('figure');
+    el.className = 'pnl' + (p.egg ? ' egg' : '') + (p.blank ? ' blank' : '') + (i === 0 ? ' first' : '') + (i === list.length - 1 ? ' last' : '');
+    el.style.setProperty('--i', i);
+    if(p.blank){ el.style.setProperty('--c', BLANKS[i % BLANKS.length]); el.innerHTML = '<span class="pnl-heart">♡</span>'; }
+    else {
+      el.innerHTML = '<img alt="" draggable="false">';
+      const im = el.querySelector('img'); im.alt = p.alt; im.src = p.src; im.loading = p.egg ? 'eager' : 'lazy';
+    }
+    if(p.egg){ el.setAttribute('role', 'img'); el.setAttribute('aria-label', 'A photo of us. Drag it onto the stamp in the top corner.'); el.title = 'drag me onto the stamp'; }
+    track.appendChild(el);
+  });
+  // the band scrolls sideways when there are more photos than fit; make sure the draggable one starts in view
+  const strip = $('strip'), eggEl = track.querySelector('.egg');
+  requestAnimationFrame(() => { if(strip && eggEl && eggEl.offsetLeft + eggEl.offsetWidth > strip.clientWidth){ strip.scrollLeft = eggEl.offsetLeft + eggEl.offsetWidth / 2 - strip.clientWidth / 2; } });
+
+  // the stamp's look: empty (a heart) until a photo has been posted, then it shows the photo + postmark
+  const SESSION = { get(){ try{ return sessionStorage.getItem(SESSION_KEY) === '1'; }catch(e){ return false; } }, set(){ try{ sessionStorage.setItem(SESSION_KEY, '1'); }catch(e){} } };
+  stampPhoto.src = EGG_SRC;
+  const setPosted = (on, animate) => {
+    stampEl.classList.toggle('posted', on);
+    if(on && eggEl) eggEl.classList.add('sent');
+    if(on && animate){ stampEl.classList.add('thump'); setTimeout(() => stampEl.classList.remove('thump'), 700); }
   };
-  stamp.addEventListener('pointerdown', e => {
-    dragging = true; startX = e.clientX; startY = e.clientY;
-    stamp.setPointerCapture(e.pointerId);
-    stamp.classList.add('stamp-dragging');
+  setPosted(SESSION.get(), false);
+
+  if(!eggEl) return;
+  let drag = null;
+  const overStamp = (x, y) => { const r = stampEl.getBoundingClientRect(), pad = 36; return x > r.left - pad && x < r.right + pad && y > r.top - pad && y < r.bottom + pad; };
+  eggEl.addEventListener('pointerdown', e => {
+    if(e.button !== undefined && e.button !== 0) return;
+    const r = eggEl.getBoundingClientRect(), gw = 148, gh = 184;
+    const ghost = document.createElement('figure');
+    ghost.className = 'pol-ghost'; ghost.setAttribute('aria-hidden', 'true');
+    ghost.innerHTML = '<img alt="" draggable="false">'; ghost.querySelector('img').src = EGG_SRC;
+    ghost.style.width = gw + 'px'; ghost.style.height = gh + 'px';
+    ghost.style.left = (e.clientX - gw / 2) + 'px'; ghost.style.top = (e.clientY - gh / 2) + 'px';
+    document.body.appendChild(ghost);
+    drag = { id:e.pointerId, ghost, dx:gw / 2, dy:gh / 2, x0:e.clientX, y0:e.clientY, rect:{ left:r.left + r.width / 2 - gw / 2, top:r.top + r.height / 2 - gh / 2, width:gw, height:gh }, moved:0 };
+    eggEl.classList.add('lifted');
+    eggEl.setPointerCapture(e.pointerId);
+    e.preventDefault();
   });
-  stamp.addEventListener('pointermove', e => {
-    if(!dragging) return;
-    stamp.style.transform = `translate(${e.clientX-startX}px,${e.clientY-startY}px)`;
-    postmark.classList.toggle('drag-hint', dist() < 100);
+  eggEl.addEventListener('pointermove', e => {
+    if(!drag || e.pointerId !== drag.id) return;
+    drag.moved = Math.max(drag.moved, Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0));
+    drag.ghost.style.left = (e.clientX - drag.dx) + 'px'; drag.ghost.style.top = (e.clientY - drag.dy) + 'px';
+    const hot = overStamp(e.clientX, e.clientY);
+    stampEl.classList.toggle('drag-hint', hot); if(postmark) postmark.classList.toggle('drag-hint', hot);
   });
-  stamp.addEventListener('pointerup', e => {
-    if(!dragging) return;
-    dragging = false;
-    stamp.classList.remove('stamp-dragging');
-    postmark.classList.remove('drag-hint');
-    const moved = Math.hypot(e.clientX-startX, e.clientY-startY);
-    const d = dist();
-    stamp.style.transition = 'transform 0.5s cubic-bezier(0.34,1.6,0.64,1)';
-    stamp.style.transform = 'translate(0,0)';
-    setTimeout(() => { stamp.style.transition = ''; }, 520);
-    if(moved > 20 && d < 100) unlockEgg('mail', centerOf(postmark));
-  });
+  const end = e => {
+    if(!drag || e.pointerId !== drag.id) return;
+    const d = drag; drag = null;
+    stampEl.classList.remove('drag-hint'); if(postmark) postmark.classList.remove('drag-hint');
+    const hit = d.moved > 20 && overStamp(e.clientX, e.clientY);
+    const g = d.ghost;
+    g.style.transition = 'left .45s cubic-bezier(.34,1.5,.64,1), top .45s cubic-bezier(.34,1.5,.64,1), transform .45s, opacity .35s';
+    if(hit){
+      const s = stampEl.getBoundingClientRect();
+      g.style.left = (s.left + s.width / 2 - d.rect.width / 2) + 'px'; g.style.top = (s.top + s.height / 2 - d.rect.height / 2) + 'px';
+      g.style.transform = 'scale(.2) rotate(-8deg)'; g.style.opacity = '0';
+      setTimeout(() => { setPosted(true, true); SESSION.set(); unlockEgg('mail', centerOf(stampEl)); }, 380);
+    } else {
+      g.style.left = d.rect.left + 'px'; g.style.top = d.rect.top + 'px';
+    }
+    setTimeout(() => { g.remove(); eggEl.classList.remove('lifted'); }, hit ? 460 : 480);
+  };
+  eggEl.addEventListener('pointerup', end);
+  eggEl.addEventListener('pointercancel', end);
 })();
 
 // chase the shy heart into the top-right corner
@@ -1174,6 +1231,15 @@ const GLYPH = {
   'tier_list.html':'🏆', 'birthday_2026_showcase.html':'🕰️', 'birthday_2026.html':'🎈', 'birthday_2026_gifts.html':'🎁',
   'birthday_2026_quiz.html':'❓', 'birthday_2026_thank_you.html':'💛', 'membership.html':'📜', 'contract.html':'✎'
 };
+// pick an icon for a page: item.glyph (set it in nav.js to choose your own) -> known page -> guessed from its name -> the category's glyph
+const GLYPH_WORDS = [[/journey|map/i,'🗺'],[/passport|flight|trip|travel/i,'✈'],[/postcard|gallery|photo|album/i,'🏞'],[/letter|mail|archive/i,'✉'],[/reason/i,'💌'],[/dutch|nederland|taal|learn/i,'🌷'],[/supermarket|shop|grocery|store|albert/i,'🛒'],[/video|film|movie|watch|clip/i,'🎬'],[/music|song|playlist|listen|album/i,'🎵'],[/tier|rank/i,'🏆'],[/quiz|trivia/i,'❓'],[/game|play|puzzle/i,'🎮'],[/recipe|cook|food|bake/i,'🍳'],[/gift/i,'🎁'],[/birthday|party/i,'🎈'],[/christmas|xmas|winter|cabin/i,'🎄'],[/wrapped|year/i,'🎞'],[/universit|class|course|study/i,'🎓'],[/contract|member|sign/i,'📜'],[/thank/i,'💛'],[/wish|list/i,'⭐'],[/quote|word|story/i,'📖']];
+function glyphFor(item, cat){
+  if(item.glyph) return item.glyph;
+  if(GLYPH[item.key]) return GLYPH[item.key];
+  const hay = (item.key || '') + ' ' + (item.href || '') + ' ' + (item.label || '');
+  for(let i = 0; i < GLYPH_WORDS.length; i++) if(GLYPH_WORDS[i][0].test(hay)) return GLYPH_WORDS[i][1];
+  return cat.glyph || '✦';
+}
 function renderSheet(){
   const sheet = $('sheet'), seen = getSeenPages(), cats = getNavCategories();
   let n = 0, total = 0, open = 0, hiddenCount = 0;
@@ -1187,7 +1253,7 @@ function renderSheet(){
     el.className = 'pst' + (live ? '' : ' blank');
     el.style.setProperty('--c', color || '#c8943a'); el.style.setProperty('--t', (((n * 37) % 7) - 3) * 0.7 + 'deg'); el.style.setProperty('--i', n++);
     el.innerHTML = '<span class="pst-body"><span class="pst-art"><span class="pst-glyph"></span></span><span class="pst-label"></span></span>';
-    el.querySelector('.pst-glyph').textContent = live ? (GLYPH[item.key] || cat.glyph || '✦') : '?';
+    el.querySelector('.pst-glyph').textContent = live ? glyphFor(item, cat) : '?';
     if(live){
       el.querySelector('.pst-label').textContent = item.label;
       el.href = item.href;
@@ -1286,7 +1352,7 @@ window.addEventListener('DOMContentLoaded', () => {
     try{ sessionStorage.setItem('besties_intro_seen', '1'); }catch(e){}
   }
   const d = daysSinceMet();
-  if(d !== null) $('since-days').textContent = ' for ' + d.toLocaleString() + ' days';
+  if(d !== null) $('since-days').innerHTML = ' for <span class="since-n">' + d.toLocaleString() + '</span> days';
   renderResume(); renderSheet(); markAllUnlockedPagesSeen();
   recordVisitStreak(); recordSpecialVisits();
   initMonthlyLedger(); initWeeklyCorkboard(); updateCartographer(); renderBadges(); initSettings();
