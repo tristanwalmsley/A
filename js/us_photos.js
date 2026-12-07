@@ -5,7 +5,6 @@
 
 window.US_PHOTOS = [
  { src:'media/home/ann_01.png', alt:'' },
- { src:'media/home/us_01.png', alt:'' },
  { src:'media/home/tristan_01.png', alt:'' },
 ];
 
