@@ -56,7 +56,7 @@ window.STORE_ITEMS = [
 
   { id: 'sta-pe',           name: 'Pen',           cat: 'Stationary', emoji: '🖊️', last: '' },
   { id: 'sta-po',           name: 'Postcard',           cat: 'Stationary', emoji: '📄', last: '' },
-  { id: 'sta-ca',           name: 'Card',           cat: 'Stationary', emoji: '📰', last: '' },},
+  { id: 'sta-ca',           name: 'Card',           cat: 'Stationary', emoji: '📰', last: '' },
   { id: 'sta-le',           name: 'Letter',           cat: 'Stationary', emoji: '📜', last: '' },
   { id: 'sta-st',           name: 'Washi Tape',           cat: 'Stationary', emoji: '✒️', last: '' },
   
