@@ -55,7 +55,7 @@
 @keyframes stampThump{0%{transform:scale(.82) rotate(-6deg)}45%{transform:scale(1.2) rotate(4deg)}100%{transform:none}}
 
 /* ---------- the band of slanted photo panels ---------- */
-.band{--h:clamp(220px,26vw,400px);--s:calc(var(--h) * .24);--g:7px;width:100%;margin-top:clamp(2rem,4.4vw,3.6rem);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.band{--h:clamp(440px,26vw,400px);--s:calc(var(--h) * .24);--g:7px;width:100%;margin-top:clamp(2rem,4.4vw,3.6rem);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .band::-webkit-scrollbar{display:none}
 .band-track{display:flex;width:max-content;min-width:100%;height:var(--h)}
 .pnl{position:relative;flex:1 1 0;min-width:clamp(180px,16vw,420px);height:var(--h);margin:0 0 0 calc(var(--s) * -1 + var(--g));overflow:hidden;background:color-mix(in srgb,var(--deep) 70%,#000);
