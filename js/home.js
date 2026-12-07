@@ -1013,8 +1013,8 @@ setInterval(spawnDrifter, 50000);
   const track = $('strip-track'), stampEl = $('hero-stamp'), postmark = $('postmark'), stampPhoto = $('hs-photo');
   if(!track || !stampEl) return;
   const EGG_SRC = 'images/stamp_picture.png', SESSION_KEY = 'home_stamp_posted';
-  const photos = (window.US_PHOTOS || []).slice(0, 14);
-  const MIN = 4;   // fewer photos than this and the band is padded with coloured blank panels
+  const photos = (window.US_PHOTOS || []).slice(0, 12);
+  const MIN = 3;   // the band is always at least three panels: Tristan | the two of us (draggable) | Ann. Missing photos show as coloured blank panels.
   const BLANKS = ['#1f6b3d', '#c4531a', '#14506b', '#7a1f6e'];
   const items = photos.map(p => ({ src:p.src, alt:p.alt || 'Tristan and Ann' }));
   const total = Math.max(MIN, items.length + 1);

@@ -80,6 +80,6 @@
   .top{padding-top:6.8rem}
   .hero-stamp{width:70px;top:.8rem;right:.9rem}
   .band{--h:230px}
-  .pnl{min-width:60vw}
+  .pnl{min-width:34vw}
 }
 @media (prefers-reduced-motion:reduce){.pnl,.hero-desc,.since{animation:none;opacity:1}.pnl{transition:none}}
