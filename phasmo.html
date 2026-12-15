@@ -15,7 +15,7 @@
 :root{--gx-gold:#f6dc7a;--gx-red:#c0313a;--gx-pine:#1f6b4a;--gx-paper:#fffdf5;--gx-ink:#3a2010;--navh:54px}
 html,body{background:#05020c}body{overflow:hidden}
 #van *{box-sizing:border-box;margin:0}#van{font-family:Georgia,serif;color:var(--gx-paper);user-select:none;-webkit-user-select:none}
-#site-nav{position:relative;z-index:80}#vm.vmod{z-index:25}#theme-lights,#theme-deco,#theme-drift{display:none!important}
+html.rw #site-nav{display:none}#site-nav{position:relative;z-index:80}#vm.vmod{z-index:25}#theme-lights,#theme-deco,#theme-drift{display:none!important}
 #sky{position:fixed;inset:0;background:radial-gradient(circle,#fff 0 1px,transparent 1.6px) 0 0/80px 80px,radial-gradient(circle,#ffeaa8 0 1.2px,transparent 2px) 33px 47px/130px 130px,linear-gradient(#02060f,#0a2030 70%,#0f3a35);transition:filter 3s}
 #aur{position:fixed;inset:0;opacity:.1;transition:opacity 4s,filter 3s;background:radial-gradient(ellipse 60% 40% at 25% 18%,rgba(80,240,170,.55),transparent 70%),radial-gradient(ellipse 55% 35% at 75% 12%,rgba(240,100,190,.45),transparent 70%);animation:sway 9s ease-in-out infinite alternate}
 @keyframes sway{to{transform:translateX(5%) skewX(-4deg)}}
@@ -411,7 +411,7 @@ body[data-z="3"] #mid{background-image:url("data:image/svg+xml,<svg xmlns='http:
 </nav>
 <div id="flash"></div>
 <div id="van"></div><div id="lobby"></div>
-<div class="lockp" id="lockp"><div><div style="font-size:3rem">🔒</div><h1>The van is locked</h1><p>Finish stop 20 on the Christmas train and this page opens.</p><p><a href="christmas_2026_gifts.html">Back to the train →</a></p></div></div>
+<div class="lockp" id="lockp"><div><div style="font-size:3rem">🔒</div><h1>The van is locked</h1><p>Solve the haunted van mystery on the Keepsake Railway and this page opens.</p><p><a href="christmas_2026_gifts.html">Back to the train →</a></p></div></div>
 <script src="js/nav.js"></script>
 <script>
 (()=>{
@@ -1113,9 +1113,13 @@ V._kd=e=>{if(!V.classList.contains("on"))return;if(e.target&&e.target.tagName=="
  if(c=="e"||c=="enter")useKey();else if(c==" "){e.preventDefault();useTool()}else if(c=="f"){if(G.slots.includes("flash"))equip("flash");else msg("You didn’t bring a flashlight.")}else if(c=="j")journal(false);else if(c=="m"){if(!G.hunt)mapScr(true)}else if(c=="q")dropTool();else if("123".includes(c)&&G.slots[+c-1])equip(G.slots[+c-1])};
 V._ku=e=>{keys[e.key.toLowerCase()]=false};addEventListener("keydown",V._kd);addEventListener("keyup",V._ku);addEventListener("blur",()=>{for(const k in keys)keys[k]=false});
 flash();tone(80,0,1.2,"sawtooth",.06);scLore()}
-function finish(){location.reload()}
+/* Railway mode: the Keepsake Railway opens this page in an iframe (phasmo.html?railway=1) as the chapter 3 game.
+   The site nav and lock are skipped, and closing the case tells the railway (it then unlocks the Phasmo page). */
+const RW=/[?&]railway=1/.test(location.search)&&window.parent!==window;
+if(RW)document.documentElement.classList.add('rw');
+function finish(){if(RW){try{window.parent.postMessage({type:'phasmo-complete'},location.origin)}catch(e){}return}location.reload()}
 const boot=()=>{buildNav('phasmo.html');const nv=$('site-nav');const h=()=>document.documentElement.style.setProperty('--navh',nv.offsetHeight+'px');h();addEventListener('resize',h);
- if(!isPageUnlocked('phasmo.html')){$('lockp').classList.add('on');return}
+ if(!RW&&!isPageUnlocked('phasmo.html')){$('lockp').classList.add('on');return}
  showLobby()};
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',boot);else boot();
 })();

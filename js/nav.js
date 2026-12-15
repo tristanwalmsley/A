@@ -14,6 +14,25 @@ const NAV_KEYS = {
 
 const TOTAL_GIFTS = 41;
 
+/* ---- Christmas 2026: pages that the Keepsake Railway unlocks (see js/railway_content.js, PAGES) ----
+   The railway records each unlock in localStorage 'xmas26_unlocks_v1' ({pageKey: time}); bestie_storage.js syncs it.
+   Set XMAS_GATE to false to open all of these pages again (e.g. to preview before Christmas).
+   Tristan is never locked out, so he can still build and test the pages. */
+const XMAS_GATE = true;
+const XMAS_UNLOCKS_KEY = 'xmas26_unlocks_v1';
+const XMAS_PAGE_KEYS = {
+  'shrine.html': 'shrine', 'snowglobe.html': 'snowglobe', 'bestle.html': 'bestle', 'pairs.html': 'pairs',
+  'dutch.html': 'dutch', 'phasmo.html': 'phasmo', 'cards.html': 'cards', 'time_capsule.html': 'timecapsule',
+  'music.html': 'music', 'videos.html': 'videos', 'year_in_review2.html': 'wrapped',
+};
+function isRailwayUnlocked(page) {
+  const key = XMAS_PAGE_KEYS[page];
+  if (!XMAS_GATE || !key) return true;
+  if (currentUser() === 'tristan') return true;
+  try { const u = JSON.parse(localStorage.getItem(XMAS_UNLOCKS_KEY)); return !!(u && u[key]); } catch (e) { return false; }
+}
+
+
 // Which gift-stop IDs unlock which pages (matches STOPS in gifts_ann_2026_birthday.html)
 const PAGE_UNLOCKS = {
   'birthday_2026_gifts.html':     0,
@@ -167,6 +186,7 @@ function isPageUnlocked(page) {
     const m = location.search.match(/[?&]date=(\d{4}-\d{2}-\d{2})/);
     return (m ? new Date(m[1] + 'T12:00:00') : new Date()) >= new Date('2026-12-27T00:00:00');
   }
+  if (XMAS_PAGE_KEYS[page]) return isRailwayUnlocked(page);   // Christmas pages open only via the Keepsake Railway
   if (page === 'index.html' || page === 'membership.html') return true;
   if (page === 'contract.html') return hasMembership();
   // contract-gated pages also open if she has already reached the final gift
