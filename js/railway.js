@@ -115,41 +115,48 @@
   })();
   const burst = (n) => { try { window.__rwBurst(n || 120); } catch (e) {} };
 
-  /* ------------------------------ scene ------------------------------ */
-  let curLoc = null, curCh = 0, skyFront = true;
+  /* ------------------------------ scene ------------------------------ *
+     A "scene" = location + landmark kind + variant. Every Ann stop has its own scene (see railway_content.js),
+     so between stops the train really travels: the old scenery slides away, the Conductor talks while the
+     train keeps moving, then the next scene rolls in and the parcel appears.                                  */
+  let cur = null, skyFront = true, ambKey = '';
+  const HUES = [0, -16, 14, -28, 26];
   const chOf = (b) => b.ch || (C.LOCATIONS[b.loc] && C.LOCATIONS[b.loc].ch) || 1;
-  function paintRegion(ch, mood) {
-    const p = A.pal(ch), set = (k, v) => rw.style.setProperty(k, v);
+  const sceneOf = (b) => ({ loc: b.loc, kind: b.kind || C.LOCATIONS[b.loc].kind, ch: chOf(b), v: b.variant || 0, mood: b.mood || '' });
+  const sameScene = (a, b) => a && b && a.loc === b.loc && a.kind === b.kind && a.ch === b.ch && a.v === b.v && a.mood === b.mood;
+  function paintRegion(sc) {
+    const ch = sc.ch, p = A.pal(ch), set = (k, v) => rw.style.setProperty(k, v);
     set('--p-glow', p.glow); set('--p-accent', p.accent); set('--p-trim', p.trim); set('--p-dark', p.dark); set('--p-wall', p.wall); set('--gnd', p.ground); set('--gnd2', p.groundDeep); set('--tie', p.tie);
     const a = skyFront ? el.sky2 : el.sky, b = skyFront ? el.sky : el.sky2;   // cross-fade the sky
-    a.style.background = A.sky(ch); a.style.opacity = 1; b.style.opacity = 0; skyFront = !skyFront;
-    el.far.style.backgroundImage = A.skyline(ch, 'far'); el.mid.style.backgroundImage = A.skyline(ch, 'mid');
-    el.train.innerHTML = el.train.innerHTML || A.train();
-    fx.mode(ch, mood); Snd.ambient(ch, mood);
+    a.style.background = A.sky(ch); a.style.filter = 'hue-rotate(' + HUES[sc.v % HUES.length] + 'deg)'; a.style.opacity = 1; b.style.opacity = 0; skyFront = !skyFront;
+    el.far.style.backgroundImage = A.skyline(ch, 'far', sc.v); el.mid.style.backgroundImage = A.skyline(ch, 'mid', sc.v);
+    if (!el.train.innerHTML) el.train.innerHTML = A.train();
+    fx.mode(ch, sc.mood);
+    const ak = ch + '|' + sc.mood; if (ak !== ambKey) { ambKey = ak; Snd.ambient(ch, sc.mood); }
     el.fb.classList.toggle('on', ch >= 2); el.fb.style.opacity = ch >= 2 ? [0, 0, .28, .38, .55, .8][ch] : 0;
-    curCh = ch;
   }
-  function drawLandmark(loc, ch) { el.lm.innerHTML = A.landmark(C.LOCATIONS[loc].kind, ch); }
+  function drawScene(sc) { paintRegion(sc); el.lm.innerHTML = A.landmark(sc.kind, sc.ch); cur = sc; }
   function hudFor(b) {
     const ch = C.CHAPTERS[chOf(b)];
-    $('hudKick').textContent = 'Chapter ' + ch.numeral + ' · ' + ch.region;
+    $('hudKick').textContent = 'Chapter ' + ch.numeral + ' \u00B7 ' + ch.region;
     $('hudTitle').textContent = ch.title;
     $('hudLoc').textContent = C.LOCATIONS[b.loc].name;
   }
   function toast(t, ms) { el.toast.textContent = t; el.toast.classList.add('on'); setTimeout(() => el.toast.classList.remove('on'), (ms || 2600) * T); }
+  /* o.instant: no travel (page load / resume).  o.during: async work done WHILE the train is moving (the dialogue). */
   async function setScene(b, o) {
-    o = o || {}; const ch = chOf(b), mood = b.mood || '';
-    stage.dataset.mood = mood; hudFor(b);
+    o = o || {}; const sc = sceneOf(b); stage.dataset.mood = sc.mood; hudFor(b);
     if (b.beacon != null) { rw.style.setProperty('--lit', b.beacon); el.fb.style.transform = 'scale(' + (1 + b.beacon * 2.2) + ')'; }
-    if (curLoc === b.loc && curCh === ch) { rw.classList.remove('offtrain'); return; }
-    const first = curLoc == null;
-    if (first || o.instant) { paintRegion(ch, mood); drawLandmark(b.loc, ch); curLoc = b.loc; return; }
+    if (sameScene(cur, sc)) { rw.classList.remove('offtrain'); if (o.during) await o.during(); return; }
+    if (!cur || o.instant) { drawScene(sc); if (o.during) await o.during(); return; }
+    const newPlace = cur.loc !== sc.loc;
+    el.stop.classList.remove('on');
     Snd.whistle(); rw.classList.add('moving'); el.lm.classList.add('out');
     await sleep(1500);
-    if (curCh !== ch) paintRegion(ch, mood); else fx.mode(ch, mood);
-    drawLandmark(b.loc, ch); el.lm.classList.remove('out'); el.lm.classList.add('pre'); void el.lm.offsetWidth; el.lm.classList.remove('pre');
-    await sleep(1700); rw.classList.remove('moving'); Snd.hiss(); curLoc = b.loc;
-    toast(C.LOCATIONS[b.loc].name, 2400);
+    if (o.during) await o.during(); else await sleep(900);   // the train keeps rolling while the Conductor talks
+    drawScene(sc); el.lm.classList.remove('out'); el.lm.classList.add('pre'); void el.lm.offsetWidth; el.lm.classList.remove('pre');
+    await sleep(1700); rw.classList.remove('moving'); Snd.hiss();
+    if (newPlace) toast(C.LOCATIONS[sc.loc].name, 2400);
   }
 
   /* ------------------------------ dialogue ------------------------------ */
@@ -199,9 +206,10 @@
       c.addButtons = addBtns; if (o.onMount) o.onMount(c);
     });
   }
-  const cta = (label, cls) => new Promise((resolve) => {
-    const b = document.createElement('button'); b.className = 'btn cta ' + (cls || ''); b.textContent = label;
-    b.onclick = () => { Snd.init(); b.remove(); resolve(); }; rw.appendChild(b); setTimeout(() => b.focus({ preventScroll: true }), 300);
+  const cta = (label) => new Promise((resolve) => {   // a single calm button in the dialogue slot
+    const w = document.createElement('div'); w.className = 'actbar';
+    const b = document.createElement('button'); b.className = 'btn'; b.textContent = label;
+    b.onclick = () => { Snd.init(); w.remove(); resolve(); }; w.appendChild(b); rw.appendChild(w); setTimeout(() => b.focus({ preventScroll: true }), 300);
   });
 
   /* ------------------------------ media ------------------------------ */
@@ -260,30 +268,27 @@
   /* ------------------------------ beat runners ------------------------------ */
   function selectStop(b) {   // Ann taps the parcel to open the stop
     return new Promise((resolve) => {
-      const g = C.GIFTS[b.n - 1], s = el.stop; s.innerHTML = A.parcel(chOf(b)) + '<span class="chip">Stop ' + pad(b.n) + '</span>';
-      s.setAttribute('aria-label', 'Open gift stop ' + b.n + ' of 41'); s.classList.add('on');
-      el.stop.dataset.hint = 1; toast('Tap the parcel to open this stop', 3200);
-      s.onclick = () => { Snd.init(); Snd.chime(); s.classList.remove('on'); s.onclick = null; resolve(); };
-      setTimeout(() => s.focus({ preventScroll: true }), 500);
+      const sp = el.stop; sp.innerHTML = A.parcel(chOf(b)) + '<span class="chip">Stop ' + pad(b.n) + '</span>';
+      sp.setAttribute('aria-label', 'Open stop ' + b.n); sp.classList.add('on');
+      toast('Tap the parcel to open this stop', 3200);
+      sp.onclick = () => { Snd.init(); Snd.chime(); sp.classList.remove('on'); sp.onclick = null; resolve(); };
+      setTimeout(() => sp.focus({ preventScroll: true }), 500);
     });
   }
-  const placeholderHint = '[The “how to find this present” description hasn\u2019t been added for this stop yet.]';
   async function runAnn(b, sub) {
-    const g = C.GIFTS[b.n - 1], ch = chOf(b);
+    const g = C.GIFTS[b.n - 1];
     stage.dataset.major = b.major || 0;
-    if (!sub || sub === 'intro' || sub === 'select') {
+    if (!sub || sub === 'intro' || sub === 'select' || sub === 'say') {
+      const resume = !cur, li0 = (resume && sub === 'intro') ? store.state.li : 0;
+      // travel to this stop's own scene; the Conductor speaks while the train is moving
+      await setScene(b, { instant: resume, during: () => say(b.lines, { persist: 'intro', from: li0 }) });
       await selectStop(b);
-      await say(b.lines, { persist: 'intro' });
       sub = 'find';
-    } else if (sub === 'say') { sub = 'find'; }
+    } else { await setScene(b, { instant: true }); }
     if (sub === 'find') {
       store.setSub('find');
-      await card({ cls: b.major ? 'grand' : '', html: '<div class="kick">Gift ' + b.n + ' of 41</div><div class="findicon">\uD83C\uDF81</div><h2>Find your present</h2><p>Look through your pile for the one that looks like this:</p><div class="hintbox' + (g.hint ? '' : ' todo') + '">' + (g.hint ? paras(g.hint) : esc(DEV ? placeholderHint : 'Tristan will point you to this one.')) + '</div>', buttons: [{ id: 'ok', label: 'I\u2019ve found it' }] });
-      sub = 'open';
-    }
-    if (sub === 'open') {
-      store.setSub('open');
-      await card({ cls: b.major ? 'grand' : '', html: '<div class="kick">Gift ' + b.n + ' of 41</div><div class="findicon">\u2728</div><h2>Go on, open it</h2><p>Take your time. Come back to the railway when you\u2019re ready.</p>', buttons: [{ id: 'ok', label: 'I\u2019ve opened it' }] });
+      const hint = g.hint ? '<div class="hintbox">' + paras(g.hint) + '</div>' : (DEV ? '<div class="hintbox todo">[the \u201Chow to find this present\u201D clue hasn\u2019t been added yet]</div>' : '');
+      await card({ cls: 'find' + (b.major ? ' grand' : ''), html: '<h2>Find your present</h2>' + hint, buttons: [{ id: 'ok', label: 'Found it' }] });
       sub = 'video';
     }
     if (sub === 'video') {
@@ -294,19 +299,17 @@
     if (sub === 'details') {
       store.setSub('details');
       Snd[b.major ? 'grand' : 'chime'](); burst(b.major ? 220 : 90);
-      await card({ cls: b.major ? 'grand' : '', html: '<div class="kick">Gift ' + b.n + ' of 41</div><h2 class="reveal-name">' + esc(g.name) + '</h2><div class="rule"></div>' + (g.desc ? paras(g.desc) : '<p class="todo">' + esc(DEV ? '[Tristan\u2019s written description hasn\u2019t been added for this gift yet.]' : '') + '</p>') + (g.extra || ''), buttons: [{ id: 'ok', label: 'Continue journey', cls: 'gold' }] });
+      const desc = g.desc ? paras(g.desc) : (DEV ? '<p class="todo">[Tristan\u2019s write-up hasn\u2019t been added for this gift yet]</p>' : '');
+      await card({ cls: b.major ? 'grand' : '', html: '<h2 class="reveal-name">' + esc(g.name) + '</h2>' + (desc ? '<div class="rule"></div>' + desc : '') + (g.extra || ''), buttons: [{ id: 'ok', label: 'Continue journey', cls: 'gold' }] });
     }
     stage.dataset.major = 0;
   }
 
-  async function runTristan(b, sub) {
-    rw.classList.add('paused');
-    if (!sub || sub === 'intro' || sub === 'say') await say(b.lines, { persist: 'intro' });
-    store.setSub('prompt');
-    Snd.whistle();
-    await card({ cls: 'night turn', html: '<div class="kick">A moment for the Conductor</div><h2>It\u2019s Tristan\u2019s turn</h2><div class="rule"></div><p>Hand Tristan his present. When he\u2019s finished opening it, press Done.</p>', buttons: [{ id: 'ok', label: 'Done \u2014 continue journey', cls: 'gold' }] });
-    rw.classList.remove('paused'); Snd.hiss();
-    rw.classList.add('moving'); await sleep(900); rw.classList.remove('moving');
+  async function runTristan(b, sub) {   // one simple card: his line(s) and a single button; then straight on to the next stop
+    rw.classList.add('paused'); store.setSub('prompt'); Snd.whistle();
+    await setScene(b, { instant: !cur });
+    await card({ cls: 'night turn', html: b.lines.map((l) => '<p class="say">' + esc(l.t) + '</p>').join(''), buttons: [{ id: 'ok', label: 'Continue journey' }] });
+    rw.classList.remove('paused');
   }
 
   async function revealUnlock(b, sub) {
@@ -365,7 +368,7 @@
     el.chap.innerHTML = '<div class="num">Chapter ' + ch.numeral + '</div><div class="ln"></div><div class="ttl">' + esc(ch.title) + '</div><div class="ln"></div><div class="reg">' + esc(ch.region) + '</div><div class="hint">tap to continue</div>';
     rw.classList.add('moving'); Snd.whistle();
     await sleep(1300);
-    await setScene({ loc: b.loc, ch: b.ch, mood: '' }, { instant: curLoc == null });
+    await setScene({ loc: b.loc, ch: b.ch }, { instant: !cur });
     rw.classList.add('moving');
     await new Promise((r) => { const t = setTimeout(done, 5200 * T); function done() { clearTimeout(t); el.chap.removeEventListener('click', done); r(); } setTimeout(() => el.chap.addEventListener('click', done), 2400 * T); });
     el.chap.classList.remove('on'); rw.classList.remove('moving'); Snd.hiss(); await sleep(900);
@@ -393,8 +396,7 @@
   /* ------------------------------ run loop ------------------------------ */
   async function run(b) {
     const sub = store.state.sub;
-    if (b.type !== 'chapter') await setScene(b, {});
-    else { /* chapter card handles its own scene change */ }
+    if (b.type !== 'chapter' && b.type !== 'ann' && b.type !== 'tristan') await setScene(b, {});   // chapters, Ann stops and Tristan turns manage their own scene
     stage.dataset.mood = b.mood || '';
     if (b.type === 'scene') await runScene(b, sub);
     else if (b.type === 'chapter') await runChapter(b);
@@ -462,7 +464,7 @@
     if (store.saveFailed || !ls) toast('Progress can\u2019t be saved in this browser mode', 5000);
     const idx = store.state.idx;
     if (idx >= SEQ.length) { await finish(); return; }
-    if (idx > 0) { const b = SEQ[idx]; await setScene(b, { instant: true }); const s = store.stats(); toast('Welcome back \u2014 ' + C.LOCATIONS[b.loc].name, 3200); await sleep(900); }
+    if (idx > 0) { const b = SEQ[idx]; if (b.type !== 'ann') await setScene(b, { instant: true }); toast('Welcome back \u2014 ' + C.LOCATIONS[b.loc].name, 3200); await sleep(900); }
     while (store.state.idx < SEQ.length) { await run(SEQ[store.state.idx]); }
     await finish();
   }

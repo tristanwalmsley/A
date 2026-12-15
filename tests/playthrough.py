@@ -19,7 +19,7 @@ async def main():
               const r=window.__rw; const i=r?r.store.state.idx:-1;
               return {idx:i, sub:r?r.store.state.sub:null,
                 chap:q('#chap.on')?1:0, dlg:q('#dlg.on')?1:0, ready:q('#dlg.ready')?1:0, stop:q('#stopbtn.on')?1:0,
-                cta:q('.cta')?1:0, cards:[...document.querySelectorAll('#rw .card .btn')].map(b=>b.textContent),
+                cta:q('.actbar')?1:0, cards:[...document.querySelectorAll('#rw .card .btn')].map(b=>b.textContent),
                 med:q('#media.on')?1:0, game:q('#game.on')?1:0, fin:(q('.card h2')||{}).textContent||''}}""")
             if st['idx']>=0 and st['idx']!=last: last=st['idx']; stuck=0
             else: stuck+=1
@@ -35,7 +35,7 @@ async def main():
                     await pg.click('#rw .card .btn >> text="%s"'%btn, timeout=3000)
                 elif st['med']:
                     await pg.click('#media .btn.gold', timeout=4000)
-                elif st['cta']: await pg.click('.cta')
+                elif st['cta']: await pg.click('.actbar .btn')
                 elif st['stop']: await pg.click('#stopbtn')
                 elif st['chap']: await pg.click('#chap')
                 elif st['dlg']: await pg.click('#dlg')

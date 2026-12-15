@@ -5,7 +5,7 @@
                            vignette, stop hotspot, dialogue, cards, hud, menu.
    ========================================================================== */
 html,body{margin:0;height:100%;background:#050814;overflow:hidden}
-#rw{--g:clamp(150px,31vh,290px);--p-glow:#ffd98a;--p-accent:#c0313a;--p-trim:#c8943a;--p-dark:#2a1c24;--p-wall:#7a4a34;--lit:.15;--ui:#fff8ea;--ui-dim:rgba(255,248,234,.72);
+#rw{--tk:clamp(170px,27vh,270px);--g:calc(var(--tk) + 14vh);--p-glow:#ffd98a;--p-accent:#c0313a;--p-trim:#c8943a;--p-dark:#2a1c24;--p-wall:#7a4a34;--lit:.15;--ui:#fff8ea;--ui-dim:rgba(255,248,234,.72);
   position:fixed;inset:0;overflow:hidden;font-family:'EB Garamond',Georgia,serif;color:var(--ui);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 #rw *{box-sizing:border-box}
 #rw button{font:inherit;color:inherit}
@@ -24,7 +24,7 @@ html,body{margin:0;height:100%;background:#050814;overflow:hidden}
 #rw .farbeacon{position:absolute;right:7%;bottom:calc(var(--g) + 14vh);width:clamp(18px,3vw,34px);opacity:0;transition:opacity 2s,transform 2s;filter:drop-shadow(0 0 12px #fff6c0);z-index:1}
 #rw .farbeacon svg{width:100%;display:block}#rw .farbeacon.on{animation:rwFlick 3.4s ease-in-out infinite}
 @keyframes rwFlick{0%,100%{filter:drop-shadow(0 0 8px #fff6c0)}40%{filter:drop-shadow(0 0 18px #fff6c0)}52%{filter:drop-shadow(0 0 4px #fff6c0)}}
-#rw .lm{position:absolute;bottom:calc(var(--g) - 6px);right:0;width:min(98vw,calc((100vh - var(--g)) * 1.7),920px);transition:transform 1.7s cubic-bezier(.2,.7,.2,1),opacity 1.2s;z-index:2}
+#rw .lm{position:absolute;bottom:calc(var(--g) - 3px);right:0;width:min(100vw,calc((100vh - var(--g) - 3.4rem) * 1.9),900px);transition:transform 1.7s cubic-bezier(.2,.7,.2,1),opacity 1.2s;z-index:2}
 #rw .lm svg{width:100%;height:auto;display:block;overflow:visible}
 #rw .lm.out{transform:translateX(-120vw);opacity:0;transition:transform 1.4s cubic-bezier(.6,0,.9,.5),opacity 1.2s}
 #rw .lm.pre{transform:translateX(70vw);opacity:0;transition:none}
@@ -39,11 +39,12 @@ html,body{margin:0;height:100%;background:#050814;overflow:hidden}
 #rw .lm .beam-core{opacity:calc(.35 + var(--lit) * .65)}
 #rw .ground{position:absolute;left:0;right:0;bottom:0;height:var(--g);z-index:3;background:linear-gradient(180deg,var(--gnd) 0%,var(--gnd2) 100%);box-shadow:0 -8px 24px rgba(0,0,0,.28)}
 #rw .ground::before{content:'';position:absolute;left:0;right:0;top:-3px;height:8px;background:linear-gradient(180deg,rgba(255,255,255,.28),transparent)}
-#rw .track{position:absolute;left:0;right:0;top:calc(var(--g) * .02);height:14px;z-index:4;bottom:auto;border-top:3px solid #aeb3bd;border-bottom:3px solid #6a707c;background:#00000033}
+#rw .track{position:absolute;left:0;right:0;top:0;height:14px;z-index:4;bottom:auto;border-top:3px solid #aeb3bd;border-bottom:3px solid #6a707c;background:#00000033}
 #rw .rail-ties{position:absolute;left:0;right:0;top:3px;height:8px;background:repeating-linear-gradient(90deg,var(--tie) 0 14px,transparent 14px 38px);animation:rwTies .9s linear infinite;animation-play-state:paused}
 @keyframes rwTies{to{background-position-x:-38px}}
-#rw .trackwrap{position:absolute;left:0;right:0;bottom:calc(var(--g) - 12px);height:16px;z-index:4}
-#rw .train{position:absolute;left:3vw;bottom:calc(var(--g) - 4px);width:min(74vw,calc((var(--g) + 8vh) * 3.7),600px);z-index:5;transition:transform 1.4s cubic-bezier(.3,.7,.3,1)}
+#rw .trackwrap{position:absolute;left:0;right:0;bottom:calc(var(--tk) - 8px);height:16px;z-index:4}
+#rw .ground::after{content:'';position:absolute;left:0;right:0;top:0;height:calc(100% - var(--tk) - 14px);background:linear-gradient(180deg,rgba(0,0,0,.14),transparent)}
+#rw .train{position:absolute;left:3vw;bottom:calc(var(--tk) - 13px);width:min(88vw,620px);z-index:5;transition:transform 1.4s cubic-bezier(.3,.7,.3,1)}
 #rw .train svg{width:100%;height:auto;display:block;overflow:visible;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
 #rw .train .win{animation:rwTw 3.2s ease-in-out infinite}
 #rw .train .steam{fill:rgba(255,255,255,.7);opacity:0;animation:rwSteam 3.6s ease-out infinite}
@@ -66,7 +67,7 @@ html,body{margin:0;height:100%;background:#050814;overflow:hidden}
 #rw[data-major="1"] .beamdown,#rw[data-major="2"] .beamdown,#rw[data-major="3"] .beamdown{opacity:1}
 
 /* ---------- the parcel (a gift stop in the world) ---------- */
-#rw .stopbtn{position:absolute;z-index:8;left:58%;bottom:calc(var(--g) - 2px);transform:translateX(-50%);background:none;border:0;padding:0;cursor:pointer;display:none;text-align:center}
+#rw .stopbtn{position:absolute;z-index:8;left:66%;bottom:calc(var(--tk) + 2.2vh);transform:translateX(-50%);background:none;border:0;padding:0;cursor:pointer;display:none;text-align:center}
 #rw .stopbtn.on{display:block;animation:rwBob 2.4s ease-in-out infinite}
 @keyframes rwBob{50%{transform:translate(-50%,-8px)}}
 #rw .stopbtn svg{width:clamp(70px,13vh,118px);height:auto;filter:drop-shadow(0 0 16px var(--p-glow))}
@@ -118,21 +119,27 @@ html,body{margin:0;height:100%;background:#050814;overflow:hidden}
 #rw .card p{font-size:1.18rem;line-height:1.5;margin:.5rem 0}
 #rw .card .todo{opacity:.6;font-style:italic}
 #rw .card .rule{width:70px;height:3px;margin:.7rem auto;background:linear-gradient(90deg,transparent,var(--p-trim),transparent)}
-#rw .btn{display:inline-block;margin:.8rem .3rem 0;padding:.78rem 1.7rem;border:0;border-radius:99px;cursor:pointer;font:700 1.02rem 'EB Garamond',serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:linear-gradient(180deg,#c0313a,#8a1820);box-shadow:0 4px 0 #5a0f16,0 8px 18px rgba(0,0,0,.35);transition:transform .15s}
-#rw .btn:hover,#rw .btn:focus-visible{transform:translateY(-2px);outline:none;filter:brightness(1.1)}
-#rw .btn:active{transform:translateY(2px);box-shadow:0 1px 0 #5a0f16}
-#rw .btn.alt{background:transparent;color:#5a3a24;box-shadow:none;border:1.5px solid #b89a74;letter-spacing:.1em;font-size:.88rem}
-#rw .btn.gold{background:linear-gradient(180deg,#f6dc7a,#c8943a);color:#2a1808;box-shadow:0 4px 0 #8a6420,0 8px 18px rgba(0,0,0,.35)}
+#rw .btn{display:inline-block;margin:.9rem .3rem 0;padding:.72rem 1.7rem;border:0;border-radius:99px;cursor:pointer;font:600 1.12rem 'EB Garamond',serif;letter-spacing:.03em;color:#fff3dc;background:#4a2a18;box-shadow:0 2px 10px rgba(40,20,5,.3);transition:background .25s,box-shadow .25s,color .25s}
+#rw .btn:hover,#rw .btn:focus-visible{background:#6a3c22;outline:none;box-shadow:0 2px 14px rgba(40,20,5,.45)}
+#rw .btn:active{background:#3a2010}
+#rw .btn.alt{background:transparent;color:#5a3a24;box-shadow:none;border:1.5px solid #b89a74;font-size:1rem}
+#rw .btn.alt:hover,#rw .btn.alt:focus-visible{background:rgba(90,58,36,.1)}
+#rw .btn.gold{background:#4a2a18}
 #rw .btn.ghost{background:rgba(255,255,255,.1);color:var(--ui);border:1.5px solid rgba(255,255,255,.4);box-shadow:none}
-#rw .cta{position:absolute;z-index:41;left:50%;bottom:calc(var(--g) * .5);transform:translateX(-50%);animation:rwPop .5s ease}
-#rw .findicon{font-size:2.6rem;line-height:1}
+#rw .card.night .btn,#rw .card.night .btn.gold,#rw .actbar .btn{background:rgba(255,217,138,.1);color:var(--p-glow);border:1.5px solid var(--p-glow);box-shadow:0 0 18px rgba(255,217,138,.12)}
+#rw .card.night .btn:hover,#rw .card.night .btn:focus-visible,#rw .actbar .btn:hover,#rw .actbar .btn:focus-visible{background:rgba(255,217,138,.22);box-shadow:0 0 22px rgba(255,217,138,.3)}
+#rw .card.night .btn.alt{background:transparent;color:var(--ui-dim);border-color:rgba(255,255,255,.3);box-shadow:none}
+#rw .actbar{position:absolute;z-index:41;left:50%;bottom:max(.8rem,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(840px,94vw);display:flex;justify-content:center;animation:rwFade .6s}
+#rw .actbar .btn{margin:0;padding:.95rem 2.4rem;font-size:1.3rem;letter-spacing:.06em;background:rgba(14,12,36,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:rwGlow 3.2s ease-in-out infinite}
+@keyframes rwGlow{50%{box-shadow:0 0 30px rgba(255,217,138,.35)}}
 #rw .hintbox{margin:.8rem 0;padding:.9rem 1.1rem;border-radius:12px;background:rgba(255,255,255,.55);border:1.5px dashed #b89a74;font-size:1.22rem;line-height:1.5;color:#3a2010}
 #rw .hintbox.todo{opacity:.65;font-style:italic}
 /* dark "ticket" card used for tristan turns / unlocks */
 #rw .card.night{background:linear-gradient(170deg,#141838,#080a22);color:var(--ui);border-color:var(--p-glow)}
 #rw .card.night h2{color:var(--ui)}#rw .card.night .kick{color:var(--p-glow)}#rw .card.night .rule{background:linear-gradient(90deg,transparent,var(--p-glow),transparent)}
-#rw .card.night .btn.alt{color:var(--ui-dim);border-color:rgba(255,255,255,.3)}
-#rw .card.turn{width:min(500px,100%)}
+#rw .card.turn{width:min(680px,100%);padding:2.4rem 2.2rem 2rem}
+#rw .card.turn .say{font:italic 500 clamp(1.4rem,3.6vw,1.9rem)/1.4 'Playfair Display',serif;color:var(--ui);margin:.3rem 0 .4rem}
+#rw .card.find{width:min(600px,100%);padding:2rem 1.8rem 1.7rem}
 #rw .card.unlock{padding-top:1.5rem}
 #rw .card.unlock .big{font:italic 700 clamp(1.8rem,7vw,2.8rem)/1.1 'Playfair Display',serif;color:var(--p-glow);margin:.4rem 0 .2rem;text-shadow:0 0 22px rgba(255,217,138,.45)}
 #rw .card.unlock .stampicon{width:62px;height:62px;margin:0 auto .2rem;border-radius:50%;border:2px dashed var(--p-glow);display:grid;place-items:center;font-size:1.7rem;animation:rwSpin 16s linear infinite}
@@ -207,6 +214,6 @@ html,body{margin:0;height:100%;background:#050814;overflow:hidden}
 #rw .dev pre{white-space:pre-wrap;margin:.3rem 0 0}
 
 /* ---------- small screens / reduced motion ---------- */
-@media (max-height:520px){#rw{--g:clamp(120px,36vh,200px)}#rw .dlg-in{padding:.7rem 1rem;min-height:84px}#rw .dlg .txt{font-size:1.02rem}#rw .card{padding:1rem 1.2rem}}
-@media (max-width:560px){#rw .hud-l b{font-size:1rem}#rw .hud-l{max-width:60vw}#rw .dlg .port{display:none}#rw .card{padding:1.4rem 1.1rem 1.2rem}#rw .train{left:1vw;width:92vw}#rw .stopbtn{left:80%}}
+@media (max-height:520px){#rw{--tk:112px;--g:calc(var(--tk) + 16vh)}#rw .dlg-in{padding:.7rem 1rem;min-height:84px}#rw .dlg .txt{font-size:1.02rem}#rw .card{padding:1rem 1.2rem}}
+@media (max-width:560px){#rw .hud-l b{font-size:1rem}#rw .hud-l{max-width:60vw}#rw .dlg .port{display:none}#rw .card{padding:1.4rem 1.1rem 1.2rem}#rw .train{left:1vw;width:92vw}#rw .stopbtn{left:80%}#rw{--tk:clamp(215px,28vh,270px)}}
 @media (prefers-reduced-motion:reduce){#rw *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}#rw .far,#rw .mid{animation:none!important}}

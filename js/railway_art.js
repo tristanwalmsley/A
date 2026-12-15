@@ -13,7 +13,7 @@
 
   /* chapter palettes */
   const PAL = {
-    1: { sky: ['#07172e', '#17406b', '#3d79a0', '#f0c9a0'], far: '#1c3f66', mid: '#10304f', ground: '#e8f1f8', groundDeep: '#b9cce0', wall: '#7a4a34', roof: '#eef5fb', trim: '#c8943a', glow: '#ffd98a', accent: '#c0313a', dark: '#2a1c24', snow: '#eef5fb', tie: '#5a4638' },
+    1: { snowy: true, sky: ['#07172e', '#17406b', '#3d79a0', '#f0c9a0'], far: '#1c3f66', mid: '#10304f', ground: '#e8f1f8', groundDeep: '#b9cce0', wall: '#7a4a34', roof: '#eef5fb', trim: '#c8943a', glow: '#ffd98a', accent: '#c0313a', dark: '#2a1c24', snow: '#eef5fb', tie: '#5a4638' },
     2: { sky: ['#1f0b46', '#6a1d7a', '#d2487a', '#ffb25e'], far: '#4a1a6a', mid: '#341050', ground: '#3b2352', groundDeep: '#2a163d', wall: '#c8386e', roof: '#26a0ae', trim: '#ffd34a', glow: '#fff0a0', accent: '#7a3fd0', dark: '#2c0e44', snow: '#ffffff', tie: '#5a3a6a' },
     3: { sky: ['#05080c', '#101c22', '#27403f', '#5a7a6a'], far: '#14201f', mid: '#0b1415', ground: '#1b251f', groundDeep: '#0f1612', wall: '#3a3f48', roof: '#1d2128', trim: '#6a7a70', glow: '#9be8c8', accent: '#9a5a9a', dark: '#07090c', snow: '#8a9a98', tie: '#2a2a22' },
     4: { sky: ['#2c1f46', '#8a4a5e', '#e8946a', '#fbe0a6'], far: '#6a4a5a', mid: '#4a3a46', ground: '#6a7f52', groundDeep: '#4a5c3a', wall: '#b88a5a', roof: '#8a4a3a', trim: '#e8c88a', glow: '#ffd9a0', accent: '#6a8a5a', dark: '#3a2a2a', snow: '#f4e8d0', tie: '#5a4430' },
@@ -56,15 +56,15 @@
     station: (p) => R(60, GY - 120, 360, 120, p.wall) + P(`M40 ${GY - 118}L240 ${GY - 190}L440 ${GY - 118}Z`, p.roof) + R(100, GY - 90, 60, 60, p.glow, 'class="win"') + R(320, GY - 90, 60, 60, p.glow, 'class="win" style="animation-delay:.6s"') + R(210, GY - 80, 60, 80, p.dark) +
       C(240, GY - 150, 24, '#f5efe0', `stroke="${p.dark}" stroke-width="4"`) + `<path d="M240 ${GY - 150}V${GY - 166}M240 ${GY - 150}L251 ${GY - 144}" stroke="${p.dark}" stroke-width="3"/>` +
       R(30, GY - 12, 520, 12, p.trim) + R(30, GY - 4, 520, 4, 'rgba(0,0,0,.25)') + R(440, GY - 128, 6, 98, p.dark) + R(530, GY - 128, 6, 98, p.dark) + R(432, GY - 134, 112, 10, p.accent) + lamp(470, p, 70) + lamp(40, p, 70),
-    village: (p) => house(40, 120, 90, p) + house(190, 90, 70, p, { wall: p.accent }) + house(310, 130, 105, p, { wall: p.trim }) + house(470, 100, 80, p) + lamp(172, p, 60) + lamp(455, p, 60) + pine(600, 100, '#1d4a3a', p.snow) + pine(14, 84, '#1d4a3a', p.snow),
+    village: (p) => house(40, 120, 90, p) + house(190, 90, 70, p, { wall: p.accent }) + house(310, 130, 105, p, { wall: p.trim }) + house(470, 100, 80, p) + lamp(172, p, 60) + lamp(455, p, 60) + pine(600, 100, '#1d4a3a', p.snowy ? p.snow : null) + pine(14, 84, '#1d4a3a', p.snowy ? p.snow : null),
     globe: (p) => `<circle cx="300" cy="${GY - 138}" r="130" fill="rgba(180,220,255,.22)" stroke="rgba(255,255,255,.7)" stroke-width="4"/>` + P(`M190 ${GY - 70}Q300 ${GY - 40} 410 ${GY - 70}L400 ${GY - 40}Q300 ${GY - 14} 200 ${GY - 40}Z`, p.snow, 'opacity=".95"') +
-      house(250, 40, 32, p, { chimney: false }) + house(310, 36, 28, p, { chimney: false, wall: p.accent }) + pine(360, 46, '#1d4a3a', p.snow) + pine(222, 38, '#1d4a3a', p.snow) + R(160, GY - 24, 280, 24, p.trim) + R(140, GY - 10, 320, 10, p.dark) +
+      house(250, 40, 32, p, { chimney: false }) + house(310, 36, 28, p, { chimney: false, wall: p.accent }) + pine(360, 46, '#1d4a3a', p.snowy ? p.snow : null) + pine(222, 38, '#1d4a3a', p.snowy ? p.snow : null) + R(160, GY - 24, 280, 24, p.trim) + R(140, GY - 10, 320, 10, p.dark) +
       '<g class="flakes">' + [[250, 150], [300, 130], [340, 170], [280, 190], [370, 140], [230, 190]].map((a, i) => C(a[0], a[1], 3, '#fff', `class="win" style="animation-delay:${i * .3}s"`)).join('') + '</g>' + lamp(110, p, 70) + lamp(490, p, 70),
-    lake: (p) => `<ellipse cx="300" cy="${GY - 14}" rx="270" ry="26" fill="#bfe6f7" opacity=".85"/><ellipse cx="300" cy="${GY - 16}" rx="200" ry="14" fill="#e9fbff" opacity=".7"/>` + pine(20, 150, '#173a34', p.snow) + pine(70, 110, '#1d4a3a', p.snow) + pine(580, 140, '#173a34', p.snow) + pine(540, 96, '#1d4a3a', p.snow) +
+    lake: (p) => `<ellipse cx="300" cy="${GY - 14}" rx="270" ry="26" fill="#bfe6f7" opacity=".85"/><ellipse cx="300" cy="${GY - 16}" rx="200" ry="14" fill="#e9fbff" opacity=".7"/>` + pine(20, 150, '#173a34', p.snowy ? p.snow : null) + pine(70, 110, '#1d4a3a', p.snowy ? p.snow : null) + pine(580, 140, '#173a34', p.snowy ? p.snow : null) + pine(540, 96, '#1d4a3a', p.snowy ? p.snow : null) +
       `<path d="M230 ${GY - 14}q70 -10 150 0" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/>` + R(296, GY - 80, 4, 66, p.dark) + C(298, GY - 86, 8, p.glow, 'class="win"') + C(298, GY - 86, 26, p.glow, 'opacity=".18"'),
-    outlook: (p) => P(`M60 ${GY}L120 ${GY - 120}L210 ${GY - 110}L260 ${GY}Z`, '#a9b8c8') + R(150, GY - 250, 60, 140, p.wall) + R(138, GY - 268, 84, 22, p.dark) + P(`M130 ${GY - 266}L180 ${GY - 316}L230 ${GY - 266}Z`, p.roof) + R(160, GY - 236, 40, 34, p.glow, 'class="win"') + `<path d="M205 ${GY - 256}L270 ${GY - 290}" stroke="${p.trim}" stroke-width="8" stroke-linecap="round"/>` + pine(330, 120, '#173a34', p.snow) + pine(410, 160, '#173a34', p.snow) + pine(500, 100, '#1d4a3a', p.snow) + stars(8, 4, p, 20, 120),
+    outlook: (p) => P(`M60 ${GY}L120 ${GY - 120}L210 ${GY - 110}L260 ${GY}Z`, '#a9b8c8') + R(150, GY - 250, 60, 140, p.wall) + R(138, GY - 268, 84, 22, p.dark) + P(`M130 ${GY - 266}L180 ${GY - 316}L230 ${GY - 266}Z`, p.roof) + R(160, GY - 236, 40, 34, p.glow, 'class="win"') + `<path d="M205 ${GY - 256}L270 ${GY - 290}" stroke="${p.trim}" stroke-width="8" stroke-linecap="round"/>` + pine(330, 120, '#173a34', p.snowy ? p.snow : null) + pine(410, 160, '#173a34', p.snowy ? p.snow : null) + pine(500, 100, '#1d4a3a', p.snowy ? p.snow : null) + stars(8, 4, p, 20, 120),
     pavilion: (p) => P(`M120 ${GY - 150}L300 ${GY - 230}L480 ${GY - 150}Z`, p.roof) + [150, 255, 345, 450].map((x) => R(x, GY - 150, 8, 150, p.trim)).join('') + R(110, GY - 12, 380, 12, p.dark) + lights(130, 470, GY - 140, p, 18) + R(120, GY - 28, 360, 16, p.wall) +
-      `<ellipse cx="300" cy="${GY - 60}" rx="60" ry="36" fill="${p.glow}" opacity=".16" class="win"/>` + pine(40, 120, '#173a34', p.snow) + pine(580, 110, '#173a34', p.snow),
+      `<ellipse cx="300" cy="${GY - 60}" rx="60" ry="36" fill="${p.glow}" opacity=".16" class="win"/>` + pine(40, 120, '#173a34', p.snowy ? p.snow : null) + pine(580, 110, '#173a34', p.snowy ? p.snow : null),
     street: (p) => [0, 1, 2, 3, 4].map((i) => { const x = 20 + i * 120, h = 130 + (i % 3) * 38, c = [p.wall, p.roof, p.accent, p.trim, p.wall][i]; return R(x, GY - h, 104, h, c) + R(x, GY - h, 104, 8, 'rgba(255,255,255,.3)') + [0, 1, 2].map((r) => R(x + 14, GY - h + 24 + r * 34, 22, 20, p.glow, `class="win" style="animation-delay:${(i + r) * .3}s"`) + R(x + 66, GY - h + 24 + r * 34, 22, 20, p.glow, `class="win" style="animation-delay:${(i * 2 + r) * .2}s"`)).join('') + R(x + 40, GY - 44, 24, 44, p.dark); }).join('') +
       bunting(20, 620, GY - 150, p, 24) + lights(20, 620, GY - 176, p, 30) + lamp(610, p, 80),
     galleria: (p) => P(`M60 ${GY}V${GY - 130}Q320 ${GY - 330} 580 ${GY - 130}V${GY}Z`, 'rgba(140,220,230,.3)', `stroke="${p.trim}" stroke-width="6"`) + [140, 220, 300, 380, 460].map((x) => `<path d="M${x} ${GY}V${GY - 190 + Math.abs(x - 300) * .35}" stroke="${p.trim}" stroke-width="3"/>`).join('') + R(240, GY - 80, 120, 80, p.dark) + R(250, GY - 70, 100, 70, p.glow, 'class="win" opacity=".8"') + R(210, GY - 112, 180, 26, p.accent) +
@@ -91,17 +91,27 @@
     beacon: (p) => P(`M262 ${GY}L284 ${GY - 250}L336 ${GY - 250}L358 ${GY}Z`, '#e8e0f5') + [0, 1, 2].map((i) => P(`M${268 + i * 3} ${GY - 40 - i * 78}H${352 - i * 3}L${349 - i * 3} ${GY - 78 - i * 78}H${271 + i * 3}Z`, p.accent)).join('') + R(274, GY - 280, 72, 36, p.glow, 'class="beam-core"') + P(`M266 ${GY - 280}L310 ${GY - 330}L354 ${GY - 280}Z`, '#6a4ab0') +
       `<g class="beam"><path d="M310 ${GY - 262}L-80 ${GY - 330}V${GY - 190}Z" fill="${p.glow}" opacity=".22"/><path d="M310 ${GY - 262}L720 ${GY - 330}V${GY - 190}Z" fill="${p.glow}" opacity=".22"/></g>` + C(310, GY - 262, 90, p.glow, 'class="halo" opacity=".24"') + R(200, GY - 16, 220, 16, '#2a2a5a') + stars(20, 44, p, 10, 120) + lamp(150, p, 70) + lamp(470, p, 70),
   };
+
+  /* generic scenery that suits every region, so consecutive stops at one location can look different */
+  const round = (x, h, c, trunk) => R(x - 3, GY - h * .4, 6, h * .4, trunk || '#3a2418') + `<ellipse cx="${x}" cy="${GY - h * .62}" rx="${f1(h * .34)}" ry="${f1(h * .4)}" fill="${c}"/>`;
+  const treeKit = (x, h, p, ch) => (ch === 2 || ch === 4) ? round(x, h, ch === 2 ? [p.accent, p.roof, p.wall][(x / 40 | 0) % 3] : [p.accent, '#5a7a48', '#7a8a4a'][(x / 40 | 0) % 3]) : (ch === 3 && (x / 40 | 0) % 2 ? bare(x, h, '#101a18') : pine(x, h, ch === 5 ? '#241c70' : ch === 3 ? '#0d1a17' : '#1d4a3a', p.snowy ? p.snow : null));
+  LM.woodland = (p, ch) => [20, 70, 120, 175, 235, 395, 450, 505, 560, 610].map((x, i) => treeKit(x, 120 + (i * 37 % 70), p, ch)).join('') + house(270, 100, 74, p) + lamp(250, p, 60) + (ch === 5 ? stars(14, 12, p, 10, 150) : '');
+  LM.bridge = (p, ch) => R(0, GY - 20, 640, 20, ch === 1 ? '#bfe6f7' : ch === 5 ? '#1a1a6a' : '#3a6a8a') + `<path d="M100 ${GY - 20}V${GY - 92}H540V${GY - 20}H470Q320 ${GY - 150} 170 ${GY - 20}Z" fill="${ch === 3 ? '#3a3f48' : '#a89a84'}"/>` + R(92, GY - 104, 456, 14, ch === 3 ? '#2a2e36' : '#8a7c68') + [120, 200, 280, 360, 440, 520].map((x) => R(x, GY - 126, 6, 22, ch === 3 ? '#2a2e36' : '#8a7c68')).join('') + R(112, GY - 130, 416, 6, p.trim) + lamp(110, p, 120) + lamp(530, p, 120) + treeKit(30, 130, p, ch) + treeKit(610, 120, p, ch);
+  LM.watertower = (p, ch) => R(255, GY - 170, 8, 170, p.dark) + R(345, GY - 170, 8, 170, p.dark) + `<path d="M262 ${GY - 60}L346 ${GY - 140}M346 ${GY - 60}L262 ${GY - 140}" stroke="${p.dark}" stroke-width="4"/>` + R(240, GY - 250, 128, 86, p.wall) + P(`M232 ${GY - 250}L304 ${GY - 290}L376 ${GY - 250}Z`, p.roof) + R(250, GY - 236, 108, 5, 'rgba(255,255,255,.2)') + R(250, GY - 206, 108, 5, 'rgba(0,0,0,.18)') + `<path d="M368 ${GY - 190}q40 0 40 40v30" stroke="${p.dark}" stroke-width="7" fill="none"/>` +
+    R(500, GY - 150, 6, 150, p.dark) + R(488, GY - 168, 30, 40, '#1a1a1a') + C(503, GY - 156, 7, ch === 3 ? '#9be8c8' : '#4ade80', 'class="win"') + C(503, GY - 140, 7, '#555') + R(60, GY - 64, 100, 64, p.wall) + P(`M50 ${GY - 62}L110 ${GY - 106}L170 ${GY - 62}Z`, p.roof) + R(90, GY - 40, 28, 40, p.dark) + treeKit(600, 110, p, ch) + treeKit(20, 90, p, ch);
+  LM.hills = (p, ch) => P(`M0 ${GY}V${GY - 90}Q160 ${GY - 190} 330 ${GY - 110}T640 ${GY - 100}V${GY}Z`, ch === 1 ? '#dbe8f4' : ch === 5 ? '#16125a' : ch === 3 ? '#16201c' : '#7a8f5a') + P(`M0 ${GY}V${GY - 50}Q200 ${GY - 120} 400 ${GY - 60}T640 ${GY - 70}V${GY}Z`, ch === 1 ? '#cddcec' : ch === 5 ? '#0e0c44' : ch === 3 ? '#0f1814' : '#62784a') + house(420, 90, 66, p) + lamp(400, p, 56) + [60, 120, 520, 580].map((x, i) => treeKit(x, 70 + i * 12, p, ch)).join('') + `<path d="M0 ${GY - 22}H640" stroke="${p.dark}" stroke-width="3" stroke-dasharray="3 12" opacity=".7"/>`;
   LM.hearthside = LM.village;
 
   const landmark = (kind, ch) => {
     const p = pal(ch), fn = LM[kind] || LM.village;
-    return `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${fn(p)}</svg>`;
+    p.ch = ch;
+    return `<svg viewBox="0 0 640 346" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${fn(p, ch)}</svg>`;
   };
 
   /* -------- horizons (tileable) -------- */
   const uri = (svg) => `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
-  function skyline(ch, layer) {
-    const p = pal(ch), r = rng(ch * 97 + (layer === 'far' ? 3 : 11)), far = layer === 'far', col = far ? p.far : p.mid;
+  function skyline(ch, layer, variant) {
+    const p = pal(ch), r = rng(ch * 97 + (layer === 'far' ? 3 : 11) + (variant || 0) * 131), far = layer === 'far', col = far ? p.far : p.mid;
     const Wd = far ? 1200 : 900, Ht = far ? 260 : 200;
     let s = `<svg xmlns="http://www.w3.org/2000/svg" width="${Wd}" height="${Ht}" viewBox="0 0 ${Wd} ${Ht}">`;
     if (ch === 1 || ch === 3) {   // hills + pines
@@ -125,15 +135,27 @@
   };
 
   /* -------- characters / props -------- */
-  const train = () => `<svg viewBox="0 0 560 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  const train = () => {
+    const carr = (x, i) => `<g transform="translate(${x} 0)"><rect y="44" width="140" height="66" rx="7" fill="url(#trG)"/><path d="M-4 46Q70 10 144 46Z" fill="#1c5a40"/><rect y="56" width="140" height="4" fill="#c99a2e"/><rect y="98" width="140" height="4" fill="#c99a2e"/>${[10, 44, 78, 112].map((a, k) => `<rect x="${a}" y="64" width="20" height="26" rx="4" fill="#ffe8a0" class="win" style="animation-delay:${(i + k) * .35}s"/>`).join('')}<rect y="108" width="140" height="8" fill="#2a1c10"/>${[28, 112].map((a) => `<g class="wh"><circle cx="${a}" cy="122" r="12" fill="#2f2f33" stroke="#9aa0aa" stroke-width="3"/><path d="M${a} 112v20M${a - 10} 122h20" stroke="#9aa0aa" stroke-width="2"/></g>`).join('')}</g>`;
+    return `<svg viewBox="0 0 640 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs><linearGradient id="trR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0434b"/><stop offset="1" stop-color="#7a1820"/></linearGradient><linearGradient id="trG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8d62"/><stop offset="1" stop-color="#0f4a32"/></linearGradient></defs>
-    ${[0, 1].map((i) => { const x = 300 + i * 130; return `<g transform="translate(${x} 0)"><rect y="38" width="118" height="70" rx="8" fill="url(#trG)"/><path d="M-4 38Q59 6 122 38Z" fill="#1c5a40"/><rect y="52" width="118" height="4" fill="#c99a2e"/><rect y="96" width="118" height="4" fill="#c99a2e"/>${[10, 48, 86].map((a) => `<rect x="${a}" y="62" width="24" height="26" rx="4" fill="#ffe8a0" class="win" style="animation-delay:${i * .4 + a / 200}s"/>`).join('')}<circle cx="18" cy="118" r="11" fill="#2a2a2a"/><circle cx="100" cy="118" r="11" fill="#2a2a2a"/></g>`; }).join('')}
-    <g><rect x="150" y="62" width="130" height="48" rx="22" fill="url(#trR)"/><rect x="190" y="62" width="5" height="48" fill="#c99a2e"/><rect x="236" y="62" width="5" height="48" fill="#c99a2e"/>
-    <rect x="222" y="18" width="66" height="94" rx="6" fill="url(#trR)"/><rect x="216" y="10" width="78" height="12" rx="3" fill="#2a1c10"/><rect x="232" y="30" width="34" height="30" rx="4" fill="#ffe8a0" class="win"/><text x="255" y="86" text-anchor="middle" font-size="12" font-family="Georgia" font-weight="700" fill="#f6dc7a">1225</text>
-    <rect x="148" y="52" width="26" height="40" rx="5" fill="#2a1c10"/><path d="M150 52h22l-4-26h-14z" fill="#2a1c10"/><path d="M144 26h34l-3-10h-28z" fill="#c99a2e"/>
-    <path d="M114 100l36-10v22h-36z" fill="#c99a2e"/><circle cx="108" cy="104" r="9" fill="#ffe8a0" class="win"/>
-    <g fill="#3a3a3a" stroke="#bbb" stroke-width="3">${[[178, 14], [222, 14], [268, 18], [326, 11], [372, 11], [456, 11], [500, 11]].map((w) => `<g class="wh"><circle cx="${w[0]}" cy="122" r="${w[1]}"/><path d="M${w[0]} ${122 - w[1] + 2}v${2 * w[1] - 4}M${w[0] - w[1] + 2} 122h${2 * w[1] - 4}" stroke-width="2"/></g>`).join('')}</g></g>
-    <circle class="steam" cx="161" cy="8" r="7"/><circle class="steam s2" cx="161" cy="8" r="7"/><circle class="steam s3" cx="161" cy="8" r="7"/></svg>`;
+    ${carr(6, 0)}${carr(158, 1)}
+    <rect x="146" y="100" width="14" height="6" fill="#2a1c10"/><rect x="298" y="100" width="14" height="6" fill="#2a1c10"/>
+    <g>
+      <rect x="312" y="106" width="300" height="10" rx="3" fill="#2a1c10"/>
+      <rect x="318" y="36" width="76" height="72" rx="5" fill="url(#trR)"/><rect x="310" y="28" width="92" height="12" rx="4" fill="#2a1c10"/>
+      <rect x="332" y="48" width="44" height="30" rx="4" fill="#ffe8a0" class="win"/><text x="356" y="97" text-anchor="middle" font-size="12" font-family="Georgia" font-weight="700" fill="#f6dc7a">1225</text>
+      <rect x="394" y="60" width="170" height="50" rx="24" fill="url(#trR)"/><rect x="430" y="60" width="5" height="50" fill="#c99a2e"/><rect x="486" y="60" width="5" height="50" fill="#c99a2e"/>
+      <rect x="440" y="44" width="26" height="20" rx="10" fill="#c99a2e"/>
+      <path d="M520 62V40h-8l-6-12h44l-6 12h-8v22z" fill="#2a1c10"/><path d="M505 28h44l-4-8h-36z" fill="#c99a2e"/>
+      <rect x="560" y="66" width="30" height="40" rx="8" fill="#2a1c10"/><circle cx="594" cy="82" r="9" fill="#ffe8a0" class="win"/><circle cx="594" cy="82" r="20" fill="#ffe8a0" opacity=".14"/>
+      <path d="M590 108L634 128V134H586Z" fill="#c99a2e"/><path d="M592 116L624 130M592 124L616 133" stroke="#8a6420" stroke-width="2"/>
+      <path d="M356 125H478" stroke="#bbb" stroke-width="5" stroke-linecap="round"/>
+      ${[356, 418, 478].map((a) => `<g class="wh"><circle cx="${a}" cy="119" r="19" fill="#2f2f33" stroke="#c7ccd6" stroke-width="3.5"/><path d="M${a} 102v34M${a - 17} 119h34M${a - 12} 107l24 24M${a + 12} 107l-24 24" stroke="#c7ccd6" stroke-width="2"/></g>`).join('')}
+      <g class="wh"><circle cx="548" cy="124" r="11" fill="#2f2f33" stroke="#c7ccd6" stroke-width="3"/><path d="M548 114v20M538 124h20" stroke="#c7ccd6" stroke-width="2"/></g>
+    </g>
+    <circle class="steam" cx="527" cy="14" r="7"/><circle class="steam s2" cx="527" cy="14" r="7"/><circle class="steam s3" cx="527" cy="14" r="7"/></svg>`;
+  };
 
   const conductor = () => `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <circle cx="40" cy="40" r="38" fill="#173a2c"/><circle cx="40" cy="44" r="19" fill="#f0c9a0"/><path d="M18 36Q40 4 62 36Q40 28 18 36Z" fill="#1d2a45"/><rect x="17" y="34" width="46" height="6" rx="3" fill="#c99a2e"/><circle cx="40" cy="22" r="5" fill="#c99a2e"/>

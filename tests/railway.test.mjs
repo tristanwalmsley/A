@@ -188,3 +188,22 @@ test('no console-breaking characters: dialogue uses typographic apostrophes', ()
   SEQ.forEach((b) => (b.lines || []).concat(b.after || [], (b.unlock && b.unlock.after) || []).forEach((l) => { if (/'/.test(l.t)) bad.push(b.id + ': ' + l.t); }));
   assert.deepEqual(bad, []);
 });
+
+test('scenery changes at EVERY Ann stop (a location is broad: each stop is its own scene)', () => {
+  const ann = of('ann');
+  ann.forEach((b, k) => {
+    assert.ok(b.kind, b.id + ' has a scenery kind');
+    if (k) assert.ok(!(ann[k - 1].loc === b.loc && ann[k - 1].kind === b.kind), 'stops ' + ann[k - 1].n + ' and ' + b.n + ' would look identical');
+  });
+});
+
+test('Tristan\'s turn happens in the same scene as the Ann stop before it', () => {
+  const order = SEQ.filter((b) => b.type === 'ann' || b.type === 'tristan');
+  order.forEach((b, k) => { if (b.type === 'tristan' && order[k - 1]) assert.equal(b.kind, order[k - 1].kind, 'turn ' + b.n); });
+});
+
+test('every scenery kind used by a location exists in the art module', () => {
+  global.self = global; require('../js/railway_art.js');
+  const kinds = new Set(SEQ.map((b) => b.kind).concat(Object.values(C.LOCATIONS).map((l) => l.kind)));
+  kinds.forEach((k) => assert.ok(/<svg/.test(global.self.RailwayArt.landmark(k, 1)) && global.self.RailwayArt.landmark(k, 1).length > 400, 'kind ' + k));
+});

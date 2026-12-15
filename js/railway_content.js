@@ -36,39 +36,40 @@
     5: { n: 5, numeral: 'V',   title: 'The Last Light',       region: 'The End of the Line',       mood: 'Magical, celebratory and emotionally significant.' },
   };
 
-  /* Chapter -> Region -> Location -> Stop.  `kind` picks the landmark artwork (railway_art.js);
-     several stops share one location/environment, as the brief asks. */
+  /* Chapter -> Region -> Location -> Stop.  `kind` picks the landmark artwork (railway_art.js).
+     A location is a broad area: each Ann stop inside it gets its OWN scene, cycling through [kind, ...alt]
+     (so the train really travels between stops and the scenery changes every time). */
   const LOCATIONS = {
-    everfrost:        { name: 'Everfrost Station',       ch: 1, kind: 'station' },
-    hearthside:       { name: 'Hearthside Village',      ch: 1, kind: 'village' },
-    snowglobe_sq:     { name: 'Snowglobe Square',        ch: 1, kind: 'globe' },
+    everfrost:        { name: 'Everfrost Station',       ch: 1, kind: 'station', alt: ['watertower', 'woodland'] },
+    hearthside:       { name: 'Hearthside Village',      ch: 1, kind: 'village', alt: ['bridge', 'hills'] },
+    snowglobe_sq:     { name: 'Snowglobe Square',        ch: 1, kind: 'globe', alt: ['village', 'pavilion'] },
     frostfall:        { name: 'Frostfall Lake',          ch: 1, kind: 'lake' },
     northern_outlook: { name: 'The Northern Outlook',    ch: 1, kind: 'outlook' },
     aurora_pavilion:  { name: 'Aurora Pavilion',         ch: 1, kind: 'pavilion' },
 
-    tinsel_town:      { name: 'Tinsel Town',             ch: 2, kind: 'street' },
+    tinsel_town:      { name: 'Tinsel Town',             ch: 2, kind: 'street', alt: ['fair', 'bridge', 'watertower'] },
     galleria:         { name: 'Grand Galleria',          ch: 2, kind: 'galleria' },
     wonderfair:       { name: 'Wonderfair',              ch: 2, kind: 'fair' },
     spotlight:        { name: 'Spotlight Theatre',       ch: 2, kind: 'theatre' },
-    festival_gardens: { name: 'Festival Gardens',        ch: 2, kind: 'garden' },
+    festival_gardens: { name: 'Festival Gardens',        ch: 2, kind: 'garden', alt: ['pavilion', 'fair'] },
     dutch_institute:  { name: 'Dutch Language Institute',ch: 2, kind: 'institute' },
 
-    morrow:           { name: 'Morrow Station',          ch: 3, kind: 'station' },
-    whispering_woods: { name: 'Whispering Woods',        ch: 3, kind: 'woods' },
-    blackthorn:       { name: 'Blackthorn Village',      ch: 3, kind: 'village' },
+    morrow:           { name: 'Morrow Station',          ch: 3, kind: 'station', alt: ['watertower'] },
+    whispering_woods: { name: 'Whispering Woods',        ch: 3, kind: 'woods', alt: ['bridge'] },
+    blackthorn:       { name: 'Blackthorn Village',      ch: 3, kind: 'village', alt: ['hills'] },
     hollow_estate:    { name: 'Hollow Estate',           ch: 3, kind: 'manor' },
     midnight_platform:{ name: 'Midnight Platform',       ch: 3, kind: 'platform' },
     abandoned_pantry: { name: 'Abandoned Pantry',        ch: 3, kind: 'pantry' },
 
-    willowbrook:      { name: 'Willowbrook Village',     ch: 4, kind: 'village' },
+    willowbrook:      { name: 'Willowbrook Village',     ch: 4, kind: 'village', alt: ['bridge', 'hills'] },
     old_post_office:  { name: 'Old Post Office',         ch: 4, kind: 'postoffice' },
-    riverside_gardens:{ name: 'Riverside Gardens',       ch: 4, kind: 'garden' },
+    riverside_gardens:{ name: 'Riverside Gardens',       ch: 4, kind: 'garden', alt: ['bridge'] },
     memory_hall:      { name: 'Memory Hall',             ch: 4, kind: 'hall' },
-    lantern_library:  { name: 'Lantern Library',         ch: 4, kind: 'library' },
+    lantern_library:  { name: 'Lantern Library',         ch: 4, kind: 'library', alt: ['woodland'] },
     riverside_pavilion:{ name: 'Riverside Pavilion',     ch: 4, kind: 'pavilion' },
 
-    outer_reaches:    { name: 'Outer Reaches',           ch: 5, kind: 'reaches' },
-    starfall:         { name: 'Starfall Crossing',       ch: 5, kind: 'crossing' },
+    outer_reaches:    { name: 'Outer Reaches',           ch: 5, kind: 'reaches', alt: ['crossing'] },
+    starfall:         { name: 'Starfall Crossing',       ch: 5, kind: 'crossing', alt: ['reaches', 'bridge', 'woodland', 'hills'] },
     terminus:         { name: 'Forgotten Terminus',      ch: 5, kind: 'terminus' },
     observatory:      { name: 'Keeper\u2019s Observatory', ch: 5, kind: 'observatory' },
     last_light:       { name: 'The Last Light',          ch: 5, kind: 'beacon' },
@@ -484,8 +485,13 @@
   /* Fill in chapter + location for beats that inherit them: Tristan's turns happen wherever the train just
      stopped; chapter cards sit at the start of the next stretch. */
   (function () {
-    let lastLoc = 'everfrost';
+    let lastLoc = 'everfrost', prev = null; const used = {};
     SEQUENCE.forEach(function (b, k) {
+      if (b.type === 'ann') {   // each stop = its own scene within the (broad) location
+        const loc = LOCATIONS[b.loc], pool = [loc.kind].concat(loc.alt || []), n = used[b.loc] || 0;
+        b.variant = n; b.kind = pool[n % pool.length]; used[b.loc] = n + 1;
+      } else if (b.type === 'tristan' && prev) { b.variant = prev.variant; b.kind = prev.kind; }   // his turn happens where the train just stopped
+      prev = b;
       if (b.type === 'chapter') { const nx = SEQUENCE[k + 1]; b.loc = nx && nx.loc || lastLoc; }
       if (!b.loc) b.loc = lastLoc;
       lastLoc = b.loc;
