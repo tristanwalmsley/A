@@ -442,7 +442,7 @@ const startMusic=()=>{if(mon)return;if(MUSIC_SRC){const a=new Audio(MUSIC_SRC);a
 const setMute=m=>{muted=m;if(bus)bus.gain.value=m?0:vol;$('m1').textContent=m?'🔇 Sound off':'🔊 Sound on'};
 const chap=a=>{const c=$('chap');c.innerHTML='<small>'+a[0]+'</small><b>'+a[1]+'</b>';c.classList.add('on');setTimeout(()=>c.classList.remove('on'),3400)};
 const flash=()=>{const f=$('flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on')};
-const typeTo=(el,t,cb)=>{let i=0;const iv=setInterval(()=>{el.textContent=t.slice(0,++i);if(i%3==0)tone(rnd(1500,2200),0,.03,'square',.012);if(i>=t.length){clearInterval(iv);cb&&cb()}},24)};
+const typeTo=(el,t,cb)=>{t=Z(t);let i=0;const iv=setInterval(()=>{el.textContent=t.slice(0,++i);if(i%3==0)tone(rnd(1500,2200),0,.03,'square',.012);if(i>=t.length){clearInterval(iv);cb&&cb()}},24)};
 function yt(id,l){return id?'<iframe src="https://www.youtube-nocookie.com/embed/'+id+'" allowfullscreen allow="fullscreen"></iframe>':'<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:monospace;padding:1rem;text-align:center">[ '+l+' plays here. Paste the YouTube ID into YT_'+(l=='trailer'?'TRAILER':'FULL')+' ]</div>'}
 const GH_L=[
 ['Aswang','freeze book dots','Gorges on mince pies. Mostly mince pies.','Builds speed the moment it spots you, faster than any other ghost once it has a line of sight.','Slow at its base speed, and a hunt ends the instant you reach an official hiding spot.',50,'Slow, then sprints on sight','The journal says it is rumoured to gorge itself on blood and corpses. It prefers a straight chase to a patient search, so a closet is your best friend.'],
@@ -848,10 +848,14 @@ const journal=sub=>{const m=$("vm"),ok=()=>EVS.filter(e=>G.jr[e[0]]==1).map(e=>e
 const mmss=s=>Math.floor(s/60)+":"+pad(Math.floor(s%60));
 const PCOL=['#3b4b45','#5a2636','#6f8a7a','#303a66','#2b5a46','#7fa0a0','#5a3a30','#5a4330'];
 const polHTML=(p,i)=>'<div class="polc" style="--r:'+((i*37%9)-4)+'deg"><div class="pic" style="background:radial-gradient(circle at 50% 60%,'+PCOL[p.room]+',#05030a)">'+(p.ghost?'<div class="gi">'+GSVG+'</div>':'<span class="em">empty room</span>')+'</div><b>'+RN[p.room]+' · '+mmss(p.t)+'</b></div>';
-const win=()=>{leaveHouse();cin(["REPORT ACCEPTED.","THE GHOST: "+GN.toUpperCase(),GHOST[2],"Back in the truck, the monitor flickers on…"],()=>{chime();V.classList.remove("strobe");const g=GHOST;const rw=PH.reward({photos:G.photos,deaths:G.deaths||0,sanity:G.sanity,att:G.att,time:G.age,ghost:GN});
+const win=()=>{if(RW){leaveHouse();window.__ghostName=GN;
+ cin(["REPORT ACCEPTED.","THE GHOST: "+GN.toUpperCase(),GHOST[2],"Somewhere in the house, something heavy is set down on the floor."],()=>{chime();V.classList.remove("strobe");const g=GHOST;
+  V.innerHTML='<div class="vint dos"><div class="dh"><small>HOLLOW ESTATE · LOST PROPERTY</small><h2>GHOST IDENTIFIED</h2></div><div class="dg"><div class="dcard"><div class="stamp">IDENTIFIED</div><div class="dport">'+GSVG+'</div><h3>'+GN+'</h3><div class="q">“'+g[2]+'”</div><div class="ev3">'+GE.map(e=>"<span>"+EVN[e]+"</span>").join("")+'</div><p><b>Strength</b>'+g[3]+'</p><p><b>Weakness</b>'+g[4]+'</p></div><div class="dcard" style="text-align:center"><div class="stamp" style="transform:rotate(-6deg)">RETURNED</div><svg viewBox="0 0 120 110" style="width:60%;margin:1.2rem auto .4rem;display:block"><rect x="14" y="30" width="92" height="66" rx="3" fill="#b88a5a"/><rect x="14" y="30" width="92" height="12" fill="#a07848"/><path d="M60 30V96M14 62H106" stroke="#7a5a30" stroke-width="3"/><path d="M60 30C42 6 24 14 40 30Z M60 30C78 6 96 14 80 30Z" fill="#c0313a"/><g transform="rotate(-8 86 80)"><rect x="70" y="70" width="40" height="22" rx="2" fill="#f5efe0" stroke="#7a5a30"/><text x="90" y="84" text-anchor="middle" font-family="Georgia" font-size="8" fill="#3a2010">FOR ANN</text></g></svg><h3>MOGSWEEP</h3><p style="font-style:italic">Lost property, returned. Last seen on a previous journey.</p></div></div><button class="btn" id="vx2" style="font-size:1.2rem;margin:.8rem 0 1.2rem">Take the package</button></div>';$("vx2").onclick=finish});return}
+ leaveHouse();cin(["REPORT ACCEPTED.","THE GHOST: "+GN.toUpperCase(),GHOST[2],"Back in the truck, the monitor flickers on…"],()=>{chime();V.classList.remove("strobe");const g=GHOST;const rw=PH.reward({photos:G.photos,deaths:G.deaths||0,sanity:G.sanity,att:G.att,time:G.age,ghost:GN});
  const st=[["Time inside",mmss(G.age)],["Ghost photos",G.photos],["Reports filed",G.att],["Sanity left",Math.round(G.sanity)+"%"],["Times caught",G.deaths||0]];
  const pols=G.ph.filter(p=>p.ghost).concat(G.ph.filter(p=>!p.ghost)).slice(0,4).map(polHTML).join("")+VAN_PHOTOS.map((p,n)=>'<div class="polc" style="--r:'+((n*53%9)-4)+'deg"><div class="pic">'+(p?'<img src="'+p+'">':'<span class="em">evidence photo '+(n+1)+' goes here</span>')+'</div><b>evidence '+(n+1)+'</b></div>').join("");
  V.innerHTML='<div class="vint dos"><div class="dh"><small>BESTIES PARANORMAL · CASE 1225</small><h2>CASE CLOSED</h2></div><div class="dg"><div class="dcard"><div class="stamp">IDENTIFIED</div><div class="dport">'+GSVG+'</div><h3>'+GN+'</h3><div class="q">“'+g[2]+'”</div><div class="ev3">'+GE.map(e=>"<span>"+EVN[e]+"</span>").join("")+'</div><p><b>Strength</b>'+g[3]+'</p><p><b>Weakness</b>'+g[4]+'</p><div class="stats">'+st.map(s=>"<div><em>"+s[1]+"</em><small>"+s[0]+"</small></div>").join("")+'</div>'+PH.payHTML(rw)+'</div><div class="dmon"><div class="mlab">● VAN MONITOR · INCOMING TRANSMISSION</div><div class="crt">'+yt(YT_TRAILER,"trailer")+'</div></div></div><div class="cork"><div class="clab">EVIDENCE BOARD</div>'+pols+'</div><button class="btn" id="vx2" style="font-size:1.2rem;margin:.6rem 0 1.2rem">Back to the lobby 🚐</button></div>';$("vx2").onclick=finish})};
+window.__rwWin=win;   // test hook: lets the automated tests trigger the ending
 /* ---- 4. a room ---- */
 const RC={},GSVG='<svg viewBox="0 0 60 100"><defs><linearGradient id="ggr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf1ff" stop-opacity=".95"/><stop offset="1" stop-color="#9fb4ff" stop-opacity="0"/></linearGradient></defs><path d="M30 6c-8 0-13 6-13 14 0 6 3 10 5 13-7 4-12 14-12 28 0 8-4 14-8 20 8-2 12-6 14-10 2 4 6 8 10 8s8-4 10-8c2 4 6 8 14 10-4-6-8-12-8-20 0-14-5-24-12-28 2-3 5-7 5-13 0-8-5-14-13-14z" fill="url(#ggr)"/><ellipse cx="25" cy="21" rx="2.6" ry="4" fill="#0a0414"/><ellipse cx="35" cy="21" rx="2.6" ry="4" fill="#0a0414"/><ellipse cx="30" cy="31" rx="2.6" ry="4.4" fill="#0a0414"/><path d="M18 12Q30-6 42 12Q30 8 18 12z" fill="#d12a3a"/><circle cx="42" cy="12" r="3" fill="#fff"/></svg>';
 const CROSS='<svg viewBox="0 0 24 32"><rect x="10" y="2" width="4" height="28" rx="1" fill="#c9a24a" stroke="#6a4a10" stroke-width=".8"/><rect x="4" y="9" width="16" height="4" rx="1" fill="#c9a24a" stroke="#6a4a10" stroke-width=".8"/></svg>';
@@ -1112,14 +1116,21 @@ V._kd=e=>{if(!V.classList.contains("on"))return;if(e.target&&e.target.tagName=="
  if(m&&m.classList.contains("on"))return;if(G.hiding&&scr=="room"&&(c=="e"||c=="enter")){const b=$("hout");if(b)b.click();return}if(scr!="room"||G.hiding)return;
  if(c=="e"||c=="enter")useKey();else if(c==" "){e.preventDefault();useTool()}else if(c=="f"){if(G.slots.includes("flash"))equip("flash");else msg("You didn’t bring a flashlight.")}else if(c=="j")journal(false);else if(c=="m"){if(!G.hunt)mapScr(true)}else if(c=="q")dropTool();else if("123".includes(c)&&G.slots[+c-1])equip(G.slots[+c-1])};
 V._ku=e=>{keys[e.key.toLowerCase()]=false};addEventListener("keydown",V._kd);addEventListener("keyup",V._ku);addEventListener("blur",()=>{for(const k in keys)keys[k]=false});
-flash();tone(80,0,1.2,"sawtooth",.06);scLore()}
+flash();tone(80,0,1.2,"sawtooth",.06);RW?scTruck():scLore()}
 /* Railway mode: the Keepsake Railway opens this page in an iframe (phasmo.html?railway=1) as the chapter 3 game.
    The site nav and lock are skipped, and closing the case tells the railway (it then unlocks the Phasmo page). */
 const RW=/[?&]railway=1/.test(location.search)&&window.parent!==window;
 if(RW)document.documentElement.classList.add('rw');
-function finish(){if(RW){try{window.parent.postMessage({type:'phasmo-complete'},location.origin)}catch(e){}return}location.reload()}
+/* In the railway there is no van or lobby: the train's equipment carriage replaces them. Z() rewords game text. */
+const Z=t=>!RW?t:String(t).replace(/THE TRUCK/g,'THE EQUIPMENT CARRIAGE').replace(/\bTRUCK\b/g,'CARRIAGE').replace(/\bTruck\b/g,'Carriage').replace(/\btruck\b/g,'carriage').replace(/\bVAN\b/g,'CARRIAGE').replace(/\bVan\b/g,'Carriage').replace(/\bvan\b/g,'carriage').replace(/\blobby\b/gi,'platform').replace(/\uD83D\uDE90/g,'\uD83D\uDE83');
+function finish(){if(RW){try{window.parent.postMessage({type:'phasmo-complete',ghost:window.__ghostName||''},location.origin)}catch(e){}return}location.reload()}
 const boot=()=>{buildNav('phasmo.html');const nv=$('site-nav');const h=()=>document.documentElement.style.setProperty('--navh',nv.offsetHeight+'px');h();addEventListener('resize',h);
  if(!RW&&!isPageUnlocked('phasmo.html')){$('lockp').classList.add('on');return}
+
+ if(RW){   // straight into the investigation: the railway's own scenes already set the story up
+  const fix=n=>{if(n.nodeType===3){const v=Z(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}else if(n.childNodes)n.childNodes.forEach(fix)};
+  new MutationObserver(ms=>ms.forEach(m=>{m.addedNodes.forEach(fix);if(m.type==='characterData')fix(m.target)})).observe(document.body,{childList:true,subtree:true,characterData:true});
+  van(0);return}
  showLobby()};
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',boot);else boot();
 })();

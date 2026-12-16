@@ -119,8 +119,9 @@
      A "scene" = location + landmark kind + variant. Every Ann stop has its own scene (see railway_content.js),
      so between stops the train really travels: the old scenery slides away, the Conductor talks while the
      train keeps moving, then the next scene rolls in and the parcel appears.                                  */
-  let cur = null, skyFront = true, ambKey = '';
+  let cur = null, skyFront = true, ambKey = '', lastBeacon;
   const HUES = [0, -16, 14, -28, 26];
+  const curCh = () => (cur && cur.ch) || 1;
   const chOf = (b) => b.ch || (C.LOCATIONS[b.loc] && C.LOCATIONS[b.loc].ch) || 1;
   const sceneOf = (b) => ({ loc: b.loc, kind: b.kind || C.LOCATIONS[b.loc].kind, ch: chOf(b), v: b.variant || 0, mood: b.mood || '' });
   const sameScene = (a, b) => a && b && a.loc === b.loc && a.kind === b.kind && a.ch === b.ch && a.v === b.v && a.mood === b.mood;
@@ -133,7 +134,6 @@
     if (!el.train.innerHTML) el.train.innerHTML = A.train();
     fx.mode(ch, sc.mood);
     const ak = ch + '|' + sc.mood; if (ak !== ambKey) { ambKey = ak; Snd.ambient(ch, sc.mood); }
-    el.fb.classList.toggle('on', ch >= 2); el.fb.style.opacity = ch >= 2 ? [0, 0, .28, .38, .55, .8][ch] : 0;
   }
   function drawScene(sc) { paintRegion(sc); el.lm.innerHTML = A.landmark(sc.kind, sc.ch); cur = sc; }
   function hudFor(b) {
@@ -142,11 +142,16 @@
     $('hudTitle').textContent = ch.title;
     $('hudLoc').textContent = C.LOCATIONS[b.loc].name;
   }
+  /* The Last Light on the horizon gets brighter with every gift opened (scripted scenes can override with b.beacon). */
+  function lightUp(over) {
+    const lvl = over != null ? over : 0.08 + 0.5 * (store.stats().ann / 41);
+    rw.style.setProperty('--lit', lvl); el.fb.classList.add('on'); el.fb.style.opacity = Math.min(1, 0.18 + lvl * 1.1); el.fb.style.transform = 'scale(' + (1 + lvl * 2.4) + ')';
+  }
   function toast(t, ms) { el.toast.textContent = t; el.toast.classList.add('on'); setTimeout(() => el.toast.classList.remove('on'), (ms || 2600) * T); }
   /* o.instant: no travel (page load / resume).  o.during: async work done WHILE the train is moving (the dialogue). */
   async function setScene(b, o) {
     o = o || {}; const sc = sceneOf(b); stage.dataset.mood = sc.mood; hudFor(b);
-    if (b.beacon != null) { rw.style.setProperty('--lit', b.beacon); el.fb.style.transform = 'scale(' + (1 + b.beacon * 2.2) + ')'; }
+    lastBeacon = b.beacon; lightUp(b.beacon);
     if (sameScene(cur, sc)) { rw.classList.remove('offtrain'); if (o.during) await o.during(); return; }
     if (!cur || o.instant) { drawScene(sc); if (o.during) await o.during(); return; }
     const newPlace = cur.loc !== sc.loc;
@@ -171,20 +176,33 @@
       adv = () => { adv = null; finish(); };   // a tap while typing completes the line
     });
   }
+  const fill = (t) => String(t).replace(/\{ghost\}/g, store.getMeta('ghost') || 'the ghost');
+  /* say(lines, o): o.persist (save line index), o.from, o.who, o.icon ('parcel' shows a parcel instead of the Conductor),
+     o.btn (label: after the LAST line, a button inside the dialogue box ends it), o.instant (no typewriter) */
   async function say(lines, o) {
     o = o || {}; if (!lines || !lines.length) return;
-    el.who.textContent = o.who || 'The Conductor'; el.port.innerHTML = A.conductor();
+    el.who.textContent = o.who || 'The Conductor';
+    el.port.className = 'port' + (o.icon ? ' parcel' : ''); el.port.innerHTML = o.icon === 'parcel' ? A.parcel(curCh()) : A.conductor();
+    $('dlgBtn').innerHTML = '';
     el.dlg.classList.add('on'); rw.classList.add('dlgOn');
     const slow = +stage.dataset.major >= 4;
     for (let k = o.from || 0; k < lines.length; k++) {
       if (o.persist) store.setSub(o.persist, k);
       if (lines[k].pause) await sleep(650);
-      await typeLine(lines[k].t, slow);
-      await waitAdvance();
+      const text = fill(lines[k].t), last = k === lines.length - 1;
+      if (o.instant) { el.txt.textContent = text; el.dlg.classList.add('ready'); } else await typeLine(text, slow);
+      if (last && o.btn) {
+        await new Promise((resolve) => {
+          const b = document.createElement('button'); b.className = 'btn'; b.textContent = o.btn;
+          b.onclick = () => { Snd.init(); Snd.tick(); $('dlgBtn').innerHTML = ''; resolve(); };
+          $('dlgBtn').appendChild(b); el.dlg.classList.remove('ready'); setTimeout(() => b.focus({ preventScroll: true }), 250);
+        });
+      } else await waitAdvance();
     }
-    el.dlg.classList.remove('on', 'ready'); rw.classList.remove('dlgOn');
+    el.dlg.classList.remove('on', 'ready'); rw.classList.remove('dlgOn'); el.port.className = 'port';
     await sleep(350);
   }
+
   const advance = () => { if (adv) adv(); };
   el.dlg.addEventListener('click', advance);
   addEventListener('keydown', (e) => {
@@ -201,7 +219,7 @@
       const bw = c.querySelector('.btns');
       const addBtns = (list) => list.forEach((b) => { const x = document.createElement('button'); x.className = 'btn ' + (b.cls || ''); x.textContent = b.label; x.onclick = () => { Snd.init(); Snd.tick(); c.classList.add('out'); setTimeout(() => { lay.remove(); resolve(b.id); }, 330 * T); }; bw.appendChild(x); });
       addBtns(o.buttons || []);
-      lay.appendChild(c); el.layer.after(lay); lay.style.zIndex = 42;
+      lay.appendChild(c); el.layer.after(lay); lay.style.zIndex = rw.classList.contains('watching') ? 70 : 42;
       const first = bw.querySelector('button'); if (first) setTimeout(() => first.focus({ preventScroll: true }), 400);
       c.addButtons = addBtns; if (o.onMount) o.onMount(c);
     });
@@ -276,39 +294,47 @@
     });
   }
   async function runAnn(b, sub) {
-    const g = C.GIFTS[b.n - 1];
+    const g = C.GIFTS[b.n - 1], gaps = C.SHOW_GAPS;
     stage.dataset.major = b.major || 0;
-    if (!sub || sub === 'intro' || sub === 'select' || sub === 'say') {
-      const resume = !cur, li0 = (resume && sub === 'intro') ? store.state.li : 0;
-      // travel to this stop's own scene; the Conductor speaks while the train is moving
-      await setScene(b, { instant: resume, during: () => say(b.lines, { persist: 'intro', from: li0 }) });
-      await selectStop(b);
-      sub = 'find';
-    } else { await setScene(b, { instant: true }); }
-    if (sub === 'find') {
-      store.setSub('find');
-      const hint = g.hint ? '<div class="hintbox">' + paras(g.hint) + '</div>' : (DEV ? '<div class="hintbox todo">[the \u201Chow to find this present\u201D clue hasn\u2019t been added yet]</div>' : '');
-      await card({ cls: 'find' + (b.major ? ' grand' : ''), html: '<h2>Find your present</h2>' + hint, buttons: [{ id: 'ok', label: 'Found it' }] });
-      sub = 'video';
+    let phase = sub || 'transit', li0 = 0;
+    if (phase === 'say') phase = 'intro';
+    if (phase === 'transit') {   // the train travels to this stop's own scene; the Conductor talks on the way
+      store.setSub('transit');
+      await setScene(b, { instant: !cur, during: cur && b.transit.length ? () => say(b.transit) : null });
+      phase = 'select';
+    } else { await setScene(b, { instant: true }); if (phase === 'intro') li0 = store.state.li || 0; }
+    if (phase === 'select') {
+      if (!b.skipFind) { store.setSub('select'); await selectStop(b); }
+      phase = 'intro';
     }
-    if (sub === 'video') {
+    if (phase === 'intro') {
+      await say(b.lines, { persist: 'intro', from: li0 });
+      phase = b.skipFind ? 'video' : 'find';
+    }
+    if (phase === 'find') {   // a prompt in the dialogue slot, not a popup
+      store.setSub('find');
+      const text = g.hint ? g.hint.replace(/\s*\n+\s*/g, ' ') : (gaps ? '[the \u201Chow to spot this present\u201D clue hasn\u2019t been added yet \u2014 see GIFT_CONTENT in railway_content.js]' : 'Time to find your next present.');
+      await say([{ t: text }], { who: 'Find your present', icon: 'parcel', btn: 'Found it', instant: true });
+      phase = 'video';
+    }
+    if (phase === 'video') {
       store.setSub('video');
       await playMedia({ kind: 'video', src: giftVideoSrc(g), buttonLabel: 'Continue' });
-      sub = 'details';
+      phase = 'details';
     }
-    if (sub === 'details') {
+    if (phase === 'details') {
       store.setSub('details');
       Snd[b.major ? 'grand' : 'chime'](); burst(b.major ? 220 : 90);
-      const desc = g.desc ? paras(g.desc) : (DEV ? '<p class="todo">[Tristan\u2019s write-up hasn\u2019t been added for this gift yet]</p>' : '');
-      await card({ cls: b.major ? 'grand' : '', html: '<h2 class="reveal-name">' + esc(g.name) + '</h2>' + (desc ? '<div class="rule"></div>' + desc : '') + (g.extra || ''), buttons: [{ id: 'ok', label: 'Continue journey', cls: 'gold' }] });
+      const desc = g.desc ? paras(g.desc) : (gaps ? '<p class="todo">[your write-up for this gift hasn\u2019t been added yet \u2014 see GIFT_CONTENT in railway_content.js]</p>' : '');
+      await card({ cls: b.major ? 'grand' : '', html: '<h2 class="reveal-name">' + esc(g.name) + '</h2>' + (desc ? '<div class="rule"></div>' + desc : '') + (g.extra || ''), buttons: [{ id: 'ok', label: 'Continue journey' }] });
     }
     stage.dataset.major = 0;
   }
 
-  async function runTristan(b, sub) {   // one simple card: his line(s) and a single button; then straight on to the next stop
-    rw.classList.add('paused'); store.setSub('prompt'); Snd.whistle();
-    await setScene(b, { instant: !cur });
-    await card({ cls: 'night turn', html: b.lines.map((l) => '<p class="say">' + esc(l.t) + '</p>').join(''), buttons: [{ id: 'ok', label: 'Continue journey' }] });
+  async function runTristan(b, sub) {   // his line(s) in the dialogue box, one button, then straight on to the next stop
+    rw.classList.add('paused'); store.setSub('prompt');
+    if (!cur) await setScene(b, { instant: true });
+    await say(b.lines, { btn: 'Continue journey' });
     rw.classList.remove('paused');
   }
 
@@ -330,20 +356,27 @@
     if (choice === 'go' && pg.built) { store.complete(b); location.href = pg.file; await new Promise(() => {}); }   // progress is saved first; the nav's "Gifts" link brings her back
   }
 
-  async function runGame(b, sub) {
+  async function runGame(b, sub) {   // the investigation: no lobby, no "van" - the railway's equipment carriage opened in the last scene
     await new Promise((resolve) => {
+      const g = el.game;
+      const close = () => { removeEventListener('message', onMsg); g.classList.remove('on'); g.innerHTML = ''; rw.classList.remove('watching'); };
+      const onMsg = (e) => {
+        if (e.origin !== location.origin || !e.data || e.data.type !== 'phasmo-complete') return;
+        if (e.data.ghost) store.setMeta('ghost', e.data.ghost);
+        close(); rw.classList.remove('carriageOpen'); resolve();
+      };
       const open = () => {
-        const g = el.game; g.innerHTML = '<button class="leave" aria-label="Leave the van">\u2715 leave the van</button><iframe title="The haunted van" allow="autoplay; fullscreen" src="' + (b.game === 'phasmo' ? 'phasmo.html?railway=1' : '') + '"></iframe>';
-        g.classList.add('on'); rw.classList.add('watching'); Snd.ambient(0);
-        const done = () => { removeEventListener('message', onMsg); g.classList.remove('on'); g.innerHTML = ''; rw.classList.remove('watching'); resolve(); };
-        const onMsg = (e) => { if (e.origin === location.origin && e.data && e.data.type === 'phasmo-complete') done(); };
-        addEventListener('message', onMsg);
-        g.querySelector('.leave').onclick = async () => { const a = await card({ cls: 'night', html: '<h2>Leave the van?</h2><p>The mystery isn\u2019t solved yet. You can come back to it.</p>', buttons: [{ id: 'stay', label: 'Keep investigating', cls: 'gold' }, { id: 'leave', label: 'Leave for now', cls: 'alt' }] }); if (a === 'leave') { removeEventListener('message', onMsg); g.classList.remove('on'); g.innerHTML = ''; rw.classList.remove('watching'); again(); } };
-        if (DEV) { const d = document.createElement('button'); d.className = 'leave'; d.style.right = '12rem'; d.textContent = 'DEV: mark solved'; d.onclick = done; g.appendChild(d); }
+        g.innerHTML = '<button class="leave" aria-label="Step back out of the carriage">\u2715 step outside</button><iframe title="The investigation" allow="autoplay; fullscreen" src="' + (b.game === 'phasmo' ? 'phasmo.html?railway=1' : '') + '"></iframe>';
+        g.classList.add('on'); rw.classList.add('watching'); Snd.ambient(0); addEventListener('message', onMsg);
+        g.querySelector('.leave').onclick = async () => {
+          const a = await card({ cls: 'night', html: '<h2>Step outside?</h2><p>The ghost is still out there. You can go back in whenever you like.</p>', buttons: [{ id: 'stay', label: 'Keep investigating' }, { id: 'leave', label: 'Step outside', cls: 'alt' }] });
+          if (a === 'leave') { close(); again(); }
+        };
+        if (DEV) { const d = document.createElement('button'); d.className = 'leave'; d.style.right = '11rem'; d.textContent = 'DEV: mark solved'; d.onclick = () => onMsg({ origin: location.origin, data: { type: 'phasmo-complete', ghost: 'Aswang' } }); g.appendChild(d); }
         const f = g.querySelector('iframe'); f.addEventListener('load', () => { try { f.contentWindow.focus(); } catch (e) {} });
       };
-      const again = async () => { await cta('Enter the van', 'gold'); open(); };
-      store.setSub('game'); again();
+      const again = async () => { await cta('Back into the carriage'); open(); };
+      store.setSub('game'); open();
     });
   }
 
@@ -381,33 +414,40 @@
       await new Promise((r) => { const f = () => { el.chap.removeEventListener('click', f); r(); }; setTimeout(() => el.chap.addEventListener('click', f), 1600 * T); });
       Snd.init(); el.chap.classList.remove('on'); await sleep(900);
     }
-    if (!sub || sub === 'intro' || sub === 'say') await say(b.lines, { persist: 'intro' });
-    if (b.btn) await cta(b.btn, 'gold');
+    if (!sub || sub === 'intro' || sub === 'say') await say(b.lines, { persist: 'intro', from: sub === 'intro' ? (store.state.li || 0) : 0 });
+    if (b.effect === 'carriage') {   // one of the carriages opens up, full of equipment
+      Snd.whistle(); rw.classList.add('carriageOpen'); await sleep(2400); Snd.chime();
+      if (b.post && b.post.length) await say(b.post);
+    }
+    if (b.btn) await cta(b.btn);
     if (b.departs) { Snd.whistle(); rw.classList.add('moving', 'leaving'); await sleep(2600); rw.classList.remove('leaving'); rw.classList.add('offtrain'); await sleep(200); rw.classList.remove('moving'); void rw.offsetWidth; rw.classList.remove('offtrain'); rw.classList.add('arriving'); await sleep(50); rw.classList.remove('arriving'); }
     if (b.unlock) await revealUnlock(b, sub);
     if (b.ending === 'light') {
       Snd.grand(); burst(260);
-      await card({ cls: 'night', dim: true, html: '<div class="big" style="font:italic 700 clamp(2rem,8vw,3.4rem) \'Playfair Display\',serif;color:var(--p-glow)">' + esc(b.endTitle) + '</div>', buttons: [{ id: 'ok', label: 'Continue', cls: 'gold' }] });
+      await card({ cls: 'night', dim: true, html: '<div class="big" style="font:italic 700 clamp(2rem,8vw,3.4rem) \'Playfair Display\',serif;color:var(--p-glow)">' + esc(b.endTitle) + '</div>', buttons: [{ id: 'ok', label: 'Continue' }] });
       await say(b.after);
-      await card({ cls: 'night', html: '<h2>' + esc(b.endText) + '</h2>', buttons: [{ id: 'ok', label: 'Continue', cls: 'gold' }] });
+      await card({ cls: 'night', html: '<h2>' + esc(b.endText) + '</h2>', buttons: [{ id: 'ok', label: 'Continue' }] });
     }
   }
 
   /* ------------------------------ run loop ------------------------------ */
   async function run(b) {
     const sub = store.state.sub;
-    if (b.type !== 'chapter' && b.type !== 'ann' && b.type !== 'tristan') await setScene(b, {});   // chapters, Ann stops and Tristan turns manage their own scene
-    stage.dataset.mood = b.mood || '';
-    if (b.type === 'scene') await runScene(b, sub);
-    else if (b.type === 'chapter') await runChapter(b);
+    if (b.type === 'chapter') await runChapter(b);
     else if (b.type === 'ann') await runAnn(b, sub);
     else if (b.type === 'tristan') await runTristan(b, sub);
-    else if (b.type === 'virtual') await playVirtual(b, sub);
-    else if (b.type === 'game') await runGame(b, sub);
-    if (b.type === 'game') { /* completion recorded by store.complete below */ }
+    else {   // scenes, virtual experiences, the game: travel there (with the Conductor talking on the way), then play
+      const resume = !cur;
+      await setScene(b, { instant: resume, during: !resume && b.transit && b.transit.length && !sub ? () => say(b.transit) : null });
+      stage.dataset.mood = b.mood || '';
+      if (b.type === 'scene') await runScene(b, sub);
+      else if (b.type === 'virtual') await playVirtual(b, sub);
+      else if (b.type === 'game') await runGame(b, sub);
+    }
     store.complete(b); refreshHud();
   }
-  function refreshHud() { const s = store.stats(), tot = s.annTotal + s.tristanTotal + s.virtualTotal + 1; const done = s.ann + s.tristan + s.virtual + (store.state.comp['g:phasmo'] ? 1 : 0); el.prog.style.width = (done / tot * 100).toFixed(1) + '%'; $('badge').textContent = s.pages; $('badge').style.display = s.pages ? '' : 'none'; }
+  function refreshHud() {
+    if (cur) lightUp(lastBeacon); const s = store.stats(), tot = s.annTotal + s.tristanTotal + s.virtualTotal + 1; const done = s.ann + s.tristan + s.virtual + (store.state.comp['g:phasmo'] ? 1 : 0); el.prog.style.width = (done / tot * 100).toFixed(1) + '%'; $('badge').textContent = s.pages; $('badge').style.display = s.pages ? '' : 'none'; }
 
   async function finish() {
     const last = SEQ[SEQ.length - 1]; await setScene(last, { instant: true });
@@ -458,7 +498,7 @@
 
   /* ------------------------------ boot ------------------------------ */
   async function boot() {
-    store.load(); window.__rw = { store: store, C: C };
+    store.load(); window.__rw = { store: store, C: C }; el.fb.innerHTML = A.beaconFar();
     if (DEV) devPanel();
     refreshHud();
     if (store.saveFailed || !ls) toast('Progress can\u2019t be saved in this browser mode', 5000);

@@ -30,7 +30,7 @@
     let U = null;        // unlocks { pageKey: isoTime }
     let saveFailed = false;
 
-    const blank = function () { return { v: 1, idx: 0, sub: null, li: 0, done: {}, comp: {}, pos: {}, started: null, at: null }; };
+    const blank = function () { return { v: 1, idx: 0, sub: null, li: 0, done: {}, comp: {}, pos: {}, meta: {}, started: null, at: null }; };
 
     function load() {
       const p = read(K.progress), u = read(K.unlocks);
@@ -42,6 +42,7 @@
         S.done = p.done && typeof p.done === 'object' ? p.done : {};
         S.comp = p.comp && typeof p.comp === 'object' ? p.comp : {};
         S.pos = p.pos && typeof p.pos === 'object' ? p.pos : {};
+        S.meta = p.meta && typeof p.meta === 'object' ? p.meta : {};
         S.started = p.started || null;
       }
       U = {};
@@ -115,6 +116,8 @@
       complete: complete, stats: stats,
       setSub: function (sub, li) { S.sub = sub; S.li = li || 0; save(); },
       setPos: function (id, t) { S.pos[id] = Math.floor(t); save(); },
+      setMeta: function (k, v) { S.meta[k] = v; save(); },   // e.g. the ghost Ann identified
+      getMeta: function (k) { return S.meta[k]; },
       goTo: function (idx) { S.idx = Math.max(0, Math.min(SEQ.length, idx)); S.sub = null; S.li = 0; save(); },
       /* developer tools only */
       devUnlockAll: function () { Object.keys(PAGES).forEach(function (k) { U[k] = U[k] || new Date().toISOString(); }); save(); },

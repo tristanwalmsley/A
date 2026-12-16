@@ -93,7 +93,7 @@ test('Music-video comes before the Booklet; Song comes after both lyrics gifts',
 test('page unlock schedule: each scripted page unlocks in the right chapter/location', () => {
   const at = (page) => SEQ.find((b) => b.unlock && b.unlock.page === page);
   assert.equal(at('shrine').ch, 1);
-  assert.equal(at('snowglobe').loc, 'frostfall');
+  assert.equal(at('snowglobe').loc, 'snowglobe_sq');
   assert.equal(at('bestle').loc, 'galleria');
   assert.equal(at('pairs').loc, 'wonderfair');
   assert.equal(at('dutch').loc, 'dutch_institute');
@@ -206,4 +206,37 @@ test('every scenery kind used by a location exists in the art module', () => {
   global.self = global; require('../js/railway_art.js');
   const kinds = new Set(SEQ.map((b) => b.kind).concat(Object.values(C.LOCATIONS).map((l) => l.kind)));
   kinds.forEach((k) => assert.ok(/<svg/.test(global.self.RailwayArt.landmark(k, 1)) && global.self.RailwayArt.landmark(k, 1).length > 400, 'kind ' + k));
+});
+
+test('page unlocks are spread through each chapter, never lumped together (specials excepted)', () => {
+  const special = new Set(['music', 'videos', 'wrapped', 'phasmo']);   // tied to a big moment, so they may sit beside it
+  const idx = SEQ.map((b, i) => (b.unlock ? i : -1)).filter((i) => i >= 0);
+  idx.slice(1).forEach((i, k) => {
+    const prev = idx[k], a = SEQ[prev].unlock.page, b = SEQ[i].unlock.page;
+    if (special.has(a) || special.has(b)) return;
+    const between = SEQ.slice(prev + 1, i).filter((x) => x.type === 'ann').length;
+    assert.ok(between >= 2, a + ' and ' + b + ' have only ' + between + ' gift stops between them');
+  });
+  // and no chapter ends with a pile of unlocks: at most one non-special unlock in the last 3 beats before a chapter card
+  SEQ.forEach((b, i) => { if (b.type === 'chapter' && i > 4) { const tail = SEQ.slice(i - 4, i).filter((x) => x.unlock && !special.has(x.unlock.page)); assert.ok(tail.length <= 1, 'unlock pile-up before ' + b.id); } });
+});
+
+test('Hollow Estate: the game comes before the Mogsweep reveal; the package is the reward (no find step); Phasmo unlocks after', () => {
+  const i = (id) => SEQ.findIndex((b) => b.id === id);
+  assert.ok(i('s3_3') < i('s3_3b') && i('s3_3b') < i('g_phasmo') && i('g_phasmo') < i('ann22'));
+  assert.equal(SEQ[i('ann22')].skipFind, true);
+  assert.equal(SEQ[i('s3_3b')].effect, 'carriage');
+  assert.ok(i('u_phasmo') > i('ann22'));
+  // the ghost's name can only be used after the game
+  SEQ.forEach((b) => { const uses = (b.lines || []).concat(b.transit || [], b.post || [], b.after || []).some((l) => /\{ghost\}/.test(l.t)); if (uses) assert.ok(b.i > i('g_phasmo'), b.id + ' uses {ghost} too early'); });
+});
+
+test('the Conductor talks while the train travels: every Ann stop but the first and the Mogsweep stop has transit dialogue', () => {
+  of('ann').forEach((b) => { if (b.n !== 1 && b.n !== 22) assert.ok(b.transit.length >= 1, 'stop ' + b.n + ' has no transit line'); });
+  assert.ok(SEQ.filter((b) => b.type === 'scene' && b.transit.length).length >= 10);
+});
+
+test('the script has real substance: a lot more dialogue than the first draft', () => {
+  const words = SEQ.reduce((n, b) => n + (b.lines || []).concat(b.transit || [], b.post || [], b.after || [], (b.unlock && b.unlock.after) || []).reduce((m, l) => m + l.t.split(/\s+/).length, 0), 0);
+  assert.ok(words > 3800, 'only ' + words + ' words of dialogue');
 });

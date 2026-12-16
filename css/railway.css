@@ -217,3 +217,25 @@ html,body{margin:0;height:100%;background:#050814;overflow:hidden}
 @media (max-height:520px){#rw{--tk:112px;--g:calc(var(--tk) + 16vh)}#rw .dlg-in{padding:.7rem 1rem;min-height:84px}#rw .dlg .txt{font-size:1.02rem}#rw .card{padding:1rem 1.2rem}}
 @media (max-width:560px){#rw .hud-l b{font-size:1rem}#rw .hud-l{max-width:60vw}#rw .dlg .port{display:none}#rw .card{padding:1.4rem 1.1rem 1.2rem}#rw .train{left:1vw;width:92vw}#rw .stopbtn{left:80%}#rw{--tk:clamp(215px,28vh,270px)}}
 @media (prefers-reduced-motion:reduce){#rw *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}#rw .far,#rw .mid{animation:none!important}}
+
+/* ==================== v2: one visual language (dark glass + gold) ====================
+   Earlier cream "paper" popups are overridden here: every prompt now matches the dialogue box. */
+#rw .card{background:linear-gradient(170deg,rgba(26,22,60,.96),rgba(9,9,28,.97));color:var(--ui);border:1.5px solid var(--p-trim);box-shadow:0 18px 60px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.06)}
+#rw .card h2{color:var(--p-glow)}#rw .card p{color:var(--ui)}
+#rw .card .kick{color:var(--ui-dim)}
+#rw .card .rule{background:linear-gradient(90deg,transparent,var(--p-glow),transparent)}
+#rw .card.grand{border-color:var(--p-glow);box-shadow:0 0 0 1px var(--p-glow),0 0 70px rgba(255,217,138,.22),0 24px 80px rgba(0,0,0,.7);background:linear-gradient(170deg,rgba(40,30,70,.97),rgba(10,9,30,.98))}
+#rw .card .todo{color:var(--ui-dim)}
+#rw .btn,#rw .btn.gold{background:rgba(255,217,138,.1);color:var(--p-glow);border:1.5px solid var(--p-glow);box-shadow:0 0 18px rgba(255,217,138,.1)}
+#rw .btn:hover,#rw .btn:focus-visible,#rw .btn.gold:hover{background:rgba(255,217,138,.22);box-shadow:0 0 24px rgba(255,217,138,.3)}
+#rw .btn.alt{background:transparent;color:var(--ui-dim);border-color:rgba(255,255,255,.3);box-shadow:none}
+/* button that lives inside the dialogue box (Tristan's turns, "Found it") */
+#rw .dbtn{display:flex;justify-content:flex-end;margin-top:.55rem;min-height:0}
+#rw .dbtn .btn{margin:0;padding:.55rem 1.5rem;font-size:1.08rem;animation:rwGlow 3.2s ease-in-out infinite}
+#rw .dlg .port.parcel{border:0;background:none;box-shadow:none;border-radius:0;overflow:visible}
+#rw .dlg .port.parcel svg{filter:drop-shadow(0 0 10px var(--p-glow))}
+/* the equipment carriage opens */
+#rw .train .dL,#rw .train .dR{transition:transform 1.7s cubic-bezier(.5,0,.2,1)}
+#rw.carriageOpen .train .dL{transform:translateX(-30px)}#rw.carriageOpen .train .dR{transform:translateX(30px)}
+#rw .train .gear{opacity:0;transition:opacity 1s .9s}#rw.carriageOpen .train .gear{opacity:1}
+#rw.carriageOpen .train svg{filter:drop-shadow(0 0 26px rgba(255,184,77,.55)) drop-shadow(0 6px 8px rgba(0,0,0,.4))}
